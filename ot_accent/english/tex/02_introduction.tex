@@ -102,12 +102,13 @@ differences of means estimated within the states of a mixture model
 accent and are then fused with retrieved frames of the target accent; it
 relies on the same encoder, vocoder and corpus as this work. A separate
 line of research steers accent along directions in the activation space
-of a speech recogniser {[}8{]} or a speech synthesiser {[}9{]}, or adds
-a single direction to a speaker embedding {[}10{]}. Finally, analyses of
-where accent is encoded indicate that it is tied to phonetic content: an
-accent identifier develops accent-specific phoneme representations in
-its middle layers {[}11{]}, and phoneme-aligned evidence improves accent
-identification for unseen speakers {[}12{]}.
+of an audio language model used for recognition {[}8{]} or of a speech
+synthesiser {[}9{]}, or adds a single direction to a speaker embedding
+{[}10{]}. Finally, analyses of where accent is encoded indicate that it
+is tied to phonetic content: an accent identifier develops
+accent-specific phoneme representations in an intermediate layer
+{[}11{]}, and phoneme-aligned evidence improves accent identification
+for unseen speakers {[}12{]}.
 
 Three issues remain open. The first concerns a pattern in the results
 reported for PACE. Two quantities are involved: accent evidence, the
@@ -123,10 +124,12 @@ editing methods described above either treat it as one global direction
 or retrieve whole frames. To our knowledge, the share of a frozen
 representation that accent occupies, phone by phone, has not been
 quantified, nor has the number of speakers needed to estimate it. The
-third issue is one of evaluation. Accent is commonly scored by a
-classifier trained on the corpus that also supplies the reference
-speech. Since retrieved frames come from the reference speakers, such a
-score may respond to their voices as well as to their accent.
+third issue is one of evaluation. In {[}7{]}, accent is scored by a
+pretrained classifier whose training data are not described, and accent
+classifiers trained on few speakers have been observed to rely on
+speaker identity {[}11{]}. Since retrieved frames come from the
+reference speakers, such a score may respond to their voices as well as
+to their accent.
 
 This study starts from the hypothesis that accent is conditional on the
 phone. An accent does not displace all frames uniformly; it alters the
@@ -158,9 +161,9 @@ of English with six first languages, together with a frozen WavLM-Large
 encoder and the HiFi-GAN vocoder released with {[}4{]}. Accent evidence
 is measured against speakers of the target accent that no method has
 seen. The remainder of the paper is organised as follows. Section 2
-presents the model and the editor, Section 3 describes the experimental
-setup, Section 4 reports the results, and Section 5 discusses their
-implications and limitations.
+reviews related work, Section 3 presents the model and the editor,
+Section 4 describes the experimental setup, Section 5 reports the
+results, and Section 6 discusses their implications and limitations.
 
 \hypertarget{references}{%
 \section{References}\label{references}}
@@ -169,11 +172,12 @@ implications and limitations.
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Bai et al., ``Accent normalization using self-supervised discrete
-  tokens with non-parallel data,'' arXiv:2507.17735, 2025.
+  Q. Bai, S. Inoue, S. Wang, Z. Jiang, Y. Wang, and H. Li, ``Accent
+  normalization using self-supervised discrete tokens with non-parallel
+  data,'' in \emph{Proc. Interspeech}, 2025.
 \item
-  Bai et al., ``Controllable accent normalization via discrete
-  diffusion,'' arXiv:2603.14275, 2026.
+  Q. Bai, Y. Du, T. Ko, S. Wang, Y. Wang, and H. Li, ``Controllable
+  accent normalization via discrete diffusion,'' arXiv:2603.14275, 2026.
 \item
   S. Chen et al., ``WavLM: Large-scale self-supervised pre-training for
   full stack speech processing,'' \emph{IEEE Journal of Selected Topics
@@ -194,19 +198,21 @@ implications and limitations.
   accent-control editing in frozen speech representations for accent
   conversion,'' arXiv:2609.22031, 2026.
 \item
-  J. Sun et al., ``Activation steering for accent adaptation in speech
-  foundation models,'' arXiv:2603.05813, 2026.
+  J. Sun, Y. Xiao, S. K. Chung, Q. Hu, G. Huang, E.-J. Holden, and T.
+  Dang, ``Activation steering for accent adaptation in speech foundation
+  models,'' arXiv:2603.05813, 2026.
 \item
-  Yang and Hansen, ``Activation steering for accent-neutralized
-  zero-shot text-to-speech,'' arXiv:2603.05977, 2026.
+  M. Yang and J. H. L. Hansen, ``Activation steering for
+  accent-neutralized zero-shot text-to-speech,'' arXiv:2603.05977, 2026.
 \item
   A. Ostrovskii, A. Sheremet, and A. Karpov, ``AccentFlow: Continuous
   accent transfer via accent delta vectors in speaker embedding space,''
   in \emph{Proc. SPECOM}, 2026.
 \item
-  Yang et al., ``What can an accent identifier learn? Probing phonetic
-  and prosodic information in a wav2vec2-based accent identification
-  model,'' arXiv:2306.06524, 2023.
+  M. Yang, R. C. M. C. Shekar, O. Kang, and J. H. L. Hansen, ``What can
+  an accent identifier learn? Probing phonetic and prosodic information
+  in a wav2vec2-based accent identification model,'' in \emph{Proc.
+  Interspeech}, 2023.
 \item
   Y. Qu, M. Todisco, and N. Evans, ``Phoneme-aware pronunciation
   representations for L2-English L1-background accent identification,''

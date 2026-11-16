@@ -94,8 +94,8 @@ posterior weights: the same class of map as ours, used to change the voice.
 We use per-cell translations to *keep* the voice: cells are phones given by
 the transcript, statistics are pooled over speakers, and the speaker's centre
 is removed first. PACE [5] is the closest work on accent; it has no phonetic
-conditioning and no speaker centring, and evaluates accent with a classifier
-fine-tuned on the same corpus.
+conditioning and no speaker centring, and evaluates accent with a pretrained
+classifier whose training data are not described.
 
 **Accent in self-supervised representations.** Speaker and phone variance
 occupy nearly orthogonal subspaces in predictive-coding models [9]. Accent
@@ -411,7 +411,10 @@ and the predicted fall of the error with more speakers remains to be seen on
 a larger corpus. Our accent measure lives in the space that is edited; it
 shows that an edit survives vocoding and agrees with unseen speakers of the
 target accent, not that it is what a listener means by accent, which is the
-reason for Section 5.5. The baseline is our reimplementation. All speech is
+reason for Section 5.5. Speaker-verification embeddings are themselves
+sensitive to accent [14], so part of any fall in speaker cosine is not a
+change of voice; comparisons with the placebo are unaffected. The baseline
+is our reimplementation. All speech is
 read, from one prompt set.
 
 ## 7. Conclusion

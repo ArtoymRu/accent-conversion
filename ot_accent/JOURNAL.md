@@ -15,7 +15,7 @@ The paper draft that these experiments feed is [paper/paper.md](paper/paper.md).
 [R1](#r1-reproduce-the-baseline) · [E2-dev](#e2-dev-tuning-on-the-development-fold) ·
 [E2-test](#e2-test-the-main-comparison) · [E5](#e5-ablations) ·
 [E8](#e8-listening-test) · [Optional](#optional-experiments) ·
-[Outcomes](#what-paper-each-outcome-gives) · [Tasks](#implementation-tasks) ·
+[Outcomes](#what-paper-each-outcome-gives) · [Tasks](#implementation-tasks) · [Reading notes](#reading-notes) ·
 [Deviations](#deviations-log) · [Decisions](#decisions-log)
 
 ---
@@ -836,6 +836,45 @@ with a test in `tests/`.
 | T5 | Listening test: adapt `accent_l2/src/humaneval/build_stimuli.py` to the five systems; an analysis script that writes `results/e8_listening.csv`; `e8.*` keys in `paper_assets.py`. | E8 | pilot data analysed end to end |
 
 ---
+
+## Reading notes
+
+Facts from the literature that bear on the plan. Read on 16 Nov 2026 through
+an automatic reader of the papers' full text; a person should confirm each
+figure against the PDF before it is used in the paper.
+
+- **PACE, Table I** (WER % / CER % / STOI / SECS / accent accuracy %).
+  Stage 1 only: 14.2 / 7.4 / 0.884 / 0.833 / 4.4. Default: 16.0 / 8.3 /
+  0.802 / 0.583 / 39.0. Stage 2 only: 16.2 / 8.5 / 0.799 / 0.584 / 38.7.
+  Original-space retrieval: 18.2 / 9.5 / 0.772 / 0.470 / 52.7. Reference
+  replacement: 20.1 / 10.4 / 0.750 / 0.413 / 66.5. These agree with the
+  table in R1 where they overlap. The row "γ = 0.3" of R1 was not found in
+  this reading: confirm it or drop it.
+- **PACE, protocol.** 1,000 source utterances, each to five accents; bank of
+  50,000 frames per accent; λ = 0.1, ε = 0.01, k = 4, γ = 0.7; subspace
+  dimension not stated. The paper does not say whether source speakers were
+  excluded from fitting the subspace, and does not describe how its accent
+  classifier was trained. Stage 2 alone reproduces the default almost
+  exactly, so PACE's first stage adds little on its own measure.
+- **A speaker-disjoint accent classifier exists in the literature** (Qu,
+  Todisco, Evans, arXiv:2609.10466): frozen encoder, frames pooled within
+  aligned phonemes, linear classifier, four folds with one speaker per first
+  language held out, which is our fold protocol. It is a design for task T1
+  or T2 that we can train ourselves on the fitting speakers of each fold,
+  if PACE's classifier cannot be located or was trained on our test
+  speakers. Their ablation with WavLM features (utterance pooling about 41%
+  macro-F1, phoneme units about 72%) is prior evidence for C1.
+- **Speaker cosine reacts to accent** (Yang and Hansen, arXiv:2603.05977):
+  about a quarter of their fall in speaker similarity disappeared in a
+  subspace orthogonal to accent. Our Δ `secs` therefore overstates the change
+  of voice for every system that changes accent. The contrast with the
+  placebo and the listening test are the remedies; say so in the paper.
+- **Accent classifiers learn speakers** (Yang et al., arXiv:2306.06524): with
+  four speakers per accent their identifier relied on speaker identity until
+  formants and pitch were perturbed. Supports the design of M1.
+- **Retrieval carries pronunciation** (Lobashev et al., arXiv:2506.09709):
+  kNN-VC is reported to bring the reference language's pronunciation into
+  cross-lingual output. This is the mechanism PACE's second stage relies on.
 
 ## Deviations log
 

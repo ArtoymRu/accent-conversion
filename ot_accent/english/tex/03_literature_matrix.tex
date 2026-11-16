@@ -1,0 +1,406 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{TeX Gyre Termes}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[landscape,margin=1.5cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{graphicx}
+\graphicspath{{../../paper/}{../}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Literature Review Matrix},
+  pdfauthor={Artem Ostrovskii, ITMO University},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Literature Review Matrix}
+\author{Artem Ostrovskii, ITMO University}
+\date{For the article ``Accent Is a Conditional: Speaker-Preserving
+Accent Editing in Frozen Speech Representations''}
+
+\begin{document}
+\maketitle
+
+\setstretch{1}
+\textbf{Research question of the review.} How has accent been changed or
+measured in frozen self-supervised speech representations, what does
+each approach cost in speaker identity, and what do we know about where
+accent is encoded?
+
+\textbf{Scope.} Publications from 2023 to 2026 on (a) trained accent
+conversion with self-supervised tokens, (b) training-free editing of
+frozen representations, (c) steering of accent by a direction in
+activation space, (d) analysis of accent in self-supervised models.
+Sources: arXiv and the ISCA Archive.
+
+\hypertarget{part-1.-publication-data}{%
+\subsection{Part 1. Publication data}\label{part-1.-publication-data}}
+
+\footnotesize
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0426}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1702}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0426}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.2340}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1277}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1064}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1702}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1064}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+No.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Authors
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Year
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Title
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Published in
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Identifier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Keywords
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Basis of the entry
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{[}1{]} & Q. Bai, S. Inoue, S. Wang, Z. Jiang, Y. Wang, H. Li & 2025 &
+Accent normalization using self-supervised discrete tokens with
+non-parallel data & Proc. Interspeech 2025 & arXiv:2507.17735 & accent
+conversion, discrete tokens, flow matching, duration control & abstract;
+description in {[}2{]} \\
+{[}2{]} & Q. Bai, Y. Du, T. Ko, S. Wang, Y. Wang, H. Li & 2026 &
+Controllable accent normalization via discrete diffusion & preprint &
+arXiv:2603.14275 & accent conversion, diffusion language model,
+controllability & full text \\
+{[}4{]} & M. Baas, B. van Niekerk, H. Kamper & 2023 & Voice conversion
+with just nearest neighbors & Proc. Interspeech 2023 & arXiv:2305.18975
+& voice conversion, k-nearest neighbours, speech synthesis & full text;
+code \\
+{[}5{]} & A. Lobashev, A. Yermekova, M. Larchenko & 2025 & Training-free
+voice conversion with factorized optimal transport & Proc. Interspeech
+2025 & arXiv:2506.09709 & voice conversion, optimal transport & full
+text \\
+{[}6{]} & Y. Qu, M. Panariello, M. Todisco, N. Evans & 2026 &
+Shared-state local translations for training-free voice conversion &
+preprint & arXiv:2610.01952 & voice conversion, training-free, local
+translation & code documentation only \\
+{[}7{]} & Y. Qu, M. Panariello, M. Todisco, N. Evans & 2026 & Partial
+accent-control editing in frozen speech representations for accent
+conversion & preprint & arXiv:2609.22031 & accent conversion, frozen
+representations, optimal transport, retrieval & full text \\
+{[}8{]} & J. Sun, Y. Xiao, S. K. Chung, Q. Hu, G. Huang, E.-J. Holden,
+T. Dang & 2026 & Activation steering for accent adaptation in speech
+foundation models & preprint & arXiv:2603.05813 & speech recognition,
+accent, activation steering & full text \\
+{[}9{]} & M. Yang, J. H. L. Hansen & 2026 & Activation steering for
+accent-neutralized zero-shot text-to-speech & preprint &
+arXiv:2603.05977 & text-to-speech, activation steering, accent
+neutralization & full text \\
+{[}10{]} & A. Ostrovskii, A. Sheremet, A. Karpov & 2026 & AccentFlow:
+Continuous accent transfer via accent delta vectors in speaker embedding
+space & Proc. SPECOM 2026 & LNCS 16935 & accent transfer, speaker
+embedding, delta vector & own work \\
+{[}11{]} & M. Yang, R. C. M. C. Shekar, O. Kang, J. H. L. Hansen & 2023
+& What can an accent identifier learn? Probing phonetic and prosodic
+information in a wav2vec2-based accent identification model & Proc.
+Interspeech 2023 & arXiv:2306.06524 & accent identification, wav2vec
+2.0, probing, phoneme, prosody & full text \\
+{[}12{]} & Y. Qu, M. Todisco, N. Evans & 2026 & Phoneme-aware
+pronunciation representations for L2-English L1-background accent
+identification & preprint & arXiv:2609.10466 & accent identification, L2
+English, phoneme-conditioned tokens & full text \\
+{[}14{]} & J. Zhong, Y. Wang, K. Richmond, P. Bell & 2026 & Rethinking
+discrete speech representation tokens for accent generation & preprint &
+arXiv:2601.19786 & accent, discrete speech tokens, voice conversion &
+full text \\
+{[}15{]} & O. D. Liu, H. Tang, S. Goldwater & 2023 & Self-supervised
+predictive coding models encode speaker and phonetic information in
+orthogonal subspaces & Proc. Interspeech 2023 & arXiv:2305.12464 &
+self-supervised learning, speaker normalization & abstract and
+introduction \\
+{[}16{]} & T. Tanabu, H. Nishijima, D. Saito, N. Minematsu & 2026 &
+SSL-GMMVC: Interpretable voice conversion via locally linear GMM
+transforms in self-supervised representation space & Proc. Interspeech
+2026 & arXiv:2606.10317 & voice conversion, Gaussian mixture model,
+self-supervised representations & abstract \\
+\end{longtable}
+
+\normalsize
+
+\newpage
+
+\hypertarget{part-2.-content-and-analysis}{%
+\subsection{Part 2. Content and
+analysis}\label{part-2.-content-and-analysis}}
+
+\footnotesize
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.0444}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1556}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1556}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+No.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Research question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Data and evaluation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Main findings
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Strengths
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Weaknesses and open points
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Relevance to this study
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{[}1{]} & Can accent be normalised without parallel recordings? &
+Self-supervised discrete tokens of the input are converted token by
+token to those of a synthesised native target; a flow-matching
+synthesiser restores speech and controls total duration. & Not read. &
+Parallel data are not required; duration can be fixed, which suits
+dubbing. & No parallel recordings; duration control. & A trained system
+with a single native target; no control of accent strength, according to
+{[}2{]}. & A representative trained approach. Phone-like tokens are
+enough to carry an accent. \\
+{[}2{]} & Can the strength of accent and the duration be controlled in
+accent normalisation? & Masked discrete diffusion over self-supervised
+tokens. A predictor marks source tokens that are already native-like;
+reusing more of them keeps more of the accent. & L2-ARCTIC with
+synthesised native targets, seven accents. Listening tests (25 raters)
+for accentedness, naturalness and speaker similarity; Resemblyzer
+similarity; word error rate. & Lowest word error rate among the compared
+systems. Keeping more source tokens raises both the perceived accent and
+speaker similarity. & Listening tests; an explicit strength control. &
+Requires training and synthetic targets; converts to a native accent
+only; whether test speakers were unseen is not stated. & The accent and
+similarity trade-off appears in a trained system too. A model for our
+listening test. \\
+{[}4{]} & Are complex models necessary for any-to-any voice conversion?
+& Frames of WavLM-Large, layer 6. Each source frame is replaced by the
+mean of its four nearest reference frames (cosine distance). A HiFi-GAN
+vocoder trained on such matched frames. & LibriSpeech. Word and
+character error rate (Whisper-base), speaker verification, listening
+tests for naturalness and similarity. & Highest speaker similarity among
+the compared systems at comparable intelligibility. Quality grows with
+the amount of reference speech and levels off near five minutes. & No
+training; simple; code and vocoder are public. & The output consists
+only of reference frames, so everything in them is transferred, voice
+and pronunciation alike. Minutes of reference are needed. Accent is not
+studied. & Our encoder, layer and vocoder. Retrieval is our main
+baseline. \\
+{[}5{]} & Can the same pipeline work with seconds of reference speech
+and across languages? & A closed-form Gaussian transport map
+(Monge-Kantorovich linear), applied to blocks of dimensions sorted by
+variance. & LibriSpeech; a German-French set from FLEURS. Error rates,
+x-vector similarity, a ranking test with six raters. & Content is
+preserved far better than by retrieval when the reference is short (word
+error rate 8.1\% against 32.3\%), at somewhat lower speaker similarity.
+Retrieval is reported to carry the pronunciation of the reference
+language into the output. & Needs only means and covariances; closed
+form. & Gaussian assumption; one global map, independent of content; a
+very small listening test. Accent is not studied. & A member of the same
+family of maps as ours (affine, one cell). Evidence that retrieval
+imports the pronunciation of the reference. \\
+{[}6{]} & Can one reference utterance suffice for training-free voice
+conversion by local translations? & A mixture of one to four Gaussian
+states is fitted to pooled source and reference frames in 24
+high-variance coordinates. A mean displacement per state, computed in
+the full space, is applied with smoothed posterior weights. No
+retrieval. & Not read. & Not read. & A translation keeps the detail of
+the source frame. One reference utterance. Public code. & States are
+few, data-driven and specific to one pair of utterances. The aim is to
+change the voice. No notion of accent and no removal of the speaker's
+average. & The same class of map as ours: a translation per cell. Ours
+differs in the cells (phones from the transcript), in pooling over
+speakers, and in its aim (to keep the voice). \\
+{[}7{]} & Can accent conversion without parallel data be treated as
+controllable partial editing of frozen features? & A subspace predictive
+of accent is found by partial least squares. Frames are shifted by an
+unbalanced entropic transport plan inside it, then blended with the mean
+of the four nearest target-accent frames with weight \(\gamma\). &
+L2-ARCTIC, six accents; 1,000 utterances, each converted to five
+accents. A pretrained accent classifier, Resemblyzer similarity,
+Whisper-base error rates, STOI. No listening test. & From the shift
+alone to full replacement by retrieved frames, classifier accuracy rises
+from 4.4\% to 66.5\% and speaker similarity falls from 0.833 to 0.413.
+Default setting: 39.0\% and 0.583. & No training; a strength control; a
+systematic set of operating points; comparison with two trained systems.
+& Accent is measured only by a classifier whose training data are not
+described. It is not stated whether source speakers were excluded from
+fitting. The subspace dimension is not given and the code is not
+released. The transport stage alone hardly changes the classifier
+output. No phonetic conditioning. & The closest study and our baseline.
+Its authors name edits that preserve the source, and listening tests, as
+future work. \\
+{[}8{]} & Is accent a controllable subspace in the activations of an
+audio language model? & For each encoder layer, a mean-shift direction
+between utterance-level averages of standard and accented speech; added
+at inference with a chosen strength. & VCTK (five native accents) and
+L2-ARCTIC (three) with CMU ARCTIC as reference. Word error rate. &
+Steering in middle layers (about 15 to 19 of 32) reduces the error rate
+consistently; late layers are unstable. & No weights are updated; a
+layer-wise picture of accent information. & One global direction per
+accent from utterance averages. The goal is recognition, not conversion.
+Speaker counts are not reported. & An example of the global direction.
+Accent information is concentrated in middle layers. \\
+{[}9{]} & Can a zero-shot text-to-speech model be steered to remove the
+accent of the cloned speaker and keep the timbre? & For each layer, a
+steering vector equal to the difference of mean activations for accented
+and neutral speech; subtracted during decoding. & Four US and four
+Mandarin speakers (ARCTIC, L2-ARCTIC); speechocean762. Accent
+classifier, speaker similarity, error rate, a listening test (13
+raters). & The accent is largely removed. Speaker similarity also falls
+(for example from 0.84 to 0.76); about a quarter of the fall disappears
+when similarity is computed in a subspace orthogonal to accent. Stronger
+steering harms identity. & A listening test. Shows that the similarity
+measure itself reacts to accent. & One accent pair, four speakers per
+side; a global vector; works inside a synthesiser, not on existing
+speech. & A second explanation of the trade-off: the measure. A reason
+to report identity relative to a placebo. \\
+{[}10{]} & Can accent be transferred continuously by one vector in a
+speaker-embedding space? & The difference between mean speaker
+embeddings of two accent groups is added, with a scalar strength, to the
+conditioning of a frozen synthesiser. & To be completed by the author. &
+Accent changes with strength; speaker similarity declines as strength
+grows. & Simple; continuous control. & A global direction mixes the
+accent with the identity of the reference speakers; nothing protects the
+speaker. & The origin of the present question. \\
+{[}11{]} & How does fine-tuning for accent identification change
+phonetic and prosodic information across layers? & wav2vec 2.0 base
+fine-tuned for seven-way accent identification. Probing by canonical
+correlation with phoneme labels and by regression on prosodic scores;
+t-SNE plots. & ARCTIC and L2-ARCTIC, 28 speakers; one speaker per accent
+held out. & Changes are concentrated in the top layers. Individual
+phonemes cluster by accent most clearly in layer 9. The model at first
+relied on speaker identity, which was countered by perturbing formants
+and pitch. & Layer-wise analysis; test speakers are unseen. & The
+accent-specific structure is shown qualitatively, for two phonemes. A
+fine-tuned model, not a frozen one; one architecture. & Accent is tied
+to phones in an intermediate layer. With four speakers per accent, a
+classifier tends to learn the speakers. \\
+{[}12{]} & Does organising frozen features into phoneme-level units
+improve the identification of a speaker's first language for unseen
+speakers? & Frames of a frozen Whisper-small encoder are averaged within
+force-aligned phonemes, joined with a phoneme embedding, pooled and
+classified linearly. & L2-ARCTIC, 24 speakers; four folds, each holding
+out one speaker per first language. & Accuracy 81.4\% against 77.1\% for
+utterance-level pooling. With WavLM features, removing phoneme-level
+units roughly halves the macro-F1 score. Speaker embeddings perform near
+chance. & Strictly speaker-disjoint; ablations isolate the effect of
+phoneme alignment. & Requires transcripts and alignment; one corpus of
+read speech. It does not say which phones carry accent or how large the
+effect is in the representation. Classification only. & The strongest
+prior evidence for our hypothesis, with the same fold protocol. A
+candidate independent measure of accent. \\
+{[}14{]} & How much accent information do discrete speech tokens keep,
+and which design choices matter? & An accent ABX test on tokens;
+cross-accent resynthesis with a unit-to-speech vocoder. HuBERT, HuBERT
+fine-tuned for recognition, Whisper; several layers and codebook sizes.
+& VCTK, 13 accent regions; listening tests. & The layer matters most: in
+HuBERT accent is best recovered from layers 6 to 9, speaker information
+earlier, phonetic information later. Recognition training removes
+accent. A smaller codebook does not separate accent from speaker. Tokens
+that keep accent give lower speaker similarity. & Two complementary
+measures; listening tests. & Native regional accents; discrete tokens,
+not continuous frames; no estimate of the share of accent. & Supports an
+early-middle layer. Again, keeping accent costs speaker similarity. \\
+{[}15{]} & How are speaker and phonetic information distributed over the
+dimensions of a self-supervised representation? & Principal component
+analysis of speaker-level and phone-level averages in two
+predictive-coding models; the speaker subspace is removed for
+normalisation. & LibriSpeech; probing and ABX tests. & The two subspaces
+are nearly orthogonal. Removing the speaker subspace eliminates speaker
+information and improves phone discrimination, also for unseen speakers.
+& A simple normalisation that needs no transcription. & Two
+predictive-coding models, not WavLM; no accent; main effects only,
+without a speaker-by-phone interaction. & Supports treating speaker and
+phone as additive terms. Our model adds the two interaction terms. \\
+{[}16{]} & Can voice conversion in a self-supervised space be made
+interpretable? & A Gaussian mixture on paired source and target
+features; conversion as a posterior-weighted sum of affine transforms. &
+Not read. & Not read. & Local, analysable transforms. & Needs paired
+features; aims at the voice. & Locally linear maps in the same space. \\
+\end{longtable}
+
+\normalsize
+
+\end{document}
