@@ -8,7 +8,7 @@ and its PDF in `pdf/`, both committed.
 | # | Part | Plan | Text | Status |
 |---|---|---|---|---|
 | 1 | Outline | — | [01_outline.md](01_outline.md) · [tex](tex/01_outline.tex) · [PDF](pdf/01_outline.pdf) | drafted 16 Nov 2026 |
-| 2 | Introduction | [plans/02_introduction.md](plans/02_introduction.md) | `02_introduction.md` | plan ready; text to be written |
+| 2 | Introduction | [plans/02_introduction.md](plans/02_introduction.md) | [02_introduction.md](02_introduction.md) · [tex](tex/02_introduction.tex) · [PDF](pdf/02_introduction.pdf) | drafted 16 Nov 2026; sources to check, result sentence missing |
 | 3 | Methods | — | `03_methods.md` | waiting for the course guide |
 | 4 | Results | — | `04_results.md` | waiting for the course guide, and for results |
 | 5 | Discussion | — | `05_discussion.md` | waiting for the course guide |
@@ -19,18 +19,16 @@ summarised in [guides/](guides/).
 
 ## Who writes
 
-The exam marks the candidate's own English, and its requirements say that AI
-detectors are used. So the division is:
+The exam marks the candidate's English, and its requirements say that
+plagiarism and AI detectors are used. What is handed in, and in what form,
+is Artem's decision and responsibility.
 
 - **Plans** (`plans/`): what a part must say, in which order, on what
-  evidence. Notes, not prose. These may be prepared with any help.
-- **Texts** (`NN_name.md`): written by Artem, in his own sentences.
-- **Review**: comments on a finished text against the five marking
-  criteria. Comments point at a problem and explain it; they do not supply
-  a rewritten passage.
-
-The outline is a list of topics taken from the experiment plan; reword it
-freely.
+  evidence. Notes, not prose.
+- **Texts** (`NN_name.md`): the comment at the top of each file records who
+  drafted it and what still has to be checked. `02_introduction.md` was
+  drafted by Claude at Artem's request.
+- **Review**: comments on a text against the five marking criteria.
 
 ## Rules
 
