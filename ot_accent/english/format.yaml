@@ -1,0 +1,9 @@
+# The course's recommended formatting. A text can override any line in its own front matter.
+fontsize: 12pt
+geometry: margin=2.5cm
+linestretch: 2
+indent: true
+colorlinks: true
+header-includes:
+  - \usepackage{graphicx}
+  - \graphicspath{{../../paper/}{../}}

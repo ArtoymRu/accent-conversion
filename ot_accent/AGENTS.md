@@ -83,7 +83,7 @@ in [paper/paper.md](paper/paper.md). Follow the journal in order.
 | Tables and figures of the paper | `paper/tables/`, `paper/figures/` | `experiments/paper_assets.py` |
 | The draft | `paper/paper.md` | humans and you, text only |
 | The filled draft | `paper/build/paper.md` (not in git) | `paper/build.py` |
-| Texts for the English exam, one file per part | `english/` and `english/pdf/` | humans and you, text only; `english/build.py` |
+| Texts for the English exam, one file per part | `english/`, with `english/tex/` and `english/pdf/` | Artem alone writes the texts; you may prepare plans in `english/plans/`, run `english/build.py`, and comment on a text. You do not write or rewrite its sentences (see `english/README.md`) |
 | Plan and record | `JOURNAL.md` | you fill the logs |
 | References and what we have read | `REFERENCES.md` | whoever reads |
 

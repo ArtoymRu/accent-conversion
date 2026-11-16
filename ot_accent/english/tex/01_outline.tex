@@ -1,0 +1,203 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  12pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{TeX Gyre Termes}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{graphicx}
+\graphicspath{{../../paper/}{../}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Research Paper Outline},
+  pdfauthor={Artem Ostrovskii, ITMO University},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Research Paper Outline}
+\author{Artem Ostrovskii, ITMO University}
+\date{Article type: original research. Intended venue: Interspeech
+2027.}
+
+\begin{document}
+\maketitle
+
+\setstretch{1.15}
+\begin{enumerate}
+\def\labelenumi{\Roman{enumi}.}
+\item
+  \textbf{Research Title}
+
+  \textbf{Accent Is a Conditional: Speaker-Preserving Accent Editing in
+  Frozen Speech Representations}
+\item
+  \textbf{(Abstract: omitted at this stage)}
+\item
+  \textbf{Introduction}
+
+  \begin{enumerate}
+  \def\labelenumii{\roman{enumii}.}
+  \tightlist
+  \item
+    What is accent conversion, and where is it needed: speech-to-speech
+    translation, dubbing, language learning?
+  \item
+    What are frozen self-supervised speech representations, and how is
+    speech edited in them without training a new model?
+  \item
+    What editing methods are available: nearest-neighbour retrieval,
+    transport maps, local mean shifts, accent-subspace editing?
+  \item
+    The observed trade-off: the stronger the accent evidence, the lower
+    the similarity to the original speaker.
+  \item
+    Shortcomings of existing methods: a single global accent direction;
+    retrieval that brings the reference speakers' voices with the
+    accent; accent measured on the speakers the method was fitted on.
+  \item
+    Problem statement: change the accent and keep the speaker, with a
+    few speakers per accent and no training.
+  \item
+    Hypothesis: accent is a property of how each phone is realised
+    relative to the speaker's own average, an accent-by-phone
+    interaction, and not a displacement of the whole utterance.
+  \item
+    Purpose and objectives of the work.
+  \end{enumerate}
+\item
+  \textbf{Body}
+
+  \begin{enumerate}
+  \def\labelenumii{\alph{enumii}.}
+  \item
+    Materials and Methods
+
+    \textbf{Description of the editing technique:}
+
+    \begin{enumerate}
+    \def\labelenumiii{\roman{enumiii}.}
+    \tightlist
+    \item
+      Data: L2-ARCTIC, 24 speakers of six first languages; speakers held
+      out from all statistics; development and test folds.
+    \item
+      Frozen models: WavLM-Large (layer 6) as the encoder, a HiFi-GAN
+      vocoder; nothing is trained.
+    \item
+      Model of a frame: phone, speaker, accent-by-phone and
+      speaker-by-phone terms,
+      \(x=\mu_c+u_s+v_{a(s),c}+w_{s,c}+\varepsilon\).
+    \item
+      Estimation of a global and of a per-phone accent direction from
+      \(S\) speakers; why their errors decrease as \(2/S\) times
+      different variances.
+    \item
+      The editor: a per-phone translation of speaker-centred frames.
+      Baselines: nearest-neighbour retrieval and a reimplementation of
+      the closest published method. A placebo map with no accent
+      difference.
+    \item
+      Evaluation: accent measured against unseen speakers of the target
+      accent; speaker similarity; intelligibility; intervals over
+      speakers; a listening test.
+    \end{enumerate}
+  \item
+    Results
+
+    \begin{enumerate}
+    \def\labelenumiii{\roman{enumiii}.}
+    \tightlist
+    \item
+      Share of each term in the variance of frames, by layer, against a
+      placebo with shuffled accent labels.
+    \item
+      Error of the two directions as a function of the number of
+      speakers, measured and predicted.
+    \item
+      Editing on held-out speakers: accent evidence against speaker
+      similarity for every method.
+    \item
+      Controls: conversion within one accent; ablations.
+    \item
+      Listening test: perceived accent, speaker similarity, quality.
+    \end{enumerate}
+  \item
+    Discussion
+
+    \begin{enumerate}
+    \def\labelenumiii{\roman{enumiii}.}
+    \tightlist
+    \item
+      Why retrieval pays for accent with speaker identity.
+    \item
+      What a shift of phone means cannot change: timing, transitions,
+      intonation.
+    \item
+      Limitations: four speakers per accent, read speech, a
+      reimplemented baseline, an accent measure that lives in the edited
+      space.
+    \item
+      Use of the editor inside a staged speech-to-speech translation
+      pipeline.
+    \end{enumerate}
+  \item
+    Conclusion
+
+    \begin{enumerate}
+    \def\labelenumiii{\roman{enumiii}.}
+    \tightlist
+    \item
+      A brief summary of the findings, including those that did not
+      confirm the hypothesis.
+    \item
+      Potential applications and further work.
+    \end{enumerate}
+  \item
+    (Acknowledgements)
+  \item
+    (Declaration of Competing Interests)
+  \end{enumerate}
+\item
+  \textbf{(References)}
+\end{enumerate}
+
+\end{document}

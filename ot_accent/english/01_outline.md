@@ -2,6 +2,7 @@
 title: "Research Paper Outline"
 author: "Artem Ostrovskii, ITMO University"
 date: "Article type: original research. Intended venue: Interspeech 2027."
+linestretch: 1.15
 ---
 
 I.  **Research Title**
