@@ -98,6 +98,21 @@ in [paper/paper.md](paper/paper.md). Follow the journal in order.
 - Keep the draft within the length of an Interspeech paper: four pages of
   content, about 3,000 words with two or three figures and two tables.
 
+## Exam texts that wait for results
+
+`english/05_results.md` and later parts are written before the experiments.
+They contain blanks, empty table cells and figure boxes that fill from
+`paper/numbers.yaml` and `paper/figures/` when `english/build.py` runs, and
+sentences marked `{.expected}`. After an experiment:
+
+- never type a number into these files; run `experiments.paper_assets`, then
+  `english/build.py`;
+- for every `{.expected}` sentence that the new result bears on, compare it
+  with the journal's decision for that claim; confirm it, rewrite it to say
+  what was found, or delete it, and remove the mark. Do not leave a refuted
+  expectation in place, and do not soften it;
+- correct `english/04_methods.md` where the run differed from the plan.
+
 ## Honesty about your own work
 
 When you report back, say what you ran, what you did not run, and what you

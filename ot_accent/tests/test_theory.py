@@ -199,3 +199,17 @@ def test_e2_runs_end_to_end_and_names_its_files_by_tag(tmp_path):
     # retrieval from other speakers of the same accent: the voice moves, the placebo translation leaves it
     mean = lambda system, k: np.mean([float(r[head.index(k)]) for r in rows if r[head.index("system")] == system])
     assert mean("global barycentre", "centre_shift") > 10 * mean("placebo", "centre_shift")
+
+
+def test_exam_texts_show_values_when_they_exist_and_honest_blanks_when_they_do_not():
+    """english/build.py: table cells, intervals, ranges and figures never invent content."""
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("english_build", Path(__file__).resolve().parents[1] / "english" / "build.py")
+    eb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(eb)
+    numbers = {"a": 1.234, "a.lo": 1.0, "a.hi": 1.5, "r_lo": 0.1, "r_hi": 0.2, "n": None}
+    src = "|{{cell:a|.1f}}|{{cellci:a|+.2f}}|{{cellrange:r|.1f}}|{{cell:missing}}|{{cellci:n}}|{{cellrange:none}}|"
+    assert eb.prepare(src, numbers) == "|1.2|+1.23 [+1.00, +1.50]|0.1 to 0.2||||"
+    box = eb.prepare("{{figure:no_such_figure|what it will show}}", numbers)
+    assert "placeholder for a figure" in box and "what it will show" in box and "includegraphics" not in box

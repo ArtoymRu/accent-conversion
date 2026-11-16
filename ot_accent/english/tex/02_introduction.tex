@@ -37,6 +37,9 @@
 \setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{graphicx}
 \graphicspath{{../../paper/}{../}}
+\usepackage{xcolor}
+\definecolor{expectedcolour}{HTML}{9A4A00}
+\newcommand{\expected}[1]{\textcolor{expectedcolour}{\itshape #1}}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -160,10 +163,15 @@ experiments use L2-ARCTIC {[}13{]}, a corpus of 24 non-native speakers
 of English with six first languages, together with a frozen WavLM-Large
 encoder and the HiFi-GAN vocoder released with {[}4{]}. Accent evidence
 is measured against speakers of the target accent that no method has
-seen. The remainder of the paper is organised as follows. Section 2
-reviews related work, Section 3 presents the model and the editor,
-Section 4 describes the experimental setup, Section 5 reports the
-results, and Section 6 discusses their implications and limitations.
+seen. \expected{The experiments are expected to show that an
+accent-by-phone component exceeds its placebo level, and that the
+per-phone translation moves accent evidence for unseen speakers at a
+smaller cost in speaker similarity than retrieval. These statements are
+predictions: the experiments have not yet been run.} The remainder of
+the paper is organised as follows. Section 2 reviews related work,
+Section 3 presents the model and the editor, Section 4 describes the
+experimental setup, Section 5 reports the results, and Section 6
+discusses their implications and limitations.
 
 \hypertarget{references}{%
 \section{References}\label{references}}

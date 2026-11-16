@@ -1,0 +1,529 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  12pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{TeX Gyre Termes}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{graphicx}
+\graphicspath{{../../paper/}{../}}
+\usepackage{xcolor}
+\definecolor{expectedcolour}{HTML}{9A4A00}
+\newcommand{\expected}[1]{\textcolor{expectedcolour}{\itshape #1}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Accent Is a Conditional: Speaker-Preserving Accent Editing in Frozen Speech Representations},
+  pdfauthor={Artem Ostrovskii, ITMO University},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Accent Is a Conditional: Speaker-Preserving Accent Editing in
+Frozen Speech Representations}
+\author{Artem Ostrovskii, ITMO University}
+\date{Draft of the Results (Section 5), written before the experiments}
+
+\begin{document}
+\maketitle
+
+\setstretch{2}
+\hypertarget{results}{%
+\section{5. Results}\label{results}}
+
+\begin{quote}
+\textbf{Status of this draft.} No experiment has been run yet. Three
+conventions are used. A blank ( \_\_\_\_\_ ) or an empty table cell
+stands for a value that will be taken from the result files. A framed
+box marks the place of a figure. \expected{Text in coloured italics
+states an expected result: a prediction recorded before the experiments,
+which the data may confirm or refute.} All other statements describe
+what was measured and how, and do not depend on the outcome.
+\end{quote}
+
+This section reports the results in the order of the three research
+questions. The study tested the hypothesis that accent is an
+accent-by-phone interaction in frozen speech representations, and that a
+per-phone translation of speaker-centred frames therefore changes the
+accent while preserving the speaker. All measurements were made on
+L2-ARCTIC {[}13{]} with frames from layer 6 of WavLM-Large {[}3{]}.
+Speakers used for testing were excluded from every estimate, and all
+measures on edited speech are given as differences from resynthesis
+without editing.
+
+\hypertarget{resynthesis-without-editing}{%
+\subsection{5.1 Resynthesis without
+editing}\label{resynthesis-without-editing}}
+
+Before any edit was applied, the channel formed by the encoder and the
+vocoder was examined. Resynthesis changed the word error rate from
+\_\_\_\_\_ for the original recordings to \_\_\_\_\_, and the speaker
+cosine between a resynthesised utterance and its original was
+\_\_\_\_\_. \expected{These values are expected to show that the channel
+preserves both the words and the voice well enough for edits to be
+compared.}
+
+\hypertarget{where-accent-is-located}{%
+\subsection{5.2 Where accent is located}\label{where-accent-is-located}}
+
+The first research question concerned the share of each term of the
+model in the variance of frames. Table 2 presents these shares for layer
+6, together with the range obtained when accent labels were shuffled
+across speakers and the range obtained when each speaker was removed in
+turn. Figure 2 illustrates the two accent terms across layers.
+
+\setcounter{table}{1}
+\begingroup\small\singlespacing
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2333}}@{}}
+\caption{Share of each term of model (1) in the variance of frames at
+layer 6, in percent. The placebo range is given for the two accent terms
+only.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Term
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Placebo range, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Range with one speaker removed, \%
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Term
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Placebo range, \%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Range with one speaker removed, \%
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Phone & & & \\
+Speaker & & & \\
+Accent, global & & & \\
+Accent by phone & & & \\
+Speaker by phone & & & \\
+Residual & & & \\
+\end{longtable}
+
+\endgroup
+
+\begin{center}\fbox{\parbox[c][4.2cm][c]{0.92\linewidth}{\centering\singlespacing\small \textsc{placeholder for a figure}\\[6pt] Left panel: share of the accent-by-phone term and of the global accent term in the variance of frames, for layers 3, 6, 9, 12, 18 and 24, each with its placebo band and its range when one speaker is removed. Right panel: proportion of unseen speakers whose accent is identified from the phone profile and from the speaker centre, by layer.}}\end{center}
+
+\emph{Figure 2: The two accent terms by layer (left) and identification
+of the accent of an unseen speaker (right).}
+
+At layer 6, the accent-by-phone term accounted for \_\_\_\_\_\% of the
+variance, whereas shuffled labels produced at most \_\_\_\_\_\%. When
+any single speaker was removed, the share did not fall below
+\_\_\_\_\_\%. \expected{The accent-by-phone term is expected to lie
+above its placebo range and to remain above it when any speaker is
+removed, which would indicate a component that belongs to the accents
+and not to particular speakers.} The global accent term accounted for
+\_\_\_\_\_\%, against a placebo range of up to \_\_\_\_\_\%.
+\expected{This term is expected to be indistinguishable from its
+placebo: with four speakers per accent, a difference between group
+averages is largely a difference between individuals.} The speaker term
+and the speaker-by-phone term accounted for \_\_\_\_\_\% and
+\_\_\_\_\_\%, respectively.
+
+The accent of a speaker excluded from the estimates was identified from
+the phone profile in \_\_\_\_\_ of cases and from the speaker centre in
+\_\_\_\_\_ of cases; chance level is 0.17. \expected{The profile is
+expected to identify the accent considerably better than the centre, in
+line with the finding of {[}12{]} that phoneme-level units are necessary
+for accent identification with unseen speakers.} Across layers, the
+accent-by-phone share was largest at layer \_\_\_\_\_. \expected{The
+largest share is expected in the early-middle layers, which would be
+consistent with the observations of {[}11{]} and {[}14{]}.}
+
+\hypertarget{number-of-speakers-required-by-a-direction}{%
+\subsection{5.3 Number of speakers required by a
+direction}\label{number-of-speakers-required-by-a-direction}}
+
+The second research question concerned the error of an accent direction
+estimated from \(S\) speakers. Table 3 compares the measured error of
+the global and of the per-phone direction with the value predicted by
+Proposition 1, and relates both to the squared norm of the direction
+itself.
+
+\begingroup\small\singlespacing
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2414}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0690}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1724}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1724}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1724}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1724}}@{}}
+\caption{Error of the two accent directions estimated from \(S\)
+speakers per accent: measured, predicted by Proposition 1, and relative
+to the squared norm of the direction (signal).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Direction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(S\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Measured error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Predicted error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Signal
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Error / signal
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Direction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(S\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Measured error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Predicted error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Signal
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Error / signal
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Global & 1 & & & & \\
+Global & 2 & & & & \\
+Per phone & 1 & & & & \\
+Per phone & 2 & & & & \\
+\end{longtable}
+
+\endgroup
+
+\expected{The measured errors are expected to agree with the predictions
+to within about 20\%, since the prediction is an identity when speakers
+are independent.} For two speakers per accent, the error of the global
+direction amounted to \_\_\_\_\_ times its signal, and that of the
+per-phone direction to \_\_\_\_\_ times its signal. \expected{The error
+of the global direction is expected to exceed its signal, which would
+mean that a global accent direction estimated from this corpus mostly
+reflects the reference speakers. Whether the error of the per-phone
+direction falls below its signal is the open point of this experiment:
+it depends on the size of the speaker-by-phone term.} For the three
+reference speakers used in Section 5.4, Proposition 1 gives ratios of
+\_\_\_\_\_ and \_\_\_\_\_.
+
+\hypertarget{editing-of-held-out-speakers}{%
+\subsection{5.4 Editing of held-out
+speakers}\label{editing-of-held-out-speakers}}
+
+The third research question concerned the effect of each editing map on
+speakers excluded from all estimates. In total, \_\_\_\_\_ items from
+\_\_\_\_\_ source speakers were edited. Table 4 summarises the change in
+accent evidence, speaker similarity and word error rate at strength 1,
+and Figure 3 shows accent evidence against speaker similarity as the
+strength of each map was varied.
+
+\begingroup\small\singlespacing
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2727}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2424}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2424}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2424}}@{}}
+\caption{Editing of held-out speakers at strength 1: differences from
+resynthesis without editing, with 95\% intervals over source speakers in
+brackets. Accent evidence is measured against unseen speakers of the
+target accent.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+System
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in accent evidence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in speaker cosine
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in word error rate
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+System
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in accent evidence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in speaker cosine
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in word error rate
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Placebo & & & \\
+Global shift & & & \\
+Conditional shift & & & \\
+Conditional and global shift & & & \\
+Retrieval & & & \\
+PACE-like, transport stage only & & & \\
+PACE-like & & & \\
+\end{longtable}
+
+\endgroup
+
+\begin{center}\fbox{\parbox[c][4.2cm][c]{0.92\linewidth}{\centering\singlespacing\small \textsc{placeholder for a figure}\\[6pt] Change in accent evidence (horizontal axis) against change in speaker cosine (vertical axis) for each editing map; one line per map, with strength increasing along the line. Test folds only.}}\end{center}
+
+\emph{Figure 3: Accent evidence against speaker similarity as the
+strength of each map increases.}
+
+The conditional shift changed accent evidence by \_\_\_\_\_, and the
+placebo by \_\_\_\_\_; the paired difference between the two was
+\_\_\_\_\_, with a 95\% interval from \_\_\_\_\_ to \_\_\_\_\_.
+\expected{The conditional shift is expected to raise accent evidence
+above the placebo, with an interval that excludes zero. This is the
+central prediction of the study and also its least certain one: a shift
+of phone means may be too small to survive synthesis.} The global shift
+changed accent evidence by \_\_\_\_\_. \expected{A value close to zero
+is expected, because a global shift cannot alter a speaker-centred
+profile.}
+
+Retrieval changed accent evidence by \_\_\_\_\_ and the speaker cosine
+by \_\_\_\_\_; for the PACE-like system the corresponding values were
+\_\_\_\_\_ and \_\_\_\_\_. The conditional shift changed the speaker
+cosine by \_\_\_\_\_, and the placebo by \_\_\_\_\_. On paired items,
+the difference in speaker cosine between the conditional shift and the
+PACE-like system was \_\_\_\_\_, with an interval from \_\_\_\_\_ to
+\_\_\_\_\_. \expected{Retrieval is expected to yield the strongest
+accent evidence together with a marked loss of speaker similarity, in
+line with the operating points reported in {[}7{]}, whereas the
+conditional shift is expected to cost little more similarity than the
+placebo. If the two curves of Figure 3 overlap in accent evidence, the
+conditional shift is expected to retain more speaker similarity at the
+same level of accent evidence.} The conditional shift changed the word
+error rate by \_\_\_\_\_, and the PACE-like system by \_\_\_\_\_.
+\expected{A smaller increase is expected for the shift, since it
+displaces frames less.}
+
+\hypertarget{control-experiments}{%
+\subsection{5.5 Control experiments}\label{control-experiments}}
+
+Two controls were examined. In the first, each speaker was converted
+towards other speakers of the same accent, so that the accent could not
+change. Table 5 reports, for this case, the change in accent evidence
+measured against the reference speakers themselves and the change in
+speaker cosine.
+
+\begingroup\small\singlespacing
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3200}}@{}}
+\caption{Same-accent control: source and target accent coincide. Accent
+evidence is measured here against the speakers from whom the map was
+estimated.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+System
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in accent evidence (reference speakers)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in speaker cosine
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+System
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in accent evidence (reference speakers)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in speaker cosine
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Placebo & & \\
+Retrieval & & \\
+PACE-like & & \\
+\end{longtable}
+
+\endgroup
+
+\expected{Retrieval is expected to gain accent evidence against its
+reference speakers even though the accent is unchanged, which would show
+that evidence measured against the speakers a map draws from is partly
+evidence of their voices. No expectation is stated for the PACE-like
+system, in which retrieval takes place inside a projected space.}
+
+In the second control, the number of reference speakers per accent was
+reduced from three to two and to one, which changed the accent evidence
+of the conditional shift to \textbf{{[}TBD:
+e2{[}S2{]}.conditional\_shift.d\_accent{]}} and \textbf{{[}TBD:
+e2{[}S1{]}.conditional\_shift.d\_accent{]}}, respectively. Without
+removal of the speaker centre (conditional and global shift, Table 4),
+accent evidence changed by \_\_\_\_\_ and the speaker cosine by
+\_\_\_\_\_. \expected{Accent evidence is expected to decrease as
+reference speakers are removed, as Proposition 1 predicts, and the
+uncentred shift is expected to give similar accent evidence at a lower
+speaker similarity.}
+
+\hypertarget{listening-test}{%
+\subsection{5.6 Listening test}\label{listening-test}}
+
+Listeners rated a fixed subset of the test items for similarity to the
+target accent, similarity to the source speaker and overall quality.
+Table 6 gives the mean ratings.
+
+\begingroup\small\singlespacing
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2222}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2222}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2222}}@{}}
+\caption{Mean ratings of the listening test, with 95\%
+intervals.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+System
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Accent similarity (1--7)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Speaker similarity (1--5)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Quality (1--5)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+System
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Accent similarity (1--7)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Speaker similarity (1--5)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Quality (1--5)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Original recording & & & \\
+Resynthesis without editing & & & \\
+Conditional shift & & & \\
+PACE-like & & & \\
+Retrieval & & & \\
+\end{longtable}
+
+\endgroup
+
+\expected{The conditional shift is expected to be rated closer to the
+target accent than resynthesis without editing, and closer to the source
+speaker than the PACE-like system.} No expectation is stated for the
+comparison of perceived accent between the conditional shift and the
+PACE-like system; the result will be reported whatever its direction.
+
+\hypertarget{issues-affecting-the-results}{%
+\subsection{5.7 Issues affecting the
+results}\label{issues-affecting-the-results}}
+
+Three issues should be borne in mind when the results are read. First,
+the test folds contain 18 source speakers, so that the intervals are
+inevitably wide, and four speakers per accent limit what can be
+concluded about an accent as such. Second, the baseline is a
+reimplementation: the code of {[}7{]} is not available, and the
+dimension of its subspace is not stated. Third, speaker-verification
+embeddings respond to accent itself {[}9{]}; a fall in speaker cosine
+therefore overstates the change of voice for every system that changes
+the accent, although comparisons with the placebo are not affected.
+
+\hypertarget{references}{%
+\section{References}\label{references}}
+
+Numbers are those of the preceding sections.
+
+{[}3{]} S. Chen et al., ``WavLM: Large-scale self-supervised
+pre-training for full stack speech processing,'' \emph{IEEE Journal of
+Selected Topics in Signal Processing}, 2022.\\
+{[}7{]} Y. Qu, M. Panariello, M. Todisco, and N. Evans, ``Partial
+accent-control editing in frozen speech representations for accent
+conversion,'' arXiv:2609.22031, 2026.\\
+{[}9{]} M. Yang and J. H. L. Hansen, ``Activation steering for
+accent-neutralized zero-shot text-to-speech,'' arXiv:2603.05977, 2026.\\
+{[}11{]} M. Yang, R. C. M. C. Shekar, O. Kang, and J. H. L. Hansen,
+``What can an accent identifier learn? Probing phonetic and prosodic
+information in a wav2vec2-based accent identification model,'' in
+\emph{Proc. Interspeech}, 2023.\\
+{[}12{]} Y. Qu, M. Todisco, and N. Evans, ``Phoneme-aware pronunciation
+representations for L2-English L1-background accent identification,''
+arXiv:2609.10466, 2026.\\
+{[}13{]} G. Zhao et al., ``L2-ARCTIC: A non-native English speech
+corpus,'' in \emph{Proc. Interspeech}, 2018.\\
+{[}14{]} J. Zhong, Y. Wang, K. Richmond, and P. Bell, ``Rethinking
+discrete speech representation tokens for accent generation,''
+arXiv:2601.19786, 2026.
+
+\end{document}

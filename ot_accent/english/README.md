@@ -11,7 +11,7 @@ and its PDF in `pdf/`, both committed.
 | 2 | Introduction | [plans/02_introduction.md](plans/02_introduction.md) | [02_introduction.md](02_introduction.md) · [tex](tex/02_introduction.tex) · [PDF](pdf/02_introduction.pdf) | drafted 16 Nov 2026; sources to check, result sentence missing |
 | 3 | Literature review | [guides/literature_review.md](guides/literature_review.md) | matrix: [03_literature_matrix.md](03_literature_matrix.md) · [tex](tex/03_literature_matrix.tex) · [PDF](pdf/03_literature_matrix.pdf); text: [03_literature_review.md](03_literature_review.md) · [tex](tex/03_literature_review.tex) · [PDF](pdf/03_literature_review.pdf) | drafted 16 Nov 2026; quoted figures to confirm against the PDFs |
 | 4 | Methods | [guides/methods.md](guides/methods.md) | [04_methods.md](04_methods.md) · [tex](tex/04_methods.tex) · [PDF](pdf/04_methods.pdf) | drafted 16 Nov 2026 **before any experiment**: describes the fixed protocol; outcome-dependent items are marked; must be checked against the journal's logs after the runs |
-| 5 | Results | — | `05_results.md` | cannot be written: no experiment has been run. The paper's Section 5 in `../paper/paper.md` holds the text with placeholders that fill from result files |
+| 5 | Results | [guides/results.md](guides/results.md) | [05_results.md](05_results.md) · [tex](tex/05_results.tex) · [PDF](pdf/05_results.pdf) | template drafted 16 Nov 2026 **before any experiment**: blanks, empty tables, figure boxes, and expected results marked as such; fills from result files |
 | 6 | Discussion | — | `06_discussion.md` | waiting for the course guide |
 | 7 | Title and abstract (about 250 words) | — | `07_abstract.md` | waiting for the course guide |
 
@@ -28,9 +28,27 @@ is Artem's decision and responsibility.
   evidence. Notes, not prose.
 - **Texts** (`NN_name.md`): the comment at the top of each file records who
   drafted it and what still has to be checked. The introduction, the
-  literature matrix, the literature review and the methods were drafted by
-  Claude at Artem's request.
+  literature matrix, the literature review, the methods and the results
+  template were drafted by Claude at Artem's request.
 - **Review**: comments on a text against the five marking criteria.
+
+## Conventions for results that do not exist yet
+
+No number, table value or plot is invented. Until an experiment has run:
+
+| In the text | In the PDF | Becomes |
+|---|---|---|
+| `{{key}}` in a sentence | a blank, `_____` | the value from `paper/numbers.yaml` |
+| `{{cell:key}}`, `{{cellci:key}}`, `{{cellrange:key}}` in a table | an empty cell | the value, the mean with its interval, or a range |
+| `{{figure:name|what it shows}}` | a framed box with the description | the figure `paper/figures/name.png` |
+| `[sentence]{.expected}` | coloured italics | stays until someone edits it |
+
+An expected result is a prediction recorded in the journal before the
+experiments. When the result is in, each marked sentence is confirmed,
+rewritten to say what was found, or deleted, and the mark is removed. This is
+done by hand: an expectation that the data refute is reported as refuted.
+The same conventions will serve the discussion, the conclusion and the
+abstract.
 
 ## Rules
 

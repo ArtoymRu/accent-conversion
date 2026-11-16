@@ -10,8 +10,9 @@ To check before use:
 - On 16 Nov the sources [2], [4], [5], [7], [8], [9], [11], [12] were read in full through an
   automatic reader, and the text was corrected against them. [1] and [3] rest on abstracts,
   [6] on the documentation of its code.
-- No result is stated: nothing has been measured. After the test run, one sentence
-  announcing the main result goes before "The remainder of the paper".
+- No result is stated: nothing has been measured. The sentence announcing the main result
+  is present as an expectation, marked {.expected} (coloured italics in the PDF). After the
+  test run, replace it by what was found and remove the mark.
 - Section numbers in the last paragraph must match the final paper.
 -->
 
@@ -103,8 +104,12 @@ automatic measures and a listening test. The experiments use L2-ARCTIC
 [13], a corpus of 24 non-native speakers of English with six first
 languages, together with a frozen WavLM-Large encoder and the HiFi-GAN
 vocoder released with [4]. Accent evidence is measured against speakers of
-the target accent that no method has seen. The remainder of the paper is
-organised as follows. Section 2 reviews related work, Section 3 presents the model
+the target accent that no method has seen. [The experiments are expected to
+show that an accent-by-phone component exceeds its placebo level, and that
+the per-phone translation moves accent evidence for unseen speakers at a
+smaller cost in speaker similarity than retrieval. These statements are
+predictions: the experiments have not yet been run.]{.expected} The
+remainder of the paper is organised as follows. Section 2 reviews related work, Section 3 presents the model
 and the editor, Section 4 describes the experimental setup, Section 5
 reports the results, and Section 6 discusses their implications and
 limitations.

@@ -37,6 +37,9 @@
 \setcounter{secnumdepth}{-\maxdimen} % remove section numbering
 \usepackage{graphicx}
 \graphicspath{{../../paper/}{../}}
+\usepackage{xcolor}
+\definecolor{expectedcolour}{HTML}{9A4A00}
+\newcommand{\expected}[1]{\textcolor{expectedcolour}{\itshape #1}}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi

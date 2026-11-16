@@ -5,5 +5,11 @@ linestretch: 2
 indent: true
 colorlinks: true
 header-includes:
-  - \usepackage{graphicx}
-  - \graphicspath{{../../paper/}{../}}
+  - |
+    ```{=latex}
+    \usepackage{graphicx}
+    \graphicspath{{../../paper/}{../}}
+    \usepackage{xcolor}
+    \definecolor{expectedcolour}{HTML}{9A4A00}
+    \newcommand{\expected}[1]{\textcolor{expectedcolour}{\itshape #1}}
+    ```
