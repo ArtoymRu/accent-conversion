@@ -14,7 +14,7 @@ with more speakers per accent extends the curve.
 """
 import numpy as np
 
-from experiments.common import accent_pairs, load_table, setup, show, style, write_csv
+from experiments.common import accent_pairs, load_table, setup, show, style, write_csv, write_meta
 from otaccent import variance
 from otaccent.synthetic import World
 
@@ -40,6 +40,7 @@ def main():
                              signal=float(np.mean([x[f"{kind} signal"] for x in e]))))
     show(rows, ["S", "delta", "error", "predicted", "signal"], "{:.4f}")
     write_csv(cfg.results / "e4_speaker_count.csv", rows)
+    write_meta(cfg, "e4_speaker_count")
 
     plt = style()
     fig, ax = plt.subplots(figsize=(4.2, 3.2))

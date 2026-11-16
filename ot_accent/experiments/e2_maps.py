@@ -5,19 +5,24 @@ accent pair, the test utterances of the held-out source speaker are edited
 towards the target accent by maps fitted on the remaining speakers, vocoded,
 encoded again, and scored:
 
-  accent        cosine of the speaker-centred phone profile to the target accent's
-  accent_hit    1 if the target is the nearest accent
+  accent        cosine of the edited speaker's phone profile to the profile of the HELD-OUT speaker
+                of the target accent, who took no part in fitting the map
+  accent_hit    1 if the target is the nearest of the other accents (held-out references)
+  accent_fit    the same cosine against the speakers the map was fitted on: circular for the
+                maps fitted on them, kept as a diagnostic only
   centre_shift  how far the voice centre moved, in units of the typical distance between speakers
   profile_kept  cosine between the speaker's personal phone profile after and before the edit
   secs, ecapa   speaker cosine to the original recording (Resemblyzer, ECAPA)   (audio_metrics)
-  wer           Whisper word error rate                                          (audio_metrics)
+  wer, cer      Whisper word and character error rate                            (audio_metrics)
+  stoi          intelligibility against the original recording                   (audio_metrics)
   effort        mean squared displacement of the edited frames
 
 Hypotheses: conditional maps beat global ones on accent for held-out
 speakers; translations beat barycentres on identity at equal accent; the
 placebo moves accent by nothing.
 
-    python -m experiments.e2_maps [--synthetic]
+    python -m experiments.e2_maps --folds dev      # tuning
+    python -m experiments.e2_maps --folds test     # the numbers of the paper, once
 
 With --synthetic there is no audio: edited frames are scored directly.
 Finished rows are appended to results/e2_maps.csv, so a run can be resumed.
@@ -26,26 +31,35 @@ import csv
 
 import numpy as np
 
-from experiments.common import accent_pairs, load_frames, load_table, read_csv, setup, show, style, write_csv
-from otaccent import maps, metrics
+from experiments.common import (accent_pairs, load_frames, load_table, read_csv, setup, show, style, write_csv,
+                                write_meta)
+from otaccent import maps, metrics, pace
 from otaccent.stats import centres, conditional_delta, global_delta, moments, profiles
 
-COLUMNS = ["fold", "source", "target", "system", "strength", "accent", "accent_hit", "centre_shift",
-           "profile_kept", "secs", "ecapa", "wer", "effort"]
+COLUMNS = ["fold", "source", "target", "system", "strength", "accent", "accent_hit", "accent_fit",
+           "centre_shift", "profile_kept", "secs", "ecapa", "wer", "cer", "stoi", "effort"]
+PACE_FIT_FRAMES = 3000          # frames per speaker used to fit the PACE-like subspace
 
 
-def build_systems(tab, p, s, src, tgt, pool, k):
+def build_systems(tab, p, s, src, tgt, pool, k, subspace, bank):
     """name -> editor(X, c, strength). All maps are fitted on speakers `src` and `tgt` only."""
-    assert len(src) > 1, "the placebo needs at least two reference speakers of the source accent"
     m = tab.means()
     cen = centres(m, p)
     Delta, delta = conditional_delta(m, p, src, tgt), global_delta(m, p, src, tgt)
-    placebo = conditional_delta(m, p, src[1:], src[:1])        # same accent on both sides: speaker leak only
+    # same accent on both sides: whatever this map does is speaker leak
+    placebo = conditional_delta(m, p, src[1:], src[:1]) if len(src) > 1 else None
     whole = dict(centred=False, conditional=False)
     g_src, g_tgt = moments(tab, src, p, **whole), moments(tab, tgt, p, **whole)
     c_src, c_tgt = moments(tab, src, p), moments(tab, tgt, p)
     pool_X, pool_c, pool_centred = pool
-    return {
+    shifts = {}                                                # one transport problem per utterance and target
+
+    def pace_edit(X, alpha, gamma):
+        key = (X.shape, float(X[0, 0]), float(X[-1, -1]))
+        if key not in shifts:
+            shifts[key] = pace.stage1_shift(X, bank, subspace)
+        return pace.edit(X, bank, subspace, alpha, gamma, k, shift=shifts[key])
+    systems = {
         "placebo": lambda X, c, a: maps.shift(X, c, placebo, lam=a),
         "global shift": lambda X, c, a: maps.shift(X, c, delta=delta, kappa=a),
         "conditional shift": lambda X, c, a: maps.shift(X, c, Delta, lam=a),
@@ -56,7 +70,13 @@ def build_systems(tab, p, s, src, tgt, pool, k):
         "conditional barycentre": lambda X, c, a: maps.barycentre(X, c, pool_X, pool_c, k, a),
         "conditional barycentre, centred":
             lambda X, c, a: maps.barycentre(X - cen[s], c, pool_centred, pool_c, k, a) + cen[s],
+        # our reimplementation of PACE from the paper (see otaccent/pace.py for what we had to assume)
+        "PACE-like, stage 1": lambda X, c, a: pace_edit(X, a, 0.0),
+        "PACE-like": lambda X, c, a: pace_edit(X, 1.0, min(1.0, 0.7 * a)),
     }
+    if placebo is None:
+        del systems["placebo"]
+    return systems
 
 
 def main():
@@ -86,14 +106,25 @@ def main():
         wav = vocoder(Y)
         return wav, encoder(wav, (cfg.edit_layer,))[cfg.edit_layer]
 
-    out_path = cfg.results / "e2_maps.csv"
+    stem = "e2_maps" + (f"_{cfg.tag}" if cfg.tag else "")
+    out_path = cfg.results / f"{stem}.csv"
     done = {(r["fold"], r["source"], r["target"], r["system"], r["strength"]) for r in read_csv(out_path)}
     if not done:
         csv.writer(open(out_path, "w", newline="")).writerow(COLUMNS)
     n_folds = min(len(tab.idx(a)) for a in names)
-    for fold in range(n_folds):
-        held = [tab.speakers[tab.idx(a)[fold]] for a in names]             # one speaker per accent
-        refs = np.stack([profiles(m, p)[tab.idx(a, exclude=held)].mean(0) for a in names])
+    rng = np.random.default_rng(cfg.seed)
+    speech = lambda q: ~q.is_test[q.utt]                                   # frames of the pool utterances
+    for fold in (range(n_folds) if cfg.folds is None else cfg.folds):
+        held_idx = [tab.idx(a)[fold] for a in names]                       # one speaker per accent
+        held = list(tab.speakers[held_idx])
+        fit = lambda a: tab.idx(a, exclude=held)[:cfg.ref_speakers]        # the speakers a map may use
+        refs_fit = np.stack([profiles(m, p)[fit(a)].mean(0) for a in names])
+        refs_held = profiles(m, p)[held_idx]                               # never seen by any map
+        # PACE-like subspace: frame-level PLS against accent labels, on the fitting speakers only
+        sample = [(q.frames[speech(q)], a) for a in names for q in (frames[tab.speakers[i]] for i in fit(a))]
+        sample = [(X[rng.choice(len(X), min(len(X), PACE_FIT_FRAMES), replace=False)], a) for X, a in sample]
+        subspace = pace.fit_subspace(np.concatenate([X for X, _ in sample]),
+                                     np.concatenate([np.full(len(X), a) for X, a in sample]), cfg.pace_dim)
         for source in sorted({a for a, _ in pairs}):
             s = tab.idx(source)[fold]
             f = frames[tab.speakers[s]]
@@ -110,24 +141,30 @@ def main():
                 Z, lab = gather(outputs)
                 Z0, lab0 = gather(identity)
                 prof, present = metrics.profile(Z, lab, p)
-                scores = metrics.accent_scores(prof, present, refs, p)
-                t = list(names).index(target)
-                row = dict(accent=scores[t], accent_hit=float(scores.argmax() == t), secs=np.nan, ecapa=np.nan, wer=np.nan)
+                scores = metrics.accent_scores(prof, present, refs_held, p)
+                t, a0 = list(names).index(target), list(names).index(source)
+                others = [i for i in range(len(names)) if i != a0]
+                row = dict(accent=scores[t], accent_fit=metrics.accent_scores(prof, present, refs_fit, p)[t],
+                           accent_hit=float(others[int(scores[others].argmax())] == t) if t != a0 else np.nan,
+                           secs=np.nan, ecapa=np.nan, wer=np.nan, cer=np.nan, stoi=np.nan)
                 row["centre_shift"] = np.linalg.norm(metrics.centre(Z, lab, p) - metrics.centre(Z0, lab0, p)) / speaker_scale
-                row["profile_kept"] = metrics.profile_kept(prof, metrics.profile(Z0, lab0, p)[0], present, refs, p)
+                row["profile_kept"] = metrics.profile_kept(prof, metrics.profile(Z0, lab0, p)[0], present, refs_fit, p)
                 if audio:
                     for k, enc in voices.items():
                         row[k] = float(np.mean([enc(w) @ e for (w, _), e in zip(outputs, original[k])]))
-                    row["wer"] = asr.wer([str(f.texts[u]) for _, _, u in utts], [asr(w) for w, _ in outputs])
+                    texts, hyps = [str(f.texts[u]) for _, _, u in utts], [asr(w) for w, _ in outputs]
+                    row["wer"], row["cer"] = asr.wer(texts, hyps), asr.cer(texts, hyps)
+                    row["stoi"] = float(np.mean([metrics.stoi(f.wavs[u], w) for (w, _), (_, _, u) in zip(outputs, utts)]))
                 return row
 
             for target in [b for a, b in pairs if a == source]:
-                src, tgt = tab.idx(source, exclude=held), tab.idx(target, exclude=held)
+                src, tgt = fit(source), fit(target)
                 pf = [frames[tab.speakers[t]] for t in tgt]
-                pool = (np.concatenate([q.frames[~q.is_test[q.utt]] for q in pf]),
-                        np.concatenate([q.labels[~q.is_test[q.utt]] for q in pf]),
-                        np.concatenate([q.frames[~q.is_test[q.utt]] - cen[t] for q, t in zip(pf, tgt)]))
-                systems = build_systems(tab, p, s, src, tgt, pool, cfg.knn)
+                pool = (np.concatenate([q.frames[speech(q)] for q in pf]),
+                        np.concatenate([q.labels[speech(q)] for q in pf]),
+                        np.concatenate([q.frames[speech(q)] - cen[t] for q, t in zip(pf, tgt)]))
+                bank = pool[0][rng.choice(len(pool[0]), min(len(pool[0]), cfg.pace_bank), replace=False)]
+                systems = build_systems(tab, p, s, src, tgt, pool, cfg.knn, subspace, bank)
                 chosen = [n for n in systems if cfg.systems is None or n in cfg.systems]
                 runs = [("identity", 0.0, lambda X, c, a: X)] + \
                        [(name, a, systems[name]) for name in chosen for a in cfg.strengths]
@@ -141,22 +178,24 @@ def main():
                                effort=effort, **score(outputs, target))
                     csv.writer(open(out_path, "a", newline="")).writerow([row[k] for k in COLUMNS])
                     if real and fold == 0 and a in (0.0, 1.0):
-                        d = cfg.results / "e2_audio" / f"{source}_to_{target}"
+                        d = cfg.results / f"{stem}_audio" / f"{source}_to_{target}"
                         d.mkdir(parents=True, exist_ok=True)
                         sf.write(d / f"{name.replace(' ', '_').replace(',', '')}.wav", outputs[0][0], features.SR)
                 print(f"fold {fold}: {source} -> {target} done")
-    report(cfg, read_csv(out_path))
+    write_meta(cfg, stem)
+    report(cfg, read_csv(out_path), stem)
 
 
-def report(cfg, rows):
+def report(cfg, rows, stem="e2_maps"):
     """Summary at strength 1 (differences to identity, mean and standard error over items) and the frontier."""
     base = {(r["fold"], r["source"], r["target"]): r for r in rows if r["system"] == "identity"}
     for r in rows:
         b = base[(r["fold"], r["source"], r["target"])]
-        for k in ("accent", "secs", "ecapa", "wer"):
+        for k in ("accent", "secs", "ecapa", "wer", "cer"):
             r["d_" + k] = r[k] - b[k]
     systems = list(dict.fromkeys(r["system"] for r in rows if r["system"] != "identity"))
-    keys = ["d_accent", "accent_hit", "centre_shift", "profile_kept", "d_secs", "d_ecapa", "d_wer", "effort"]
+    keys = ["d_accent", "accent_hit", "centre_shift", "profile_kept", "d_secs", "d_ecapa", "d_wer", "d_cer",
+            "stoi", "effort"]
     summary = []
     for name in systems:
         sel = [r for r in rows if r["system"] == name and r["strength"] == 1.0]
@@ -166,9 +205,9 @@ def report(cfg, rows):
                 v = np.array([r[k] for r in sel])
                 row[k], row[k + "_sem"] = float(v.mean()), float(v.std(ddof=1) / np.sqrt(len(v))) if len(v) > 1 else np.nan
             summary.append(row)
-    print("\nstrength 1, differences to identity resynthesis, mean over folds and pairs (standard errors in the csv)")
+    print("\nstrength 1, all folds present in the file, differences to identity resynthesis (standard errors in the csv)")
     show(summary, ["system", "items"] + keys)
-    write_csv(cfg.results / "e2_summary.csv", summary)
+    write_csv(cfg.results / f"{stem}_summary.csv", summary)
 
     audio = not np.isnan(rows[0]["secs"])
     ykey, ylabel = ("d_secs", "change in speaker cosine (Resemblyzer)") if audio else \
@@ -185,8 +224,8 @@ def report(cfg, rows):
     ax.set(xlabel="accent moved towards target (change in profile cosine)", ylabel=ylabel,
            title="Accent against identity; strength grows along each line")
     ax.legend(fontsize=6, frameon=False)
-    fig.savefig(cfg.results / "e2_frontier.pdf")
-    print(f"wrote {cfg.results / 'e2_frontier.pdf'}")
+    fig.savefig(cfg.results / f"{stem}_frontier.pdf")
+    print(f"wrote {cfg.results / f'{stem}_frontier.pdf'}")
 
 
 if __name__ == "__main__":

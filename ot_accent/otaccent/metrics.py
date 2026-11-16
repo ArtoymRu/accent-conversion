@@ -96,6 +96,17 @@ class Asr:
         import jiwer
         return jiwer.wer([self.norm(r) for r in refs], [self.norm(h) for h in hyps])
 
+    def cer(self, refs, hyps) -> float:
+        import jiwer
+        return jiwer.cer([self.norm(r) for r in refs], [self.norm(h) for h in hyps])
+
+
+def stoi(reference, processed, sr=16000) -> float:
+    """Short-time objective intelligibility of `processed` against a time-aligned `reference`."""
+    from pystoi import stoi as _stoi
+    n = min(len(reference), len(processed))
+    return float(_stoi(reference[:n], processed[:n], sr, extended=False))
+
 
 class Resemblyzer:
     """GE2E d-vectors (the "SECS" of PACE). enc(wav at 16 kHz) -> unit vector."""

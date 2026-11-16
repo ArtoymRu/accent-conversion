@@ -1,0 +1,301 @@
+"""From result files to the paper: numbers, tables, figures. Nothing in the paper is typed by hand.
+
+Reads results/*.csv and writes
+  paper/numbers.yaml       every number the draft cites, by key
+  paper/tables/*.md        the tables
+  paper/figures/*.{pdf,png} the figures
+Parts whose result file is missing are skipped and listed at the end.
+E2 numbers use the test folds only, cross-accent pairs, differences to identity
+resynthesis, with 95% intervals from a bootstrap over source speakers.
+
+    python -m experiments.paper_assets
+
+With --synthetic everything goes to results_synthetic/paper/ instead: a code check, never the paper.
+"""
+import re
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+from experiments.common import read_csv, setup, style
+
+BLUE, ORANGE, AQUA, VIOLET, GREY, INK, MUTED, GRID = \
+    "#2a78d6", "#eb6834", "#1baf7a", "#6250d6", "#a3a299", "#262624", "#6b6a63", "#e6e5df"
+SURFACE = "#fcfcfb"
+
+
+def axes(plt, n, size, **kw):
+    fig, ax = plt.subplots(1, n, figsize=size, facecolor=SURFACE, **kw)
+    for a in np.atleast_1d(ax):
+        a.set_facecolor(SURFACE)
+        a.tick_params(colors=MUTED, length=0)
+        a.grid(color=GRID, lw=0.8)
+        a.set_axisbelow(True)
+        for s in a.spines.values():
+            s.set_visible(False)
+    return fig, ax
+
+
+def idea(plt, out):
+    """Figure 1, a drawn schematic of the idea (invented coordinates, no data): two accents,
+    three speakers each, four phones, in two dimensions."""
+    rng = np.random.default_rng(3)
+    ang = np.pi / 4 + np.arange(4) * np.pi / 2
+    mu = 1.6 * np.c_[np.cos(ang), np.sin(ang)]
+    v = np.array([[0.5, 0.5], [0.1, -0.7], [0.6, 0.1], [-0.6, 0.3]])              # accent B bends each phone
+    u = {0: np.array([[-3.9, 2.0], [-0.9, -2.3], [-4.3, -2.0]]), 1: np.array([[3.5, 2.3], [4.3, -1.7], [0.5, 2.2]])}
+    w = rng.normal(0, 0.08, (2, 3, 4, 2))
+    pts = {a: mu[None] + u[a][:, None] + a * v[None] + w[a] for a in (0, 1)}      # (speakers, phones, 2)
+    col, names = {0: BLUE, 1: ORANGE}, {0: "accent A", 1: "accent B"}
+    closed = lambda q: np.r_[q, q[:1]].T
+    fig, (l, r) = axes(plt, 2, (10, 4.4), gridspec_kw={"wspace": 0.06})
+    for a in (0, 1):
+        for s in range(3):
+            q = pts[a][s]
+            l.fill(*q.T, facecolor=col[a], alpha=0.1, edgecolor="none")
+            l.plot(*closed(q), color=col[a], lw=1.3)
+            l.scatter(*q.T, s=30, color=col[a], edgecolor=SURFACE, lw=1, zorder=3, label=names[a] if s == 0 else None)
+            l.scatter(*q.mean(0), marker="+", s=80, color=col[a], lw=1.8, zorder=4)
+            r.plot(*closed(q - q.mean(0)), color=col[a], lw=0.8, alpha=0.4)
+    c0, c1 = pts[0].mean((0, 1)), pts[1].mean((0, 1))
+    l.annotate("", c1, c0, arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.2))
+    l.text(*((c0 + c1) / 2 + [0, 0.45]), "one global delta", color=INK, ha="center", fontsize=9.5,
+           bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.5))
+    l.set_title("As recorded: one shape per speaker", color=INK, fontsize=10.5, loc="left")
+    l.legend(frameon=False, fontsize=9, loc="lower right", labelcolor=INK)
+    mean = {a: (pts[a] - pts[a].mean(1, keepdims=True)).mean(0) for a in (0, 1)}
+    for a in (0, 1):
+        r.plot(*closed(mean[a]), color=col[a], lw=2.2)
+        r.scatter(*mean[a].T, s=40, color=col[a], edgecolor=SURFACE, lw=1, zorder=3)
+    for k in range(4):
+        r.annotate("", mean[1][k], mean[0][k], arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.2, shrinkA=4, shrinkB=4))
+        r.text(*(mean[0][k] + [[0.5, -0.2], [-0.42, 0.34], [-0.42, -0.34], [0.42, -0.34]][k]),
+               ["/t/", "/w/", "/ae/", "/r/"][k], color=MUTED, ha="center", va="center", fontsize=11)
+    r.set_title("Speaker centres removed: one delta per phone", color=INK, fontsize=10.5, loc="left")
+    for ax in (l, r):
+        ax.set(xticks=[], yticks=[])
+        ax.set_aspect("equal", adjustable="datalim")
+        ax.grid(False)
+        ax.margins(0.1)
+    for ext in ("pdf", "png"):
+        fig.savefig(out / f"fig1_idea.{ext}", dpi=200, facecolor=SURFACE, bbox_inches="tight")
+
+
+MAIN_SYSTEMS = ["placebo", "global shift", "conditional shift", "conditional + global shift", "global affine",
+                "conditional affine", "global barycentre", "conditional barycentre",
+                "conditional barycentre, centred", "PACE-like, stage 1", "PACE-like"]
+METRICS = ["d_accent", "accent_hit", "d_secs", "d_ecapa", "d_wer", "d_cer", "stoi", "centre_shift", "profile_kept",
+           "d_accent_fit"]
+CONTRASTS = [("conditional shift", "placebo"), ("conditional shift", "PACE-like"),
+             ("conditional shift", "global barycentre"), ("PACE-like", "placebo")]
+slug = lambda name: re.sub(r"[^a-z0-9]+", "_", str(name).lower()).strip("_")
+
+
+def bootstrap(values, clusters, n=2000, seed=0):
+    """Mean and 95% interval of `values`, resampling whole clusters (source speakers) with replacement."""
+    values, clusters = np.asarray(values, float), np.asarray(clusters)
+    keep = ~np.isnan(values)
+    values, clusters = values[keep], clusters[keep]
+    if len(values) == 0:
+        return np.nan, np.nan, np.nan
+    ids = np.unique(clusters)
+    sums = np.array([values[clusters == c].sum() for c in ids])
+    counts = np.array([(clusters == c).sum() for c in ids])
+    pick = np.random.default_rng(seed).integers(0, len(ids), (n, len(ids)))
+    means = sums[pick].sum(1) / counts[pick].sum(1)
+    return float(values.mean()), float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))
+
+
+def e0(cfg, num):
+    for r in read_csv(cfg.results / "e0_channel.csv"):
+        for k in ("wer", "secs", "ecapa"):
+            num[f"e0.{slug(r['system'])}.{k}"] = r[k]
+
+
+def e1(cfg, num, out, plt):
+    rows, ids = read_csv(cfg.results / "e1_variance.csv"), read_csv(cfg.results / "e1_accent_id.csv")
+    layers = sorted({int(r["layer"]) for r in rows})
+    get = lambda layer, comp: next(r for r in rows if int(r["layer"]) == layer and r["component"] == comp)
+    comps = list(dict.fromkeys(r["component"] for r in rows))
+    for r in rows:
+        key = f"e1.L{int(r['layer'])}.{slug(r['component'])}"
+        for k in ("share", "loo_min", "loo_max", "placebo_lo", "placebo_hi"):
+            num[f"{key}.{k}"] = 100 * r[k]                                  # percent of the total variance
+    for r in ids:
+        num[f"e1.L{int(r['layer'])}.id_conditional"], num[f"e1.L{int(r['layer'])}.id_global"] = r["conditional"], r["global"]
+    best = max(layers, key=lambda l: get(l, "accent x content")["share"])
+    num["e1.best_layer"] = best
+    num["e1.layers_above_placebo"] = sum(get(l, "accent x content")["share"] > get(l, "accent x content")["placebo_hi"]
+                                         for l in layers)
+    num["e1.n_layers"] = len(layers)
+
+    lines = ["| Component | " + " | ".join(f"L{l}" for l in layers) + " |", "|---|" + "---|" * len(layers)]
+    for c in comps:
+        cells = []
+        for l in layers:
+            r = get(l, c)
+            band = f" ({100 * r['placebo_lo']:.2f} to {100 * r['placebo_hi']:.2f})" if not np.isnan(r["placebo_hi"]) else ""
+            cells.append(f"{100 * r['share']:.2f}{band}")
+        lines.append(f"| {c} | " + " | ".join(cells) + " |")
+    (out / "tables" / "tab2_variance.md").write_text("\n".join(lines) + "\n")
+
+    fig, (a, b) = axes(plt, 2, (9.5, 3.2), gridspec_kw={"wspace": 0.3})
+    x = np.arange(len(layers))
+    for c, col in (("accent x content", BLUE), ("accent (global)", ORANGE)):
+        sel = [get(l, c) for l in layers]
+        a.plot(x, [100 * r["share"] for r in sel], "-o", color=col, lw=2, ms=5, mec=SURFACE, label=c)
+        a.fill_between(x, [100 * r["placebo_lo"] for r in sel], [100 * r["placebo_hi"] for r in sel], color=col, alpha=0.18, lw=0)
+        a.errorbar(x, [100 * r["share"] for r in sel],
+                   [[100 * (r["share"] - r["loo_min"]) for r in sel], [100 * (r["loo_max"] - r["share"]) for r in sel]],
+                   fmt="none", color=col, capsize=2, lw=1)
+    a.axhline(0, color=MUTED, lw=0.6)
+    a.set(xticks=x, xticklabels=layers)
+    a.set_xlabel("layer", color=MUTED)
+    a.set_ylabel("% of frame variance", color=MUTED)
+    a.set_title("Accent terms (bars: leave-one-speaker-out range; band: placebo)", color=INK, fontsize=9, loc="left")
+    a.legend(frameon=False, fontsize=8, labelcolor=INK)
+    for key, col, name in (("conditional", BLUE, "phone profile"), ("global", ORANGE, "speaker centre")):
+        b.plot(x, [next(r for r in ids if int(r["layer"]) == l)[key] for l in layers], "-o", color=col, lw=2, ms=5,
+               mec=SURFACE, label=name)
+    b.set(xticks=x, xticklabels=layers, ylim=(0, 1.05))
+    b.set_xlabel("layer", color=MUTED)
+    b.set_ylabel("accuracy", color=MUTED)
+    b.set_title("Accent of an unseen speaker, identified from", color=INK, fontsize=9, loc="left")
+    b.legend(frameon=False, fontsize=8, labelcolor=INK)
+    for ext in ("pdf", "png"):
+        fig.savefig(out / "figures" / f"fig2_variance.{ext}", dpi=200, facecolor=SURFACE, bbox_inches="tight")
+
+
+def e4(cfg, num):
+    for r in read_csv(cfg.results / "e4_speaker_count.csv"):
+        S, ratio = int(r["S"]), (lambda x: x / r["signal"] if r["signal"] > 0 else np.nan)
+        for k in ("error", "predicted", "signal"):
+            num[f"e4.S{S}.{r['delta']}.{k}"] = r[k]
+        num[f"e4.S{S}.{r['delta']}.error_over_signal"] = ratio(r["error"])
+        if S == 2:      # Proposition 1 carried to the three reference speakers the maps of E2 use
+            num[f"e4.S3.{r['delta']}.rho_predicted"] = ratio(r["predicted"] * 2 / 3)
+
+
+def load_e2(cfg, path):
+    """Test-fold rows of one E2 file, with differences to identity resynthesis added."""
+    rows = [r for r in read_csv(path) if int(r["fold"]) in cfg.test_folds]
+    if not rows:
+        raise FileNotFoundError(f"{path.name} has no rows for the test folds yet")
+    base = {(r["fold"], r["source"], r["target"]): r for r in rows if r["system"] == "identity"}
+    for r in rows:
+        b = base[(r["fold"], r["source"], r["target"])]
+        for k in ("accent", "accent_fit", "secs", "ecapa", "wer", "cer"):
+            r["d_" + k] = r[k] - b[k]
+        r["speaker"], r["item"] = f"{int(r['fold'])}/{r['source']}", (r["fold"], r["source"], r["target"])
+    return rows
+
+
+def e2(cfg, num, out, plt):
+    rows = load_e2(cfg, cfg.results / "e2_maps.csv")
+    cross = [r for r in rows if r["source"] != r["target"]]
+    same = [r for r in rows if r["source"] == r["target"]]
+    num["e2.items"] = len([r for r in cross if r["system"] == "identity"])
+    num["e2.source_speakers"] = len({r["speaker"] for r in cross})
+
+    def table(sel_rows, prefix, path):
+        lines = ["| System | Δ accent | hit | Δ SECS | Δ ECAPA | Δ WER | Δ CER | STOI | centre shift | profile kept "
+                 "| Δ accent (fit) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for name in MAIN_SYSTEMS:
+            sel = [r for r in sel_rows if r["system"] == name and r["strength"] == 1.0]
+            if not sel:
+                continue
+            cells = []
+            for k in METRICS:
+                mean, lo, hi = bootstrap([r[k] for r in sel], [r["speaker"] for r in sel])
+                num[f"{prefix}.{slug(name)}.{k}"], num[f"{prefix}.{slug(name)}.{k}.lo"], num[f"{prefix}.{slug(name)}.{k}.hi"] = mean, lo, hi
+                cells.append("—" if np.isnan(mean) else f"{mean:+.3f} [{lo:+.3f}, {hi:+.3f}]" if k.startswith("d_") else f"{mean:.3f}")
+            lines.append(f"| {name} | " + " | ".join(cells) + " |")
+        path.write_text("\n".join(lines) + "\n")
+
+    table(cross, "e2", out / "tables" / "tab1_main.md")
+    if same:
+        table(same, "e2same", out / "tables" / "tab3_same_accent.md")
+    for path in sorted(cfg.results.glob("e2_maps_*.csv")):               # variant runs: e2_maps_<tag>.csv
+        tag = path.stem[len("e2_maps_"):]
+        if not tag.endswith("summary"):
+            try:
+                variant = load_e2(cfg, path)
+            except FileNotFoundError:
+                continue
+            if tag == "same":                                             # the same-accent control of M1
+                table(variant, "e2same", out / "tables" / "tab3_same_accent.md")
+            else:
+                table([r for r in variant if r["source"] != r["target"]], f"e2[{tag}]",
+                      out / "tables" / f"tab_e2_{tag}.md")
+
+    # paired differences between two systems on the same items, at strength 1
+    at1 = lambda name: {r["item"]: r for r in cross if r["system"] == name and r["strength"] == 1.0}
+    for a, b in CONTRASTS:
+        ra, rb = at1(a), at1(b)
+        items = sorted(set(ra) & set(rb))
+        for k in METRICS:
+            if items:
+                mean, lo, hi = bootstrap([ra[i][k] - rb[i][k] for i in items], [ra[i]["speaker"] for i in items])
+                key = f"e2.contrast.{slug(a)}__{slug(b)}.{k}"
+                num[key], num[key + ".lo"], num[key + ".hi"] = mean, lo, hi
+
+    # accent against identity as strength grows, and each system's speaker cosine at the accent level of the baseline
+    audio = not np.isnan(cross[0]["secs"])
+    ykey = "d_secs" if audio else "centre_shift"
+    curves = {}
+    for name in MAIN_SYSTEMS:
+        strengths = sorted({r["strength"] for r in cross if r["system"] == name})
+        pts = [[r for r in cross if r["system"] == name and r["strength"] == a] for a in strengths]
+        if pts:
+            curves[name] = (np.array([0.0] + [np.mean([r["d_accent"] for r in q]) for q in pts]),
+                            np.array([0.0] + [np.nanmean([r[ykey] for r in q]) for q in pts]))
+    ref = curves.get("PACE-like")
+    if ref is not None and len(ref[0]) > 1:
+        level = ref[0][list(sorted({r["strength"] for r in cross if r["system"] == "PACE-like"})).index(1.0) + 1]
+        num["e2.iso.accent_level"] = float(level)
+        for name, (acc, y) in curves.items():
+            order = np.argsort(acc)
+            reached = acc.max() >= level
+            num[f"e2.iso.{slug(name)}.{ykey}"] = float(np.interp(level, acc[order], y[order])) if reached else np.nan
+            num[f"e2.iso.{slug(name)}.reaches_level"] = bool(reached)
+    fig, ax = axes(plt, 1, (5.2, 3.6))
+    palette = [GREY, ORANGE, BLUE, "#eda100", "#e87ba4", VIOLET, "#e34948", AQUA, "#008300", "#8a5a00", INK]
+    for (name, (acc, y)), col in zip(curves.items(), palette):
+        ax.plot(acc, y, "-o", color=col, lw=2.4 if name == "conditional shift" else 1.2, ms=3.5, label=name)
+    if not audio:
+        ax.invert_yaxis()
+    ax.set_xlabel("accent moved towards the target (Δ profile cosine, held-out references)", color=MUTED, fontsize=8)
+    ax.set_ylabel("Δ speaker cosine (Resemblyzer)" if audio else "shift of the voice centre", color=MUTED, fontsize=8)
+    ax.legend(frameon=False, fontsize=6, labelcolor=INK)
+    for ext in ("pdf", "png"):
+        fig.savefig(out / "figures" / f"fig3_frontier.{ext}", dpi=200, facecolor=SURFACE, bbox_inches="tight")
+
+
+def main():
+    cfg = setup(__doc__)
+    plt = style()
+    out = cfg.results / "paper" if cfg.synthetic else Path("paper")
+    for sub in ("tables", "figures"):
+        (out / sub).mkdir(parents=True, exist_ok=True)
+    num, skipped = {}, []
+    idea(plt, out / "figures")
+    for name, part in (("e0_channel", lambda: e0(cfg, num)), ("e1_variance", lambda: e1(cfg, num, out, plt)),
+                       ("e4_speaker_count", lambda: e4(cfg, num)), ("e2_maps", lambda: e2(cfg, num, out, plt))):
+        try:
+            if not (cfg.results / f"{name}.csv").exists():
+                raise FileNotFoundError("no result file yet")
+            part()
+        except FileNotFoundError as e:
+            skipped.append(f"{name} ({e})")
+    clean = {k: (None if isinstance(v, float) and np.isnan(v) else v.item() if hasattr(v, "item") else v)
+             for k, v in sorted(num.items())}
+    header = "# Generated by experiments/paper_assets.py from results/. Do not edit by hand.\n"
+    (out / "numbers.yaml").write_text(header + yaml.safe_dump(clean, sort_keys=True))
+    print(f"wrote {len(clean)} numbers, tables and figures to {out}/")
+    if skipped:
+        print("skipped:", "; ".join(skipped))
+
+
+if __name__ == "__main__":
+    main()

@@ -4,12 +4,20 @@ Working repository for a paper on accent transfer by editing frozen speech
 representations. Target: Interspeech 2027.
 
 > [!IMPORTANT]
-> **Status, 12 Nov 2026. Nothing here has been measured on accented speech.**
+> **Status, 16 Nov 2026. Nothing here has been measured on accented speech.**
 > The code exists and its estimators are tested, the channel has been run on a
 > single clip of real speech, and that is all. Every statement below about
 > accent is a hypothesis with the experiment that will test it. No number from
 > earlier pilots or from AccentFlow is used as evidence; they are the source of
 > the ideas only.
+
+| To do this | Read |
+|---|---|
+| Understand the idea, the model and the measurements | this file |
+| Run the experiments, in order, and record them | [JOURNAL.md](JOURNAL.md) |
+| Know the rules for whoever runs them, human or agent | [AGENTS.md](AGENTS.md) |
+| Read or edit the paper draft | [paper/paper.md](paper/paper.md) |
+| Find a paper or its code | [REFERENCES.md](REFERENCES.md) |
 
 **Contents:** [1 Question](#1-question) ·
 [2 Where the field is](#2-where-the-field-is) ·
@@ -304,8 +312,9 @@ survive resynthesis to count.
 
 | Quantity | Definition | What it cannot show |
 |---|---|---|
-| `accent` | cosine between the edited speaker's profile and the target accent's mean profile, both relative to the mean over accents | lives in the space we edit; not a listener |
-| `accent_hit` | 1 if the target accent is the nearest | same |
+| `accent` | cosine between the edited speaker's profile and the profile of the **held-out speaker of the target accent**, both relative to the mean over accents. No map has seen that speaker | lives in the space we edit; one reference speaker per fold; not a listener |
+| `accent_hit` | 1 if the target is the nearest of the other accents' held-out speakers | same |
+| `accent_fit` | as `accent`, against the mean profile of the speakers the maps were fitted on | **circular** for retrieval maps, whose output frames come from those speakers. A diagnostic, never a claim |
 | `centre_shift` | displacement of the content-balanced centre, in typical distances between speakers | sees only the global part of the voice |
 | `profile_kept` | cosine between the personal profile after and before, with the span of accent profiles projected out | accent subspace is estimated from few speakers |
 
@@ -315,27 +324,34 @@ blind to it by construction.
 
 ### 4.5 From audio
 
-Word error rate with Whisper; speaker cosine to the original recording with
-Resemblyzer (the "SECS" of PACE) and with ECAPA-TDNN. All differences are
-taken to identity resynthesis through the same channel, not to the original.
+Word and character error rate with Whisper; STOI against the original;
+speaker cosine to the original recording with Resemblyzer (the "SECS" of
+PACE) and with ECAPA-TDNN. All differences are taken to identity resynthesis
+through the same channel, not to the original. Intervals come from a
+bootstrap over source speakers, because utterances and pairs of one speaker
+are not independent.
 
 ### 4.6 Not yet in the code
 
-- An accent metric in an **independent** encoder, speaker-disjoint.
-- The classifier PACE uses, to report on their scale.
-- A listening test. No automatic number replaces it.
+- An accent metric in an **independent** encoder (journal task T2).
+- The classifier PACE uses, to report on their scale (task T1).
+- A listening test (entry E8, task T5). No automatic number replaces it.
 
 ---
 
 ## 5. Experiments, in order
+
+This section is the overview. The binding plan, with data, commands,
+predictions, decision rules and the log of what happened, is
+[JOURNAL.md](JOURNAL.md); where the two differ, the journal holds.
 
 Each step has a pass condition. Nothing later is interpretable if an earlier
 gate fails.
 
 ```mermaid
 flowchart TD
-    R0["R0 channel: is resynthesis clean?"] -->|yes| R1["R1 reproduce the retrieval baseline on PACE's protocol"]
-    R0 -->|no| X0["no audio claims: analysis only"]
+    E0["E0 channel: is resynthesis clean?"] -->|yes| R1["R1 reproduce the retrieval baseline on PACE's protocol"]
+    E0 -->|no| X0["no audio claims: analysis only"]
     R1 --> E1["E1 variance: is accent x phone above placebo?"]
     E1 -->|yes| E4["E4 speaker count: does the 1/S law hold?"]
     E1 -->|no| X1["H1 is false: write the negative result"]
@@ -345,7 +361,7 @@ flowchart TD
     E8 --> W["write"]
 ```
 
-### R0. Channel gate (`e0_channel.py`)
+### E0. Channel gate (`e0_channel.py`)
 
 *Question.* Does WavLM → HiFi-GAN resynthesis, with nothing edited, keep the
 words and the voice of L2-ARCTIC speakers?
@@ -359,9 +375,12 @@ vocoders, and `results/e0_audio/` does not sound robotic.
 describes it, PACE's "original WavLM retrieval" and "reference replacement".
 Run it on accent → accent pairs of L2-ARCTIC and score with their metrics.
 *Pass.* Speaker similarity and WER in the neighbourhood of their table.
-*Open.* Their accent classifier has to be located; their first stage (PLS
-subspace and unbalanced transport) has to be reimplemented from the paper, and
-the subspace dimension is not stated there.
+*State.* Their code is not public. `otaccent/pace.py` reimplements both
+stages from the paper's description (systems `PACE-like, stage 1` and
+`PACE-like`); the choices the paper does not fix, the subspace dimension
+among them, are listed at the top of that file. Until this experiment has
+run, nothing says the reimplementation behaves like the original.
+*Open.* Their accent classifier has to be located.
 
 ### E1. Where accent lives, with the placebo (`e1_variance.py`)
 
@@ -385,8 +404,11 @@ speakers per accent is used.
 ### E2. Every map on held-out speakers (`e2_maps.py`)
 
 *Question.* H2 and H3.
-*Method.* Section 6. The `placebo` system is E3 in audio; several strengths
-give E6.
+*Method.* Section 6. Strengths and the vocoder are chosen on fold 0; folds
+1 to 3 are then run once. The `placebo` system is E3 in audio; several
+strengths give E6. A same-accent control (each speaker converted towards
+other speakers of their own accent) shows how much "accent evidence" a map
+gains from the voice alone.
 *Supports H2 if* `conditional shift` raises accent evidence above `placebo`
 after the vocoder, and barycentres raise it with a larger `centre_shift` and a
 lower `profile_kept`.
@@ -415,8 +437,11 @@ direction with a second corpus, for the translation cascade.
 - **Data.** L2-ARCTIC: 24 speakers, six first languages, four speakers each,
   the same prompts for everyone, phone alignments shipped with the corpus.
 - **Folds.** Fold $f$ holds out the $f$-th speaker (sorted by name) of every
-  accent; four folds. A held-out speaker enters no statistic, no reference
-  profile and no retrieval pool.
+  accent; four folds. A held-out speaker enters no statistic, no map, no
+  subspace and no retrieval pool. Fold 0 is for development, folds 1 to 3
+  are reported.
+- **Accent reference.** The held-out speaker of the target accent, whom no
+  map has seen.
 - **Utterances.** The same sentences are held out as test utterances for
   every speaker and enter no statistic.
 - **Pairs.** Accent → accent, all 30 ordered pairs by default, as in PACE.
@@ -439,11 +464,21 @@ otaccent/
   maps.py        editors: shift, diagonal Gaussian map, barycentre
   variance.py    components, placebo, leave-one-speaker-out, error of a delta
   metrics.py     accent from the phone profile; WER; speaker cosines
+  pace.py        the baseline: PACE reimplemented from its paper (assumptions listed in the file)
   synthetic.py   a world that obeys the model with known components (for tests)
-experiments/     extract.py, e0_channel.py, e1_variance.py, e4_speaker_count.py, e2_maps.py,
-                 overview_figures.py (summary figures from the result files; also draws the schematic)
-tests/           the propositions as unit tests
+experiments/
+  s0_data.py     what the corpus contains (no GPU)
+  extract.py     frames and statistics into cache/ (GPU, once)
+  e0_channel.py, e1_variance.py, e4_speaker_count.py, e2_maps.py
+  paper_assets.py   results/ -> paper/numbers.yaml, paper/tables/, paper/figures/
+paper/
+  paper.md       the draft; every number is a placeholder
+  build.py       fills the placeholders and lists what is missing
+results/         written by the experiments; committed, except audio
+tests/           the propositions as unit tests, and the scripts end to end
 config.yaml      paths and the few numbers that matter
+JOURNAL.md       plan and record of every experiment
+AGENTS.md        rules for whoever runs them
 ```
 
 Everything in E1 and E4, and every fitted map, is a function of one table:
@@ -468,12 +503,20 @@ wav = vocoder(Y)
 pip install -r requirements.txt
 # config.yaml: set l2_arctic; point cache/ at persistent storage
 python -m pytest -q                      # estimators against a world with known truth
+python -m experiments.s0_data            # what the corpus contains
 python -m experiments.extract            # once, GPU, resumable
 python -m experiments.e0_channel         # then listen to results/e0_audio
 python -m experiments.e1_variance
 python -m experiments.e4_speaker_count
-python -m experiments.e2_maps            # resumable
+python -m experiments.e2_maps --folds dev    # tuning; resumable
+python -m experiments.e2_maps --folds test   # once, with the settings logged in the journal
+python -m experiments.paper_assets       # results -> numbers, tables, figures of the paper
+python paper/build.py                    # the draft with its numbers filled in
 ```
+
+Any config entry can be overridden for one run with `--set key=value`; a run
+with `--set tag=name` writes `results/e2_maps_name.csv` and leaves the main
+file alone. Every run writes a `.meta.json` with the commit and the config.
 
 Result tables and figures in `results/` are committed; audio is not.
 
@@ -487,15 +530,19 @@ Its output is not a result and must not be reported as one.
 
 | Verified | How |
 |---|---|
-| Estimators recover known components; accent terms vanish under the placebo; $`\hat\Delta_c`$ is invariant to speaker translations; the error of a delta equals $2/S$ times the variance; a translation keeps centre and personal profile, a barycentre replaces them; editors are the identity at zero strength and spare silence | `python -m pytest`, 9 tests on a synthetic world |
+| Estimators recover known components; accent terms vanish under the placebo; $`\hat\Delta_c`$ is invariant to speaker translations; the error of a delta equals $2/S$ times the variance; a translation keeps centre and personal profile, a barycentre replaces them; editors are the identity at zero strength and spare silence | `python -m pytest`, on a synthetic world |
 | `Encoder` returns exactly the frames of the kNN-VC fast path; both vocoders produce audio | one clip of real speech, CPU |
 | Resemblyzer wrapper | same clip: cosine between the original and its resynthesis 0.96 (plain vocoder) and 0.91 (prematched vocoder). One clip of one unknown speaker, not L2-ARCTIC |
-| `extract → e1 → e4 → e2` runs end to end with the real encoder and vocoder | a fabricated mini-corpus in the L2-ARCTIC layout: real audio, invented alignments |
+| `extract → e1 → e4 → e2` runs end to end with the real encoder and vocoder | a fabricated mini-corpus in the L2-ARCTIC layout: real audio, invented alignments. Run before the held-out accent reference and the PACE-like systems were added |
+| `metrics.stoi` | one clip against itself and against a noisy copy |
+| `e2_maps`, `paper_assets` and `paper/build.py` run end to end and name their outputs correctly; the bootstrap resamples speakers | `python -m pytest` and runs with `--synthetic` |
 
 | Not verified | Consequence |
 |---|---|
 | The loader on the real L2-ARCTIC `textgrid/` files | if `extract.py` finds nothing, look at `corpus.py` |
-| `metrics.Asr` and `metrics.Ecapa` | never run; `accent_l2/src/resynth/audio_metrics.py` has tested equivalents |
+| `metrics.Asr` (WER, CER) and `metrics.Ecapa` | never run: their weights could not be downloaded where the code was written. `accent_l2/src/resynth/audio_metrics.py` has tested equivalents |
+| `otaccent/pace.py` against the original PACE | no public code to compare with. On synthetic data the transport solver warned that it had not converged. Journal entry R1 decides whether it may be called a baseline |
+| `s0_data.py` on the real corpus | written without access to it |
 | Every statement about accent | that is what the experiments are for |
 
 ---
@@ -526,13 +573,14 @@ Its output is not a result and must not be reported as one.
 Paper deadline: 9 February 2027 according to a tracker that reads the
 conference's dates page. To be confirmed on the official site.
 
-| Weeks | Work | Gate |
+| Weeks | Work (journal entries) | Gate |
 |---|---|---|
-| 1 (to 18 Nov) | Read PACE, StateVC, the phoneme-aware identification paper and MKL-VC in full. `extract.py` and R0 on L2-ARCTIC. | resynthesis is clean |
-| 2–3 (to 2 Dec) | R1. E1 and E4. | accent × phone above placebo, or stop |
-| 4–5 (to 16 Dec) | E2 on all pairs; independent accent metric; listen ourselves. | the shift beats the placebo after the vocoder |
-| 6–7 (to 30 Dec) | Fix what fails; ablations; freeze systems; prepare E8. | systems frozen |
-| 8–9 (to 13 Jan) | E8: pilot, then full. | listener data in |
+| 1 (to 22 Nov) | S0, extraction, E0. Read PACE, StateVC, the phoneme-aware identification paper and MKL-VC in full; check the PACE numbers in R1 against the PDF. | resynthesis is clean |
+| 2 (to 29 Nov) | E1, E4. Task T1 (the PACE classifier). | accent × phone above placebo, or stop |
+| 3–4 (to 13 Dec) | M1, R1, E2-dev. Task T2 (independent encoder). | settings logged; baseline reproduced or the gap stated |
+| 5 (to 20 Dec) | E2-test, once. Listen ourselves. | the shift beats the placebo after the vocoder |
+| 6–7 (to 3 Jan) | E5. Task T5 and the E8 pilot. | systems frozen |
+| 8–9 (to 17 Jan) | E8 in full. | listener data in |
 | 10–12 (to 8 Feb) | Write, internal review, demo page, submit. | |
 
 Introduction, related work and section 3 can be written from week 1.

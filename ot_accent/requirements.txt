@@ -13,3 +13,7 @@ openai-whisper
 jiwer
 speechbrain
 resemblyzer
+pystoi
+# baselines
+scikit-learn
+pot

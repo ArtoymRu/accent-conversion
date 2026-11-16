@@ -1,0 +1,18 @@
+# results
+
+Written by the experiments, never by hand. Tables, figures and run metadata
+are committed; audio (`*_audio/`) is not.
+
+| File | Written by | Journal entry |
+|---|---|---|
+| `s0_speakers.csv`, `s0_phones.csv` | `experiments/s0_data.py` | S0 |
+| `e0_channel.csv`, `e0_audio/` | `experiments/e0_channel.py` | E0 |
+| `e1_variance.csv`, `e1_accent_id.csv`, `e1_variance.pdf` | `experiments/e1_variance.py` | E1 |
+| `e4_speaker_count.csv`, `.pdf` | `experiments/e4_speaker_count.py` | E4 |
+| `e2_maps.csv`, `e2_maps_summary.csv`, `e2_maps_frontier.pdf`, `e2_maps_audio/` | `experiments/e2_maps.py` | E2-dev (fold 0), E2-test (folds 1–3) |
+| `e2_maps_<tag>.csv` and companions | `experiments/e2_maps.py --set tag=<tag>` | M1 (`same`), R1 (`r1`…), E5 (`S1`, `S2`, `plain`) |
+| `<name>.meta.json` | every experiment | commit, config, command, time of the run |
+
+Every row of an `e2_maps*.csv` file is one (fold, source accent, target
+accent, system, strength): absolute metric values. Differences to `identity`
+are computed downstream, in `experiments/paper_assets.py`.

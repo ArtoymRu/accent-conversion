@@ -132,3 +132,70 @@ def test_loso_accent_identification_prefers_the_conditional_view():
     tab = World(n_accents=6, speakers_per_accent=4, seed=4, var={"speaker": 6.0}).table()
     acc = metrics.loso_accent_id(tab)
     assert acc["conditional"] > 0.9 > acc["global"]
+
+
+# ---- plumbing that the paper depends on ----------------------------------------
+
+def test_pace_reimplementation_is_identity_at_zero_and_moves_otherwise(world):
+    from otaccent import pace
+    labels = np.tile(np.arange(world.K), 10)
+    X = np.concatenate([world.frames(s, labels) for s in range(16)])
+    accents = np.repeat(world.accent_of[:16], len(labels))
+    sub = pace.fit_subspace(X, accents, dim=8)
+    assert np.allclose(sub[2] @ sub[2].T, np.eye(8), atol=1e-4)
+    src, bank = world.frames(0, labels), X[accents == 1]
+    assert np.allclose(pace.edit(src, bank, sub, alpha=0, gamma=0), src, atol=1e-4)
+    moved = pace.edit(src, bank, sub, alpha=1, gamma=0.7)
+    assert np.isfinite(moved).all() and not np.allclose(moved, src, atol=1e-2)
+
+
+def test_bootstrap_resamples_speakers_not_items():
+    from experiments.paper_assets import bootstrap
+    values = np.r_[np.zeros(50), np.ones(50)]
+    by_item = bootstrap(values, np.arange(100))
+    by_speaker = bootstrap(values, np.r_[np.zeros(50), np.ones(50)])
+    assert by_item[0] == by_speaker[0] == 0.5
+    assert (by_speaker[2] - by_speaker[1]) > 2 * (by_item[2] - by_item[1])     # two speakers: a wide interval
+
+
+def test_paper_build_fills_known_numbers_and_flags_missing_ones(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build", "paper/build.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    (tmp_path / "t.md").write_text("| a |\n|---|\n| 1 |\n")
+    text, missing = build.fill("x={{a.b|.2f}} n={{n}} y={{c}} {{table:t}} {{table:none}}",
+                               {"a.b": 0.12345, "n": 7, "c": None}, tmp_path)
+    assert "x=0.12 n=7" in text and "| 1 |" in text
+    assert missing == ["c", "table:none"] and "**[TBD: c]**" in text
+
+
+def test_accent_pairs():
+    from types import SimpleNamespace
+    from experiments.common import accent_pairs
+    names = ["a", "b", "c"]
+    assert len(accent_pairs(SimpleNamespace(pairs="all"), names)) == 6
+    assert accent_pairs(SimpleNamespace(pairs="same"), names) == [("a", "a"), ("b", "b"), ("c", "c")]
+    assert accent_pairs(SimpleNamespace(pairs=[["a", "c"]]), names) == [("a", "c")]
+
+
+def test_e2_runs_end_to_end_and_names_its_files_by_tag(tmp_path):
+    """The whole E2 script on the synthetic world, same-accent pairs: every output file carries the tag."""
+    import os, subprocess, sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    run = lambda *args: subprocess.run([sys.executable, "-m", *args, "--config", str(root / "config.yaml"), "--synthetic"],
+                                       cwd=tmp_path, env={**os.environ, "PYTHONPATH": str(root)}, check=True,
+                                       capture_output=True)
+    run("experiments.e2_maps", "--folds", "test", "--set", "tag=t", "--set", "pairs=same", "--set", "strengths=[1.0]",
+        "--set", 'systems=["placebo", "global barycentre"]')
+    out = tmp_path / "results_synthetic"
+    assert {p.name for p in out.iterdir()} == {"e2_maps_t.csv", "e2_maps_t_summary.csv", "e2_maps_t_frontier.pdf",
+                                               "e2_maps_t.meta.json"}
+    rows = [line.split(",") for line in (out / "e2_maps_t.csv").read_text().splitlines()]
+    head, rows = rows[0], rows[1:]
+    assert all(r[head.index("source")] == r[head.index("target")] for r in rows)       # --set wins over the synthetic default
+    assert {r[head.index("fold")] for r in rows} == {"1", "2", "3"}                    # test folds only
+    # retrieval from other speakers of the same accent: the voice moves, the placebo translation leaves it
+    mean = lambda system, k: np.mean([float(r[head.index(k)]) for r in rows if r[head.index("system")] == system])
+    assert mean("global barycentre", "centre_shift") > 10 * mean("placebo", "centre_shift")

@@ -11,7 +11,7 @@ downstream means anything.
 import numpy as np
 import soundfile as sf
 
-from experiments.common import load_frames, load_table, setup, show, write_csv
+from experiments.common import load_frames, load_table, setup, show, write_csv, write_meta
 from otaccent import features, metrics
 
 
@@ -46,6 +46,7 @@ def main():
             for name, h in hyps.items()]
     show(rows, ["system", "wer"] + list(voices))
     write_csv(cfg.results / "e0_channel.csv", rows)
+    write_meta(cfg, "e0_channel")
     print(f"listen: {audio}")
 
 

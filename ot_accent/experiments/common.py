@@ -14,14 +14,24 @@ def setup(description) -> SimpleNamespace:
     """Parse the command line and read the config. `--synthetic` swaps the corpora for a known world."""
     ap = argparse.ArgumentParser(description=description)
     ap.add_argument("--config", default="config.yaml")
-    ap.add_argument("--synthetic", action="store_true", help="run on a synthetic world, no data or GPU needed")
+    ap.add_argument("--synthetic", action="store_true", help="code check on a synthetic world; never a result")
+    ap.add_argument("--folds", choices=["dev", "test", "all"], default="all",
+                    help="which folds to run where folds matter: dev_folds, test_folds or all")
+    ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
+                    help="override one config entry, value in YAML syntax; may be repeated")
     args = ap.parse_args()
-    cfg = SimpleNamespace(**yaml.safe_load(open(args.config)), synthetic=args.synthetic)
-    if cfg.synthetic:
-        cfg.cache, cfg.results = "cache_synthetic", "results_synthetic"
-        cfg.layers, cfg.accents, cfg.pairs = [cfg.edit_layer], None, "cyclic"
-        if not list(Path(cfg.cache).glob("*.npz")):
-            write_synthetic_cache(cfg)
+    values = yaml.safe_load(open(args.config))
+    if args.synthetic:                      # a small known world; anything given with --set still wins
+        values.update(cache="cache_synthetic", results="results_synthetic", layers=[values["edit_layer"]],
+                      accents=None, pairs="cyclic", pace_bank=3000)
+    for item in args.set:
+        key, value = item.split("=", 1)
+        assert key in values, f"--set {key}: no such entry in {args.config}"
+        values[key] = yaml.safe_load(value)
+    cfg = SimpleNamespace(**values, synthetic=args.synthetic)
+    cfg.folds = {"dev": cfg.dev_folds, "test": cfg.test_folds, "all": None}[args.folds]
+    if cfg.synthetic and not list(Path(cfg.cache).glob("*.npz")):
+        write_synthetic_cache(cfg)
     cfg.cache, cfg.results = Path(cfg.cache), Path(cfg.results)
     cfg.results.mkdir(parents=True, exist_ok=True)
     return cfg
@@ -44,6 +54,8 @@ def accent_pairs(cfg, names) -> list[tuple[str, str]]:
     names = list(names)
     if cfg.pairs == "all":
         return [(a, b) for a in names for b in names if a != b]
+    if cfg.pairs == "same":                 # the same-accent control: only the voice can change
+        return [(a, a) for a in names]
     if cfg.pairs == "cyclic":
         return [(a, names[(i + 1) % len(names)]) for i, a in enumerate(names)]
     return [tuple(pair) for pair in cfg.pairs]
@@ -88,6 +100,17 @@ def write_synthetic_cache(cfg, speakers_per_accent=4, seed=0):
         stats = {cfg.edit_layer: (full.n[s], full.sx[s], full.sxx[s])}
         save_speaker(Path(cfg.cache) / f"{name}.npz", full.accents[s], [cfg.edit_layer], stats, frames, labels,
                      is_test, [""] * len(labels), [np.zeros(0)] * len(labels))
+
+
+def write_meta(cfg, name):
+    """Provenance of a run, next to its results: commit, config, time, command line."""
+    import json, platform, subprocess, sys, time
+    git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True).stdout.strip()
+    meta = dict(experiment=name, time=time.strftime("%Y-%m-%d %H:%M:%S %z"), commit=git("rev-parse", "HEAD"),
+                uncommitted_code=bool(git("status", "--porcelain", "--", "otaccent", "experiments", "config.yaml")),
+                synthetic=cfg.synthetic, command=" ".join(sys.argv), python=platform.python_version(),
+                config={k: str(v) for k, v in vars(cfg).items()})
+    json.dump(meta, open(cfg.results / f"{name}.meta.json", "w"), indent=1)
 
 
 def style():

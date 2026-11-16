@@ -13,7 +13,7 @@ phonetic layers. Refuted if it sits inside the band at every layer.
 """
 import numpy as np
 
-from experiments.common import load_table, setup, show, style, write_csv
+from experiments.common import load_table, setup, show, style, write_csv, write_meta
 from otaccent import metrics, variance
 
 PARTS = ["content", "speaker", "accent (global)", "speaker x content", "accent x content", "residual"]
@@ -41,6 +41,7 @@ def main():
     show(ids, ["layer", "conditional", "global"])
     write_csv(cfg.results / "e1_variance.csv", rows)
     write_csv(cfg.results / "e1_accent_id.csv", ids)
+    write_meta(cfg, "e1_variance")
 
     plt = style()
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(9, 3.6), gridspec_kw={"wspace": 0.3})

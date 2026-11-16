@@ -6,3 +6,4 @@ cache_synthetic/
 results_synthetic/
 # result tables and figures are committed; audio is not
 results/*_audio/
+paper/build/

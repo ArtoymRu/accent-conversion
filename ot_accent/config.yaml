@@ -11,11 +11,17 @@ max_utts: null                  # utterances per speaker used for statistics; nu
 test_utts: 10                   # per speaker: held out of all statistics, edited and scored (E0, E2)
 pool_utts: 100                  # per speaker: frames kept as neighbours for barycentric maps
 
+dev_folds: [0]                  # everything tunable is tuned here (run with --folds dev)
+test_folds: [1, 2, 3]           # reported in the paper; run once, with frozen settings (--folds test)
 accents: null                   # accents used by the experiments; null = every accent in the cache
-pairs: all                      # E2, E4: all | cyclic | [[source, target], ...]
+pairs: all                      # E2, E4: all | cyclic | same | [[source, target], ...]
+ref_speakers: null              # E2: reference speakers per accent used to fit a map; null = all available
 systems: null                   # E2: null = every map, or a list of names from e2_maps.build_systems
 strengths: [1.0]                # E2: add 0.5, 1.5, 2.0 for the strength sweep (E6)
+tag: ""                         # E2: a variant run writes results/e2_maps_<tag>.csv and leaves the main file alone
 knn: 4
+pace_dim: 16                    # dimension of the PACE-like accent subspace (not stated in the paper)
+pace_bank: 50000                # target-accent frames kept as the PACE-like bank
 prematched_vocoder: true        # vocoder trained on kNN-matched frames: more tolerant of edited frames
 audio_metrics: true             # WER (Whisper), speaker cosine (Resemblyzer and ECAPA); false = frame metrics only
 whisper: base                   # PACE reports Whisper-base
