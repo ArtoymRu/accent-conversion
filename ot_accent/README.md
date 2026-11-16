@@ -18,6 +18,7 @@ representations. Target: Interspeech 2027.
 | Know the rules for whoever runs them, human or agent | [AGENTS.md](AGENTS.md) |
 | Read or edit the paper draft | [paper/paper.md](paper/paper.md) |
 | Find a paper or its code | [REFERENCES.md](REFERENCES.md) |
+| Find the texts for the English exam | [english/](english/README.md) |
 
 **Contents:** [1 Question](#1-question) ·
 [2 Where the field is](#2-where-the-field-is) ·
@@ -474,6 +475,7 @@ experiments/
 paper/
   paper.md       the draft; every number is a placeholder
   build.py       fills the placeholders and lists what is missing
+english/         the paper part by part for the English exam; build.py makes the PDFs
 results/         written by the experiments; committed, except audio
 tests/           the propositions as unit tests, and the scripts end to end
 config.yaml      paths and the few numbers that matter

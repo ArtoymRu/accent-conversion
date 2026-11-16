@@ -83,6 +83,7 @@ in [paper/paper.md](paper/paper.md). Follow the journal in order.
 | Tables and figures of the paper | `paper/tables/`, `paper/figures/` | `experiments/paper_assets.py` |
 | The draft | `paper/paper.md` | humans and you, text only |
 | The filled draft | `paper/build/paper.md` (not in git) | `paper/build.py` |
+| Texts for the English exam, one file per part | `english/` and `english/pdf/` | humans and you, text only; `english/build.py` |
 | Plan and record | `JOURNAL.md` | you fill the logs |
 | References and what we have read | `REFERENCES.md` | whoever reads |
 
