@@ -41,9 +41,14 @@ class Utterance:
 
     def text(self) -> str:
         """Reference transcript."""
-        if self.align.suffix == ".lab":
-            return _festvox_prompts(self.wav.parents[1] / "etc" / "txt.done.data")[self.utt]
+        prompts = self.wav.parents[1] / "etc" / "txt.done.data"          # CMU ARCTIC, whichever alignment
+        if prompts.exists():
+            return _festvox_prompts(prompts)[self.utt]
         return (self.wav.parents[1] / "transcript" / f"{self.utt}.txt").read_text().strip()
+
+    def annotation(self) -> Path:
+        """Manual phone annotation of L2-ARCTIC (a subset of utterances); may not exist."""
+        return self.wav.parents[1] / "annotation" / f"{self.utt}.TextGrid"
 
     def phones(self) -> list[tuple[float, float, int]]:
         """[(start_s, end_s, phone_id)], silence included with id -1."""
@@ -57,6 +62,31 @@ def _textgrid(path: Path):
     tiers = textgrid.TextGrid.fromFile(str(path)).tiers
     tier = next((t for t in tiers if t.name.lower().startswith("phone")), tiers[-1])
     return [(iv.minTime, iv.maxTime, phone_id(iv.mark)) for iv in tier]
+
+
+def parse_annotated(mark: str):
+    """One label of the L2-ARCTIC manual annotation: (canonical id, perceived label, kind).
+
+    Correct phones carry a plain label ("AH0"). Errors carry "canonical,perceived,tag"
+    with tag s (substitution), d (deletion: perceived is sil) or a (addition:
+    canonical is sil). A "*" on the perceived phone marks a distortion; it is
+    kept in the perceived label. Written from the corpus description, not from
+    the files: S0 counts what it finds, and an unexpected tag is reported there.
+    """
+    parts = [q.strip() for q in mark.split(",")]
+    if len(parts) == 1:
+        ph = phone_id(parts[0])
+        return ph, (PHONES[ph] if ph >= 0 else ""), ("ok" if ph >= 0 else "silence")
+    canonical, perceived, tag = (parts + ["", ""])[:3]
+    return phone_id(canonical), re.sub(r"\d", "", perceived.upper()), tag.lower() or "?"
+
+
+def annotated_phones(path: Path) -> list[tuple[float, float, int, str, str]]:
+    """[(start_s, end_s, canonical id, perceived label, kind)] of an annotation TextGrid."""
+    import textgrid
+    tiers = textgrid.TextGrid.fromFile(str(path)).tiers
+    tier = next((t for t in tiers if t.name.lower().startswith("phone")), tiers[-1])
+    return [(iv.minTime, iv.maxTime, *parse_annotated(iv.mark)) for iv in tier]
 
 
 def _festvox_lab(path: Path):
@@ -78,23 +108,30 @@ def _festvox_prompts(path: Path) -> dict:
     return dict(re.findall(r'\(\s*(\S+)\s+"(.*)"\s*\)', path.read_text()))
 
 
-def utterances(l2_root, cmu_root=None) -> list[Utterance]:
-    """Every utterance that has audio and an alignment. CMU ARCTIC (accent "native") is optional."""
+def utterances(l2_root, cmu_root=None, align_root=None) -> list[Utterance]:
+    """Every utterance that has audio and an alignment. CMU ARCTIC (accent "native") is optional.
+
+    align_root: if given, every speaker of both corpora is read from one forced
+    alignment, <align_root>/<SPEAKER>/<utt>.TextGrid (Montreal Forced Aligner
+    output), instead of the alignments shipped with each corpus. Two corpora
+    aligned by two aligners differ in boundaries as well as in accent.
+    """
     out = []
+    own = lambda spk, shipped: (Path(align_root) / spk / f"{shipped.stem}.TextGrid") if align_root else shipped
     for accent, speakers in L2_ARCTIC.items():
         for spk in speakers:
             d = Path(l2_root) / spk                       # flat layout, as released
             if not d.exists():
                 d = Path(l2_root) / accent / spk          # or sorted into accent folders
             for wav in sorted((d / "wav").glob("*.wav")):
-                align = d / "textgrid" / f"{wav.stem}.TextGrid"
+                align = own(spk, d / "textgrid" / f"{wav.stem}.TextGrid")
                 if align.exists():
                     out.append(Utterance(spk, accent, wav.stem, wav, align))
     for accent, speakers in (CMU_ARCTIC.items() if cmu_root else ()):
         for spk in speakers:
             d = Path(cmu_root) / f"cmu_us_{spk}_arctic"
             for wav in sorted((d / "wav").glob("*.wav")):
-                align = d / "lab" / f"{wav.stem}.lab"
+                align = own(spk, d / "lab" / f"{wav.stem}.lab")
                 if align.exists():
                     out.append(Utterance(spk, accent, wav.stem, wav, align))
     return out

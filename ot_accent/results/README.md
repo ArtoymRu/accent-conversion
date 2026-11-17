@@ -6,7 +6,8 @@ are committed; audio (`*_audio/`) is not.
 | File | Written by | Journal entry |
 |---|---|---|
 | `s0_speakers.csv`, `s0_phones.csv` | `experiments/s0_data.py` | S0 |
-| `e0_channel.csv`, `e0_audio/` | `experiments/e0_channel.py` | E0 |
+| `e0_channel.csv`, `e0_accent.csv`, `e0_audio/` | `experiments/e0_channel.py` | E0 |
+| `e2_dev_power.csv` | `experiments/e2_dev_power.py` | E2-dev |
 | `e1_variance.csv`, `e1_accent_id.csv`, `e1_variance.pdf` | `experiments/e1_variance.py` | E1 |
 | `e4_speaker_count.csv`, `.pdf` | `experiments/e4_speaker_count.py` | E4 |
 | `e2_maps.csv`, `e2_maps_summary.csv`, `e2_maps_frontier.pdf`, `e2_maps_audio/` | `experiments/e2_maps.py` | E2-dev (fold 0), E2-test (folds 1–3) |

@@ -158,6 +158,72 @@ def test_bootstrap_resamples_speakers_not_items():
     assert (by_speaker[2] - by_speaker[1]) > 2 * (by_item[2] - by_item[1])     # two speakers: a wide interval
 
 
+def test_two_way_bootstrap_counts_the_reference_speaker():
+    """Items whose value depends on the reference speaker: resampling only sources is overconfident."""
+    from experiments.paper_assets import bootstrap
+    rng = np.random.default_rng(0)
+    speakers = [f"s{i}" for i in range(8)]
+    effect = dict(zip(speakers, rng.normal(0, 1, 8)))                  # each person shifts the score as a reference
+    src, ref = zip(*[(a, b) for a in speakers for b in speakers if a != b])
+    values = [effect[b] + rng.normal(0, 0.05) for b in ref]
+    one = bootstrap(values, src)
+    two = bootstrap(values, src, ref)
+    assert one[0] == two[0]
+    assert (two[2] - two[1]) > 3 * (one[2] - one[1])
+    plain = bootstrap(values, src)                                      # refs=None is the old behaviour
+    assert plain == one
+
+
+def test_axis_position_and_margin():
+    p = np.full(3, 1 / 3)
+    a, b = np.zeros((3, 2)), np.ones((3, 2))
+    present = np.ones(3, bool)
+    for t in (-1.0, 0.0, 0.5, 1.0):
+        assert np.isclose(metrics.axis_position(a + t * (b - a), present, a, b, p), t)
+    assert np.isclose(metrics.accent_margin(np.array([0.9, 0.1, 0.3]), 0), 0.7)
+
+
+def test_annotation_labels_are_parsed():
+    from otaccent.corpus import parse_annotated, PHONE_ID
+    assert parse_annotated("AH0") == (PHONE_ID["AH"], "AH", "ok")
+    assert parse_annotated("sil") == (-1, "", "silence")
+    assert parse_annotated("DH,D,s") == (PHONE_ID["DH"], "D", "s")
+    assert parse_annotated(" T , sil , d ") == (PHONE_ID["T"], "SIL", "d")
+    assert parse_annotated("sil,AH,a") == (-1, "AH", "a")
+    assert parse_annotated("Z,S*,s") == (PHONE_ID["Z"], "S*", "s")
+
+
+def test_alignment_override_reads_one_aligner_for_both_corpora(tmp_path):
+    from otaccent import corpus
+    l2, cmu, mfa = tmp_path / "l2", tmp_path / "cmu", tmp_path / "mfa"
+    (l2 / "ABA" / "wav").mkdir(parents=True)
+    (l2 / "ABA" / "wav" / "arctic_a0001.wav").touch()
+    (cmu / "cmu_us_bdl_arctic" / "wav").mkdir(parents=True)
+    (cmu / "cmu_us_bdl_arctic" / "wav" / "arctic_a0001.wav").touch()
+    (cmu / "cmu_us_bdl_arctic" / "etc").mkdir()
+    (cmu / "cmu_us_bdl_arctic" / "etc" / "txt.done.data").write_text('( arctic_a0001 "Author of the danger trail." )\n')
+    assert corpus.utterances(l2, cmu, mfa) == []                         # nothing aligned yet: nothing found
+    for spk in ("ABA", "bdl"):
+        (mfa / spk).mkdir(parents=True)
+        (mfa / spk / "arctic_a0001.TextGrid").touch()
+    found = {u.speaker: u for u in corpus.utterances(l2, cmu, mfa)}
+    assert set(found) == {"ABA", "bdl"} and all(u.align.parent.parent == mfa for u in found.values())
+    assert found["bdl"].text() == "Author of the danger trail."
+
+
+def test_matched_placebo_has_the_effort_of_the_shift(world, table):
+    from experiments.e2_maps import build_systems
+    p = table.content()
+    a0, a1 = table.idx(table.accents[0]), table.idx(table.accents[8])
+    src, tgt = a0[:3], a1[:3]
+    pool = (np.zeros((4, table.sx.shape[-1])), np.zeros(4, int), np.zeros((4, table.sx.shape[-1])))
+    systems = build_systems(table, p, a0[3], src, tgt, pool, 4, None, None)
+    labels = np.tile(np.flatnonzero(p > 0), 20)
+    X = world.frames(int(a0[3]), labels)
+    effort = lambda name: ((systems[name](X, labels, 1.0) - X) ** 2).sum(1).mean()
+    assert np.isclose(effort("placebo, matched"), effort("conditional shift"), rtol=0.05)
+
+
 def test_paper_build_fills_known_numbers_and_flags_missing_ones(tmp_path):
     import importlib.util
     spec = importlib.util.spec_from_file_location("build", "paper/build.py")

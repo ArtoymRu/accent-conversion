@@ -315,6 +315,7 @@ survive resynthesis to count.
 |---|---|---|
 | `accent` | cosine between the edited speaker's profile and the profile of the **held-out speaker of the target accent**, both relative to the mean over accents. No map has seen that speaker | lives in the space we edit; one reference speaker per fold; not a listener |
 | `accent_hit` | 1 if the target is the nearest of the other accents' held-out speakers | same |
+| `position` | coordinate of the edited profile on the line from the speaker's own profile to the held-out target speaker's profile; 0 = unchanged, < 0 = away from the target | the line joins two people: read changes, not levels |
 | `accent_fit` | as `accent`, against the mean profile of the speakers the maps were fitted on | **circular** for retrieval maps, whose output frames come from those speakers. A diagnostic, never a claim |
 | `centre_shift` | displacement of the content-balanced centre, in typical distances between speakers | sees only the global part of the voice |
 | `profile_kept` | cosine between the personal profile after and before, with the span of accent profiles projected out | accent subspace is estimated from few speakers |
@@ -452,6 +453,13 @@ direction with a second corpus, for the translation cascade.
   by default: it was recorded elsewhere and labelled by another aligner, and a
   systematic difference in boundaries would look like an accent × phone effect
   that the placebo cannot catch.
+- **Amended 17 Nov 2026 (journal A1–A8), before any run.** CMU ARCTIC is in
+  (`native`, four speakers), every speaker is re-aligned by one aligner, and
+  pairs fall into three families: change (L2 → L2), add (native → L2) and
+  remove (L2 → native), the last with a strength dial λ < 0 … 1.5. Whether the
+  native difference is accent or studio is checked first (M2). The placebo is
+  matched in effort, intervals resample source and reference speakers, and E0
+  also checks that the channel keeps accent.
 
 ---
 
@@ -545,6 +553,9 @@ Its output is not a result and must not be reported as one.
 | `metrics.Asr` (WER, CER) and `metrics.Ecapa` | never run: their weights could not be downloaded where the code was written. `accent_l2/src/resynth/audio_metrics.py` has tested equivalents |
 | `otaccent/pace.py` against the original PACE | no public code to compare with. On synthetic data the transport solver warned that it had not converged. Journal entry R1 decides whether it may be called a baseline |
 | `s0_data.py` on the real corpus | written without access to it |
+| `corpus.parse_annotated` on real L2-ARCTIC annotation files | written from the corpus description; S0 lists any tag it did not expect |
+| The `alignments:` override on real MFA output | tested on an empty fabricated layout only |
+| Accent retention in `e0_channel.py` | written 17 Nov 2026 without audio or a GPU; it has never run |
 | Every statement about accent | that is what the experiments are for |
 
 ---
@@ -577,7 +588,7 @@ conference's dates page. To be confirmed on the official site.
 
 | Weeks | Work (journal entries) | Gate |
 |---|---|---|
-| 1 (to 22 Nov) | S0, extraction, E0. Read PACE, StateVC, the phoneme-aware identification paper and MKL-VC in full; check the PACE numbers in R1 against the PDF. | resynthesis is clean |
+| 1 (to 22 Nov) | T6 (one MFA alignment for all speakers), S0, extraction, E0 with accent retention. Read PACE, StateVC, the phoneme-aware identification paper and MKL-VC in full; check the PACE numbers in R1 against the PDF. | resynthesis is clean |
 | 2 (to 29 Nov) | E1, E4. Task T1 (the PACE classifier). | accent × phone above placebo, or stop |
 | 3–4 (to 13 Dec) | M1, R1, E2-dev. Task T2 (independent encoder). | settings logged; baseline reproduced or the gap stated |
 | 5 (to 20 Dec) | E2-test, once. Listen ourselves. | the shift beats the placebo after the vocoder |

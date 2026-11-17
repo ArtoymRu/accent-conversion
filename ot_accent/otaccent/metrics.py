@@ -42,6 +42,25 @@ def accent_scores(prof, present, refs, p) -> np.ndarray:
     return B @ a / (np.linalg.norm(B, axis=1) * np.linalg.norm(a) + 1e-12)
 
 
+def axis_position(prof, present, ref_from, ref_to, p) -> float:
+    """Where a profile sits on the line from one reference profile to another.
+
+    0 at ref_from, 1 at ref_to; the coordinate of the projection, p-weighted.
+    It is the accent-strength read-out: for a speaker edited along own accent
+    -> native, it falls from about 0 towards 1 as the accent is removed and
+    goes below 0 when it is exaggerated. Only phones present enter.
+    """
+    w = (np.sqrt(p) * present)[:, None]
+    a, b = ((prof - ref_from) * w).ravel(), ((ref_to - ref_from) * w).ravel()
+    return float(a @ b / (b @ b + 1e-12))
+
+
+def accent_margin(scores, own) -> float:
+    """Score of the speaker's own accent minus the mean score of the others (accent_scores output)."""
+    others = np.delete(scores, own)
+    return float(scores[own] - others.mean())
+
+
 def profile_kept(prof, prof0, present, refs, p) -> float:
     """How much of a speaker's personal way of saying each phone survived an edit.
 

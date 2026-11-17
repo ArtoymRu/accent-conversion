@@ -8,6 +8,10 @@ encoded again, and scored:
   accent        cosine of the edited speaker's phone profile to the profile of the HELD-OUT speaker
                 of the target accent, who took no part in fitting the map
   accent_hit    1 if the target is the nearest of the other accents (held-out references)
+  position      coordinate on the line from the source speaker's own profile (training utterances)
+                to the held-out target speaker's profile: 0 = as before, 1 = the target speaker,
+                < 0 = moved away from the target (own accent exaggerated when the target is native).
+                The line also joins two people, so it does not reach 1 by accent alone; read changes
   accent_fit    the same cosine against the speakers the map was fitted on: circular for the
                 maps fitted on them, kept as a diagnostic only
   centre_shift  how far the voice centre moved, in units of the typical distance between speakers
@@ -36,8 +40,9 @@ from experiments.common import (accent_pairs, load_frames, load_table, read_csv,
 from otaccent import maps, metrics, pace
 from otaccent.stats import centres, conditional_delta, global_delta, moments, profiles
 
-COLUMNS = ["fold", "source", "target", "system", "strength", "accent", "accent_hit", "accent_fit",
+COLUMNS = ["fold", "source", "target", "system", "strength", "accent", "accent_hit", "accent_fit", "position",
            "centre_shift", "profile_kept", "secs", "ecapa", "wer", "cer", "stoi", "effort"]
+NO_NEGATIVE = ("PACE-like",)    # systems whose strength has no meaning below zero
 PACE_FIT_FRAMES = 3000          # frames per speaker used to fit the PACE-like subspace
 
 
@@ -48,6 +53,11 @@ def build_systems(tab, p, s, src, tgt, pool, k, subspace, bank):
     Delta, delta = conditional_delta(m, p, src, tgt), global_delta(m, p, src, tgt)
     # same accent on both sides: whatever this map does is speaker leak
     placebo = conditional_delta(m, p, src[1:], src[:1]) if len(src) > 1 else None
+    # the same placebo rescaled to the transport effort of Delta: 2-vs-1 speakers is noisier than 3-vs-3,
+    # so the raw placebo leaks more voice than the shift it controls for (Proposition 1)
+    effort = lambda D: float(p @ (D ** 2).sum(1))
+    matched = placebo * np.sqrt(effort(Delta) / effort(placebo)) \
+        if placebo is not None and effort(Delta) > 0 and effort(placebo) > 0 else None
     whole = dict(centred=False, conditional=False)
     g_src, g_tgt = moments(tab, src, p, **whole), moments(tab, tgt, p, **whole)
     c_src, c_tgt = moments(tab, src, p), moments(tab, tgt, p)
@@ -61,6 +71,7 @@ def build_systems(tab, p, s, src, tgt, pool, k, subspace, bank):
         return pace.edit(X, bank, subspace, alpha, gamma, k, shift=shifts[key])
     systems = {
         "placebo": lambda X, c, a: maps.shift(X, c, placebo, lam=a),
+        "placebo, matched": lambda X, c, a: maps.shift(X, c, matched, lam=a),
         "global shift": lambda X, c, a: maps.shift(X, c, delta=delta, kappa=a),
         "conditional shift": lambda X, c, a: maps.shift(X, c, Delta, lam=a),
         "conditional + global shift": lambda X, c, a: maps.shift(X, c, Delta, delta, lam=a, kappa=a),
@@ -76,6 +87,8 @@ def build_systems(tab, p, s, src, tgt, pool, k, subspace, bank):
     }
     if placebo is None:
         del systems["placebo"]
+    if matched is None:
+        del systems["placebo, matched"]
     return systems
 
 
@@ -145,6 +158,7 @@ def main():
                 t, a0 = list(names).index(target), list(names).index(source)
                 others = [i for i in range(len(names)) if i != a0]
                 row = dict(accent=scores[t], accent_fit=metrics.accent_scores(prof, present, refs_fit, p)[t],
+                           position=metrics.axis_position(prof, present, refs_held[a0], refs_held[t], p) if t != a0 else np.nan,
                            accent_hit=float(others[int(scores[others].argmax())] == t) if t != a0 else np.nan,
                            secs=np.nan, ecapa=np.nan, wer=np.nan, cer=np.nan, stoi=np.nan)
                 row["centre_shift"] = np.linalg.norm(metrics.centre(Z, lab, p) - metrics.centre(Z0, lab0, p)) / speaker_scale
@@ -167,7 +181,8 @@ def main():
                 systems = build_systems(tab, p, s, src, tgt, pool, cfg.knn, subspace, bank)
                 chosen = [n for n in systems if cfg.systems is None or n in cfg.systems]
                 runs = [("identity", 0.0, lambda X, c, a: X)] + \
-                       [(name, a, systems[name]) for name in chosen for a in cfg.strengths]
+                       [(name, a, systems[name]) for name in chosen for a in cfg.strengths
+                        if a >= 0 or not name.startswith(NO_NEGATIVE)]
                 for name, a, fn in runs:
                     if (float(fold), source, target, name, a) in done:
                         continue
@@ -191,10 +206,10 @@ def report(cfg, rows, stem="e2_maps"):
     base = {(r["fold"], r["source"], r["target"]): r for r in rows if r["system"] == "identity"}
     for r in rows:
         b = base[(r["fold"], r["source"], r["target"])]
-        for k in ("accent", "secs", "ecapa", "wer", "cer"):
+        for k in ("accent", "position", "secs", "ecapa", "wer", "cer"):
             r["d_" + k] = r[k] - b[k]
     systems = list(dict.fromkeys(r["system"] for r in rows if r["system"] != "identity"))
-    keys = ["d_accent", "accent_hit", "centre_shift", "profile_kept", "d_secs", "d_ecapa", "d_wer", "d_cer",
+    keys = ["d_accent", "d_position", "accent_hit", "centre_shift", "profile_kept", "d_secs", "d_ecapa", "d_wer", "d_cer",
             "stoi", "effort"]
     summary = []
     for name in systems:

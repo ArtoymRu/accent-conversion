@@ -15,7 +15,7 @@ The paper draft that these experiments feed is [paper/paper.md](paper/paper.md).
 [R1](#r1-reproduce-the-baseline) · [E2-dev](#e2-dev-tuning-on-the-development-fold) ·
 [E2-test](#e2-test-the-main-comparison) · [E5](#e5-ablations) ·
 [E8](#e8-listening-test) · [Optional](#optional-experiments) ·
-[Outcomes](#what-paper-each-outcome-gives) · [Tasks](#implementation-tasks) · [Reading notes](#reading-notes) ·
+[Amendments](#amendments-of-17-nov-2026-before-any-run) · [Outcomes](#what-paper-each-outcome-gives) · [Tasks](#implementation-tasks) · [Reading notes](#reading-notes) ·
 [Deviations](#deviations-log) · [Decisions](#decisions-log)
 
 ---
@@ -113,6 +113,109 @@ subspace dimension, the number of neighbours. Nothing else is tuned.
 
 ---
 
+## Amendments of 17 Nov 2026, before any run
+
+Agreed by Artem on 17 Nov 2026, the day after the protocol was frozen and
+before any experiment had run (`results/` held no file). They change the
+protocol; the original text above and in the entries stays, and each
+amendment is listed in the [deviations log](#deviations-log). Where an entry
+and an amendment disagree, the amendment wins.
+
+**A1. What the paper is about: keep, add, remove or scale an accent in
+English speech.** The application is English output in which the speaker's
+own accent is heard as in the original, and can be added, removed or made
+stronger or weaker. That needs native speakers.
+- *Native group.* CMU ARCTIC `bdl, slt, clb, rms` enter as the accent
+  `native`, folds in this order (development speaker: `bdl`). Seven groups of
+  four, 28 speakers; the 18 test-fold source speakers become 21.
+- *One alignment.* All 28 speakers are re-aligned with one Montreal Forced
+  Aligner run (`english_us_arpa` model and dictionary), task T6, and read
+  through `alignments:` in `config.yaml`. The shipped alignments come from two
+  aligners; a difference in boundaries would look like accent × phone.
+- *Pair families.* **change** L2 → L2 (30 pairs), **add** native → L2 (6),
+  **remove** L2 → native (6): 42 pairs. Each family is summarised separately.
+- *Strength.* On the remove family the editor $`x + \lambda\Delta_c`$ is a
+  single dial for the speaker's own accent: λ = 1 removes it, 0 < λ < 1
+  weakens it, λ < 0 exaggerates it. Grid: λ ∈ {−1, −0.5, 0, 0.5, 1, 1.5}.
+  PACE-like systems are run at λ ≥ 0 only.
+- *C1 is decided on the six L2 accents only* (`--set 'accents=[...six...]'`),
+  exactly as written in E1: between native and L2 speakers accent is
+  confounded with studio. E1 on seven groups is reported as description.
+- *Studio check* before any claim on the add and remove families: M2 (A8).
+
+**A2. E0 also checks that the channel keeps accent.** The vocoder was trained
+on native read speech and may pull frames towards it. `e0_channel.py` now
+scores, for the fold-0 speaker of each group, the phone profile of the test
+utterances against the training profiles of the other speakers of every
+group, on original and on resynthesised frames (`results/e0_accent.csv`).
+*Added to the E0 decision rule:* the vocoder carried forward has
+`accent_retention` (mean margin after resynthesis ÷ mean margin of the
+original) of at least **0.5**. The threshold is a judgement made in advance.
+If the original margin is not above zero, ten test sentences cannot carry the
+profile; the accent part of E0 is then `inconclusive` and E1 decides alone.
+
+**A3. The placebo is matched in effort.** The placebo delta is estimated from
+two against one fitting speakers, the shift from three against three; by
+Proposition 1 its noise is about (1/2 + 1) ÷ (1/3 + 1/3) ≈ 2.25 times larger
+in squared norm, so it leaks more voice than the shift it controls for.
+`placebo, matched` rescales it per item to the transport effort
+$`\sum_c p_c\lVert\hat\Delta_c\rVert^2`$ of the shift. **Every decision rule
+that names `placebo` now uses `placebo, matched`**; the raw placebo is
+reported beside it.
+
+**A4. Intervals resample speakers twice.** Every E2 item has two random
+speakers, the source and the held-out reference of the target accent, and one
+person is a source in some items and a reference in others. The bootstrap
+resamples speakers once and weights each item by the product of the counts of
+its two speakers (`paper_assets.bootstrap(values, sources, refs)`). This
+widens the intervals; it is the honest width.
+
+**A5. Accent strength has a read-out, and a claim (C7).** New column
+`position`: the coordinate of the edited profile on the line from the source
+speaker's own profile to the held-out target speaker's profile (0 = as
+before, 1 = the target speaker, < 0 = away from the target). The line joins
+two people, so accent alone does not reach 1; only changes are read.
+*C7:* on the remove family, the per-source-speaker least-squares slope of
+Δ `position` on λ for `conditional shift` has its interval above zero,
+separately on λ ∈ [0, 1.5] and on λ ∈ [−1, 0]. Δ `secs` and Δ `wer` are
+reported for every λ against `placebo, matched` at the same λ.
+
+**A6. Task T2 is re-specified: an accent metric that is not WavLM.** HuBERT
+shares the family and the pre-training data of WavLM; agreement between the
+two is weak evidence. Primary: a phone recogniser trained for phone
+recognition, not one of the SSL models we edit in (for example a wav2vec 2.0
+espeak phone CTC model; which one is fixed in the decisions log before use),
+run on the audio. Its substitutions against the canonical phones give a
+confusion profile per utterance set; the score is the similarity of that
+profile to the confusion profile of the target L1 in L2-ARCTIC's manual
+annotation, from fitting speakers only. HuBERT stays as a secondary column.
+The phoneme-aware classifier of the reading notes, trained per fold, is the
+alternative for T1.
+
+**A7. Power is estimated before the test folds are spent.** The last step of
+E2-dev is `python -m experiments.e2_dev_power`: the contrast
+`conditional shift` − `placebo, matched` per development speaker and the
+half-width it predicts for the test folds. It is a planning number for the
+decisions log, never cited. If the predicted half-width of Δ `accent` is
+larger than the development contrast itself, say so in the decisions log
+before E2-test; the test folds are run anyway, once.
+
+**A8. M2: is native versus L2 accent or studio?** CMU ARCTIC also has `ksp`,
+an Indian English speaker recorded with the native speakers. From the CMU
+side alone, $`\hat\Delta_c`$(native → ksp) is free of the studio difference.
+*Prediction:* among the six cross-corpus deltas native → L2, its cosine is
+largest with native → hindi. *Supports C8* if hindi ranks first; *refutes* if
+hindi ranks fourth or lower; otherwise inconclusive. One speaker on the CMU
+side: a weak check, reported as one. If refuted, the add and remove families
+are reported as confounded with studio and C7 rests on the change family
+(λ on L2 → L2 pairs). Task T7.
+
+**Order with the amendments:** T6 (alignment) → S0 → extraction (now 28
+speakers, plus `ksp` for M2) → E0 with A2 → E1 → E4 → M1 → M2 → R1 → E2-dev
+with A7 → E2-test.
+
+---
+
 ## Claims ledger
 
 What the paper may say, and what has to be true first. Update `Status` only
@@ -126,6 +229,8 @@ from a filled log.
 | C4 | Retrieval-based maps gain "accent evidence" against their own reference speakers even when the accent does not change | M1: same-accent control, Δ `accent_fit` above 0 | not tested |
 | C5 | At comparable accent evidence the translation keeps more of the speaker than retrieval-based editing | E2-test: frontier and paired contrasts on Δ `secs` | not tested |
 | C6 | Listeners hear the target accent and the same voice | E8 | not tested |
+| C7 | One dial sets the strength of a speaker's own accent, both ways, with the voice kept (A5) | E2-test, remove family, λ grid: slope of Δ `position` above 0 on both halves | not tested |
+| C8 | The native → L2 deltas carry accent, not only studio (A8) | M2 | not tested |
 
 A claim with no evidence is removed from the paper, not softened.
 
@@ -242,6 +347,9 @@ than 5 points absolute, mean Resemblyzer cosine is at least 0.80, and two
 listeners agree the audio is not robotic. The thresholds are judgement calls
 made in advance, not derived.
 
+**Amended (A2):** the rule also requires `accent_retention` ≥ 0.5 for the
+vocoder carried forward; the log gets a line for it.
+
 **If it fails.** Check resampling to 16 kHz and the frame hop; try the other
 vocoder. If it still fails, no audio claim can be made: the paper is E1 and E4
 only (see [outcomes](#what-paper-each-outcome-gives)).
@@ -260,6 +368,7 @@ only (see [outcomes](#what-paper-each-outcome-gives)).
 | Resemblyzer: prematched / plain | |
 | ECAPA: prematched / plain | |
 | Listening notes (who, what was heard) | |
+| Accent: hit / margin / retention, original and each vocoder (`e0_accent.csv`) | |
 | Decision: pass or fail; vocoder carried forward | |
 
 ---
@@ -578,6 +687,9 @@ register at strength 1. PACE's own first-stage shift barely registers on its
 classifier, which is a warning, though that shift is confined to a global
 subspace and ours is not.
 
+**Amended (A7):** after the choices, run `python -m experiments.e2_dev_power`
+and copy its predicted half-widths into the decisions log.
+
 **Decision rule.** Not a test of a claim. It ends when the four choices are
 logged. If no strength up to 3 moves Δ `accent` above the placebo on the
 development fold, stop and go to [outcomes](#what-paper-each-outcome-gives),
@@ -668,6 +780,11 @@ I put it near even odds.
 
 **If it refutes C3.** Do not rerun with other settings on the test folds.
 Go to [outcomes](#what-paper-each-outcome-gives).
+
+**Amended (A1, A3, A4, A5):** 42 pairs in three families, summarised
+separately; `placebo` in the rules above means `placebo, matched`; intervals
+from the two-way bootstrap; the remove family also runs the λ grid of A1 for
+`conditional shift` and `placebo, matched`, which decides C7.
 
 **HUMAN.** Listen to `results/e2_maps_audio/` for at least three pairs.
 
@@ -763,6 +880,10 @@ as designed.
 3. `conditional shift` vs `PACE-like` on accent similarity (reported either
    way).
 
+**Amended (A5):** a fourth, secondary contrast, reported and not in the Holm
+family: accentedness (1–9) of one remove-family item set at λ ∈ {−1, 0, 0.5, 1},
+rank correlation with λ per listener.
+
 Holm correction over the three. Analysis by a mixed model with listener and
 item as random effects, or, if that is not available, a Wilcoxon signed-rank
 test on per-listener means.
@@ -817,6 +938,7 @@ Decided now, so that the result does not choose the story.
 | **C** | C1, C2 supported; C3 refuted (the shift does not survive the vocoder) | An analysis paper: where accent lives, the 1/*S* law, the circularity of reference-speaker evidence (C4), and the negative result for mean shifts. One further map may be tried on the development fold first: retrieval for the accent part with the source speaker's own residual added back. |
 | **D** | C1 refuted | Short negative paper or a thesis chapter: accent is not in phone means of this representation; where else it might be. |
 | **E** | E0 fails | E1 and E4 only, representation analysis, no audio. |
+| **F** | M2 refutes C8 (amendment A8) | Whichever of A–C holds, on the change family; add and remove reported as confounded with studio; the strength dial shown on L2 → L2. |
 
 My estimate of scenario A, before any data: somewhat under one in two.
 
@@ -834,6 +956,9 @@ with a test in `tests/`.
 | T3 | k-means units as content labels: fit on fitting speakers only, per fold; a config entry `labels: phones` or `units`. | E5 | E5 row filled |
 | T4 | Shrinkage of the conditional delta (low rank across phones or James–Stein), with a config entry. Only if E4 asks for it. | E2-dev | tested on the synthetic world: lower error at small *S* |
 | T5 | Listening test: adapt `accent_l2/src/humaneval/build_stimuli.py` to the five systems; an analysis script that writes `results/e8_listening.csv`; `e8.*` keys in `paper_assets.py`. | E8 | pilot data analysed end to end |
+| T2′ | Re-specified by A6: phone-recogniser confusion profiles against L2-ARCTIC's annotated substitutions; `corpus.annotated_phones` reads the annotation (format checked by S0) | robustness of C3 | column `accent_phones` in `e2_maps.csv` for the test folds |
+| T6 | One Montreal Forced Aligner run (`english_us_arpa`) over all 28 speakers and `ksp`, output `<dir>/<SPEAKER>/<utt>.TextGrid`, set `alignments:`; S0 on the result | A1, everything | S0 passes on the new alignments |
+| T7 | M2: `ksp` cached as its own group, excluded from the main experiments; a script for the cosine ranking of A8 | M2 | M2 logged |
 
 ---
 
@@ -883,7 +1008,14 @@ affects. The original text of the entry stays.
 
 | Date | Entry | What changed | Why | Who |
 |---|---|---|---|---|
-| | | | | |
+| 17 Nov 2026 | protocol, E1, E2, M2 | A1: native group, one MFA alignment, three pair families, strength dial | the paper's use case is keeping, adding, removing and scaling the speaker's own accent in English | Artem; written by Claude |
+| 17 Nov 2026 | E0 | A2: accent retention through the channel, threshold 0.5 | a vocoder trained on native speech may erase accent before any edit | Artem; written by Claude |
+| 17 Nov 2026 | E2, M1 | A3: placebo matched in transport effort | the raw placebo is estimated from fewer speakers and leaks more voice | Artem; written by Claude |
+| 17 Nov 2026 | statistics | A4: two-way speaker bootstrap | the target reference speaker is a second random factor | Artem; written by Claude |
+| 17 Nov 2026 | E2, E8, claims | A5: `position` endpoint, claim C7 | strength control needs a read-out and a pre-stated test | Artem; written by Claude |
+| 17 Nov 2026 | T2 | A6: phone-recogniser metric instead of HuBERT as primary | HuBERT is not independent of WavLM | Artem; written by Claude |
+| 17 Nov 2026 | E2-dev | A7: power estimate before E2-test | learn the likely interval width before spending the test folds | Artem; written by Claude |
+| 17 Nov 2026 | new M2 | A8: studio check with `ksp`, claim C8 | native and L2 speakers were recorded in different studios | Artem; written by Claude |
 
 ## Decisions log
 

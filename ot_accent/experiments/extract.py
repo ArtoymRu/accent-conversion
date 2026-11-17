@@ -21,7 +21,7 @@ def main():
     cfg = setup(__doc__)
     cfg.cache.mkdir(parents=True, exist_ok=True)
     by_speaker = defaultdict(list)
-    for u in corpus.utterances(cfg.l2_arctic, cfg.cmu_arctic):
+    for u in corpus.utterances(cfg.l2_arctic, cfg.cmu_arctic, cfg.alignments):
         by_speaker[u.speaker].append(u)
     assert by_speaker, "no utterances found: check l2_arctic (and cmu_arctic) in the config"
     shared = sorted(set.intersection(*(set(u.utt for u in us) for us in by_speaker.values())))

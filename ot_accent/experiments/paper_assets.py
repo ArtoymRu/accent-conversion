@@ -6,7 +6,11 @@ Reads results/*.csv and writes
   paper/figures/*.{pdf,png} the figures
 Parts whose result file is missing are skipped and listed at the end.
 E2 numbers use the test folds only, cross-accent pairs, differences to identity
-resynthesis, with 95% intervals from a bootstrap over source speakers.
+resynthesis, with 95% intervals from a bootstrap over speakers. Each item has two
+random speakers, the source and the held-out reference of the target accent,
+and a speaker is one or the other in different items; the bootstrap resamples
+speakers once and weights each item by the product of its two speakers'
+counts (a two-way cluster bootstrap).
 
     python -m experiments.paper_assets
 
@@ -82,35 +86,46 @@ def idea(plt, out):
         fig.savefig(out / f"fig1_idea.{ext}", dpi=200, facecolor=SURFACE, bbox_inches="tight")
 
 
-MAIN_SYSTEMS = ["placebo", "global shift", "conditional shift", "conditional + global shift", "global affine",
+MAIN_SYSTEMS = ["placebo", "placebo, matched", "global shift", "conditional shift", "conditional + global shift", "global affine",
                 "conditional affine", "global barycentre", "conditional barycentre",
                 "conditional barycentre, centred", "PACE-like, stage 1", "PACE-like"]
-METRICS = ["d_accent", "accent_hit", "d_secs", "d_ecapa", "d_wer", "d_cer", "stoi", "centre_shift", "profile_kept",
+METRICS = ["d_accent", "d_position", "accent_hit", "d_secs", "d_ecapa", "d_wer", "d_cer", "stoi", "centre_shift", "profile_kept",
            "d_accent_fit"]
-CONTRASTS = [("conditional shift", "placebo"), ("conditional shift", "PACE-like"),
+CONTRASTS = [("conditional shift", "placebo, matched"), ("conditional shift", "placebo"), ("conditional shift", "PACE-like"),
              ("conditional shift", "global barycentre"), ("PACE-like", "placebo")]
 slug = lambda name: re.sub(r"[^a-z0-9]+", "_", str(name).lower()).strip("_")
 
 
-def bootstrap(values, clusters, n=2000, seed=0):
-    """Mean and 95% interval of `values`, resampling whole clusters (source speakers) with replacement."""
+def bootstrap(values, clusters, refs=None, n=2000, seed=0):
+    """Mean and 95% interval of `values`, resampling speakers with replacement.
+
+    clusters: the source speaker of each item. refs: optionally a second speaker
+    of each item (the held-out reference of the target accent), in the same name
+    space, so one person drawn k times counts k times wherever they appear. An
+    item's weight in a draw is count(source), or count(source) * count(reference).
+    """
+    two_way = refs is not None
     values, clusters = np.asarray(values, float), np.asarray(clusters)
+    refs = clusters if refs is None else np.asarray(refs)
     keep = ~np.isnan(values)
-    values, clusters = values[keep], clusters[keep]
+    values, clusters, refs = values[keep], clusters[keep], refs[keep]
     if len(values) == 0:
         return np.nan, np.nan, np.nan
-    ids = np.unique(clusters)
-    sums = np.array([values[clusters == c].sum() for c in ids])
-    counts = np.array([(clusters == c).sum() for c in ids])
-    pick = np.random.default_rng(seed).integers(0, len(ids), (n, len(ids)))
-    means = sums[pick].sum(1) / counts[pick].sum(1)
+    ids = np.unique(np.r_[clusters, refs] if two_way else clusters)
+    ci, ri = np.searchsorted(ids, clusters), np.searchsorted(ids, refs)
+    rng = np.random.default_rng(seed)
+    counts = np.stack([np.bincount(rng.integers(0, len(ids), len(ids)), minlength=len(ids)) for _ in range(n)])
+    w = counts[:, ci] * (counts[:, ri] if two_way else 1)                 # (n, items)
+    ok = w.sum(1) > 0
+    means = (w[ok] @ values) / w[ok].sum(1)
     return float(values.mean()), float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))
 
 
 def e0(cfg, num):
     for r in read_csv(cfg.results / "e0_channel.csv"):
-        for k in ("wer", "secs", "ecapa"):
-            num[f"e0.{slug(r['system'])}.{k}"] = r[k]
+        for k in ("wer", "secs", "ecapa", "accent_hit", "accent_margin", "accent_retention"):
+            if k in r:
+                num[f"e0.{slug(r['system'])}.{k}"] = r[k]
 
 
 def e1(cfg, num, out, plt):
@@ -185,9 +200,11 @@ def load_e2(cfg, path):
     base = {(r["fold"], r["source"], r["target"]): r for r in rows if r["system"] == "identity"}
     for r in rows:
         b = base[(r["fold"], r["source"], r["target"])]
-        for k in ("accent", "accent_fit", "secs", "ecapa", "wer", "cer"):
+        for k in ("accent", "accent_fit", "position", "secs", "ecapa", "wer", "cer"):
             r["d_" + k] = r[k] - b[k]
-        r["speaker"], r["item"] = f"{int(r['fold'])}/{r['source']}", (r["fold"], r["source"], r["target"])
+        # the held-out speaker of an accent in a fold is one person: name them by (fold, accent)
+        r["speaker"], r["reference"] = f"{int(r['fold'])}/{r['source']}", f"{int(r['fold'])}/{r['target']}"
+        r["item"] = (r["fold"], r["source"], r["target"])
     return rows
 
 
@@ -199,15 +216,15 @@ def e2(cfg, num, out, plt):
     num["e2.source_speakers"] = len({r["speaker"] for r in cross})
 
     def table(sel_rows, prefix, path):
-        lines = ["| System | Δ accent | hit | Δ SECS | Δ ECAPA | Δ WER | Δ CER | STOI | centre shift | profile kept "
-                 "| Δ accent (fit) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        lines = ["| System | Δ accent | Δ position | hit | Δ SECS | Δ ECAPA | Δ WER | Δ CER | STOI | centre shift "
+                 "| profile kept | Δ accent (fit) |", "|" + "---|" * (len(METRICS) + 1)]
         for name in MAIN_SYSTEMS:
             sel = [r for r in sel_rows if r["system"] == name and r["strength"] == 1.0]
             if not sel:
                 continue
             cells = []
             for k in METRICS:
-                mean, lo, hi = bootstrap([r[k] for r in sel], [r["speaker"] for r in sel])
+                mean, lo, hi = bootstrap([r[k] for r in sel], [r["speaker"] for r in sel], [r["reference"] for r in sel])
                 num[f"{prefix}.{slug(name)}.{k}"], num[f"{prefix}.{slug(name)}.{k}.lo"], num[f"{prefix}.{slug(name)}.{k}.hi"] = mean, lo, hi
                 cells.append("—" if np.isnan(mean) else f"{mean:+.3f} [{lo:+.3f}, {hi:+.3f}]" if k.startswith("d_") else f"{mean:.3f}")
             lines.append(f"| {name} | " + " | ".join(cells) + " |")
@@ -236,7 +253,8 @@ def e2(cfg, num, out, plt):
         items = sorted(set(ra) & set(rb))
         for k in METRICS:
             if items:
-                mean, lo, hi = bootstrap([ra[i][k] - rb[i][k] for i in items], [ra[i]["speaker"] for i in items])
+                mean, lo, hi = bootstrap([ra[i][k] - rb[i][k] for i in items], [ra[i]["speaker"] for i in items],
+                                         [ra[i]["reference"] for i in items])
                 key = f"e2.contrast.{slug(a)}__{slug(b)}.{k}"
                 num[key], num[key + ".lo"], num[key + ".hi"] = mean, lo, hi
 

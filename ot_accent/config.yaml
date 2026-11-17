@@ -1,6 +1,7 @@
 # Paths. The corpora are only read by experiments/extract.py.
 l2_arctic: data/l2arctic        # <SPEAKER>/{wav,transcript,textgrid}/ or <accent>/<SPEAKER>/...
-cmu_arctic: null                # optional: cmu_us_<spk>_arctic/{wav,lab,etc}/ adds the accent "native"
+cmu_arctic: data/cmu_arctic     # cmu_us_<spk>_arctic/{wav,lab,etc}/ adds the accent "native" (journal A1); null = L2 only
+alignments: null                # one MFA alignment for all speakers, <dir>/<SPEAKER>/<utt>.TextGrid (task T6); null = shipped
 cache: cache                    # one .npz per speaker: statistics and frames
 results: results                # csv, figures, audio
 
