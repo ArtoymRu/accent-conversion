@@ -279,3 +279,18 @@ def test_exam_texts_show_values_when_they_exist_and_honest_blanks_when_they_do_n
     assert eb.prepare(src, numbers) == "|1.2|+1.23 [+1.00, +1.50]|0.1 to 0.2||||"
     box = eb.prepare("{{figure:no_such_figure|what it will show}}", numbers)
     assert "placeholder for a figure" in box and "what it will show" in box and "includegraphics" not in box
+
+
+def test_prepare_mfa_lays_out_both_corpora(tmp_path):
+    from experiments.prepare_mfa import sources
+    (tmp_path / "l2" / "ABA" / "wav").mkdir(parents=True)
+    (tmp_path / "l2" / "ABA" / "transcript").mkdir()
+    (tmp_path / "l2" / "ABA" / "wav" / "arctic_a0001.wav").touch()
+    (tmp_path / "l2" / "ABA" / "transcript" / "arctic_a0001.txt").write_text("Author of the danger trail.\n")
+    for spk in ("bdl", "ksp"):
+        d = tmp_path / "cmu" / f"cmu_us_{spk}_arctic"
+        (d / "wav").mkdir(parents=True), (d / "etc").mkdir()
+        (d / "wav" / "arctic_a0001.wav").touch()
+        (d / "etc" / "txt.done.data").write_text('( arctic_a0001 "Author of the danger trail." )\n')
+    found = {(s, t) for s, _, t in sources(tmp_path / "l2", tmp_path / "cmu")}
+    assert found == {(s, "Author of the danger trail.") for s in ("ABA", "bdl", "ksp")}
