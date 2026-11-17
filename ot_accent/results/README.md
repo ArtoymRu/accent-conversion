@@ -5,6 +5,8 @@ are committed; audio (`*_audio/`) is not.
 
 | File | Written by | Journal entry |
 |---|---|---|
+| `t6_alignment.csv` | `colab/run_experiments.ipynb` (MFA) | T6 |
+| `logs/<step>.log` | `colab/run_experiments.ipynb`: console output of every step | all |
 | `s0_speakers.csv`, `s0_phones.csv` | `experiments/s0_data.py` | S0 |
 | `e0_channel.csv`, `e0_accent.csv`, `e0_audio/` | `experiments/e0_channel.py` | E0 |
 | `e2_dev_power.csv` | `experiments/e2_dev_power.py` | E2-dev |
