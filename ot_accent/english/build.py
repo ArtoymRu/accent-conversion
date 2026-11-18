@@ -86,7 +86,7 @@ def main():
         print(f"Times New Roman is not installed here; using {font or 'the default font'}")
     for source in sorted(HERE.glob("[0-9][0-9]_*.md")):
         text, missing = paper_build.fill(prepare(source.read_text(), numbers), numbers, PAPER / "tables")
-        text = re.sub(r"\*\*\[TBD: [^\]]+\]\*\*", lambda m: BLANK, text)
+        text = re.sub(r"\*\*\[TBD: .+?\]\*\*", lambda m: BLANK, text)
         tex = HERE / "tex" / f"{source.stem}.tex"
         with tempfile.TemporaryDirectory() as tmp:
             filled = Path(tmp) / source.name
