@@ -68,8 +68,8 @@ with retrieved frames of the target accent. Its operating points reveal a
 clear pattern. With the transport shift alone, a pretrained accent
 classifier recognises the target accent in 4.4% of conversions, and speaker
 similarity remains at 0.833; with complete replacement by retrieved frames,
-accuracy reaches 66.5% and similarity falls to 0.413 [7]. Accent evidence is
-therefore obtained almost exclusively from retrieval. The authors attribute
+accuracy reaches 66.5% and similarity falls to 0.413 [7]. The accent score
+therefore comes almost entirely from retrieval. The authors attribute
 the loss of similarity to the entanglement of accent and speaker, and they
 name listening tests and edits that better preserve the source as future
 work. Three limitations follow from the paper itself: accent is measured
