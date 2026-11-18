@@ -1,7 +1,10 @@
 # english
 
-**Google Doc for the teacher — Results (Section 5):**
-https://docs.google.com/document/d/1oipu-kiqhgX08AIZSOHQKssjC2sPpqooHtGfJmSTdkg/edit
+**Google Docs for the teacher** (copies of 18 Nov; the markdown files are the source):
+
+- Outline: https://docs.google.com/document/d/1rPAFSVf2A9UqOv70d3Zx8q06zSIwhI42G9MwarGQBrI/edit
+- Introduction: https://docs.google.com/document/d/1NXiqpx4K788nIos3PV3HxZCrcGjwpGcYCDxVOcvcMTE/edit
+- Results (Section 5): https://docs.google.com/document/d/1oipu-kiqhgX08AIZSOHQKssjC2sPpqooHtGfJmSTdkg/edit
 
 Texts for the English candidate exam, written on the paper of this folder
 ([../paper/paper.md](../paper/paper.md)). The exam takes the article part by
