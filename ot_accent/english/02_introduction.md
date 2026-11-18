@@ -59,7 +59,7 @@ phoneme-aligned evidence improves accent identification for unseen
 speakers [12].
 
 Three issues remain open. The first concerns a pattern in the results
-reported for PACE. Two quantities are involved: accent evidence, the degree
+reported for PACE. Two quantities are involved: accent score, the degree
 to which an automatic measure indicates the target accent, and speaker
 similarity, the closeness of the converted voice to the original as scored
 by a speaker-verification model. The authors of [7] report a consistent
@@ -90,7 +90,7 @@ share of the variance of frames belongs to an accent-by-phone component,
 relative to a placebo in which accent labels are shuffled across speakers?
 Second, how many speakers per accent are required to estimate a per-phone
 accent direction, compared with a single global direction? Third, does a
-per-phone translation move accent evidence for unseen speakers while
+per-phone translation move the accent score for unseen speakers while
 preserving speaker similarity better than retrieval-based editing does?
 
 The purpose of this paper is to test the hypothesis and to derive from it
@@ -106,9 +106,9 @@ languages, together with a frozen WavLM-Large encoder and the HiFi-GAN
 vocoder released with [4]. Accent evidence is measured against speakers of
 the target accent that no method has seen. [The experiments are expected to
 show that an accent-by-phone component exceeds its placebo level, and that
-the per-phone translation moves accent evidence for unseen speakers at a
+the per-phone translation moves the accent score for unseen speakers at a
 smaller cost in speaker similarity than retrieval. These statements are
-predictions: the experiments have not yet been run.]{.expected} The
+predictions: the experiments are still in progress.]{.expected} The
 remainder of the paper is organised as follows. Section 2 reviews related work, Section 3 presents the model
 and the editor, Section 4 describes the experimental setup, Section 5
 reports the results, and Section 6 discusses their implications and

@@ -1,7 +1,7 @@
 ---
 title: "Accent Is a Conditional: Speaker-Preserving Accent Editing in Frozen Speech Representations"
 author: "Artem Ostrovskii, ITMO University"
-date: "Draft of the Methods (Sections 3 and 4). The protocol is described as it was fixed before the experiments; items marked [to be reported] depend on runs that have not yet been made."
+date: "Draft of the Methods (Sections 3 and 4). The protocol is described as it was fixed before the experiments; items marked [to be reported] depend on runs that are still in progress."
 ---
 
 <!--
@@ -125,7 +125,7 @@ varied; since no model was trained, differences between systems arise from
 the map alone. The encoder layer, the vocoder and the corpus were those of
 the closest previous study [7], which allows a direct comparison. The
 independent variables were the editing map, its strength, and the pair of
-source and target accents. The dependent variables were accent evidence,
+source and target accents. The dependent variables were accent score,
 speaker similarity and intelligibility.
 
 ## 4.2 Corpus
@@ -212,7 +212,7 @@ settings.
 Edited frames were converted to waveforms by the HiFi-GAN vocoder [20]
 released with [4] **[variant to be reported]**, and the waveforms were
 encoded again, so that an edit had to survive synthesis in order to be
-measured. *Accent evidence* was defined as the cosine between the
+measured. *Accent score* was defined as the cosine between the
 speaker-centred profile of the edited utterances and the profile of the
 held-out speaker of the target accent, both taken relative to the mean over
 accents. No map had access to that speaker. *Speaker similarity* was

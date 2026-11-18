@@ -20,7 +20,7 @@ III. **Introduction**
          speech edited in them without training a new model?
      iii. What editing methods are available: nearest-neighbour retrieval,
          transport maps, local mean shifts, accent-subspace editing?
-     iv. The observed trade-off: the stronger the accent evidence, the lower
+     iv. The observed trade-off: the higher the accent score, the lower
          the similarity to the original speaker.
      v.  Shortcomings of existing methods: a single global accent direction;
          retrieval that brings the reference speakers' voices with the accent;
@@ -62,7 +62,7 @@ IV. **Body**
             placebo with shuffled accent labels.
         ii. Error of the two directions as a function of the number of
             speakers, measured and predicted.
-        iii. Editing on held-out speakers: accent evidence against speaker
+        iii. Editing on held-out speakers: accent score against speaker
             similarity for every method.
         iv. Controls: conversion within one accent; ablations.
         v.  Listening test: perceived accent, speaker similarity, quality.
