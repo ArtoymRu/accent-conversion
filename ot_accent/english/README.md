@@ -7,7 +7,7 @@ and its PDF in `pdf/`, both committed.
 
 | # | Part | Plan | Text | Status |
 |---|---|---|---|---|
-| 1 | Outline | — | [01_outline.md](01_outline.md) · [tex](tex/01_outline.tex) · [PDF](pdf/01_outline.pdf) | drafted 16 Nov 2026 |
+| 1 | Outline | — | [01_outline.md](01_outline.md) · [tex](tex/01_outline.tex) · [PDF](pdf/01_outline.pdf) | drafted 16 Nov 2026; 18 Nov: one part per section (III–VII = files 02–06), no formula, amendments A1–A8 included |
 | 2 | Introduction | [plans/02_introduction.md](plans/02_introduction.md) | [02_introduction.md](02_introduction.md) · [tex](tex/02_introduction.tex) · [PDF](pdf/02_introduction.pdf) | drafted 16 Nov 2026; sources to check, result sentence missing |
 | 3 | Literature review | [guides/literature_review.md](guides/literature_review.md) | matrix: [03_literature_matrix.md](03_literature_matrix.md) · [tex](tex/03_literature_matrix.tex) · [PDF](pdf/03_literature_matrix.pdf); text: [03_literature_review.md](03_literature_review.md) · [tex](tex/03_literature_review.tex) · [PDF](pdf/03_literature_review.pdf) | drafted 16 Nov 2026; quoted figures to confirm against the PDFs |
 | 4 | Methods | [guides/methods.md](guides/methods.md) | [04_methods.md](04_methods.md) · [tex](tex/04_methods.tex) · [PDF](pdf/04_methods.pdf) | drafted 16 Nov 2026 **before any experiment**: describes the fixed protocol; outcome-dependent items are marked; must be checked against the journal's logs after the runs |
