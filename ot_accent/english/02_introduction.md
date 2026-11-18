@@ -103,7 +103,7 @@ with a placebo map, on speakers excluded from all estimates, by means of
 automatic measures and a listening test. The experiments use L2-ARCTIC
 [13], a corpus of 24 non-native speakers of English with six first
 languages, together with a frozen WavLM-Large encoder and the HiFi-GAN
-vocoder released with [4]. Accent evidence is measured against speakers of
+vocoder released with [4]. The accent score is measured against speakers of
 the target accent that no method has seen. [The experiments are expected to
 show that an accent-by-phone component exceeds its placebo level, and that
 the per-phone translation moves the accent score for unseen speakers at a
