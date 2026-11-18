@@ -50,7 +50,7 @@ IV. **Related Work**
          the reference speakers' voices with the accent; accent measured on the
          speakers the method was fitted on.
 
-V.  **Materials and Methods**
+V.  **Methods**
 
      i.  Model of a frame: a sum of phone, speaker, accent-by-phone and
          speaker-by-phone terms.
