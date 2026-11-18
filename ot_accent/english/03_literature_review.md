@@ -9,8 +9,10 @@ Drafted by Claude on 16 Nov 2026 at Artem's request, from 03_literature_matrix.m
 To check before use:
 - Figures quoted from [5], [7], [9], [12] were read through an automatic reader, not by a
   person: check each against the PDF.
-- [6] rests on the documentation of its code, [15] on abstract and introduction,
-  [1] and [16] on abstracts.
+- [6] rests on the documentation of its code and the conclusions of the paper
+  (found on 18 Nov), [15] on abstract and introduction, [1] and [16] on abstracts.
+- 18 Nov (Claude, at Artem's request): numbered announcements removed ('three points'),
+  amendments A1-A8 reflected in 2.5 and Table 1 (phone recogniser, strength control).
 - [10] is described qualitatively; Artem to confirm and, if wanted, add it to Table 1.
 - Reference numbers continue those of the Introduction. For the four-page paper this
   section must shrink to about 250 words.
@@ -27,9 +29,8 @@ speech with a flow-matching decoder. Their later system, DLM-AN [2], replaces
 the autoregressive converter with masked discrete diffusion and introduces
 control over accent strength: source tokens judged to be native-like are
 reused, and the more tokens are reused, the more of the original accent is
-retained. Two points are relevant here. These systems show that units as
-coarse as phone-like tokens carry enough information to change an accent.
-Moreover, the listening tests reported for DLM-AN indicate that retaining
+retained. These systems show that units as coarse as phone-like tokens
+carry enough information to change an accent, and the listening tests reported for DLM-AN indicate that retaining
 more of the source accent also retains more of the perceived speaker [2].
 Both systems, however, normalise towards a single native target, and each
 new target accent would require new training data, which motivates
@@ -41,12 +42,12 @@ The training-free line of work began with kNN-VC [4]. Baas et al. asked
 whether complex models are necessary for voice conversion and showed that
 replacing each frame of WavLM [3] by the mean of its nearest neighbours in a
 reference recording, followed by a pretrained vocoder, matched trained
-systems in intelligibility and exceeded them in speaker similarity. Two
-properties of the method matter for accent. Its output is assembled entirely
-from reference frames, so that whatever those frames contain is transferred;
+systems in intelligibility and exceeded them in speaker similarity. Its
+output, however, is assembled entirely from reference frames, so that
+whatever those frames contain is transferred;
 Lobashev et al. [5] observed that in cross-lingual conversion it carries the
-pronunciation of the reference language into the output. In addition, it
-requires minutes of reference speech [4]. Subsequent studies replaced
+pronunciation of the reference language into the output. The method also
+needs minutes of reference speech [4]. Subsequent studies replaced
 retrieval with parametric maps. MKL-VC [5] applies a closed-form Gaussian
 transport map and needs only means and covariances, at some cost in speaker
 similarity. Locally linear variants make the map depend on the region in
@@ -72,16 +73,16 @@ accuracy reaches 66.5% and similarity falls to 0.413 [7]. The accent score
 therefore comes almost entirely from retrieval. The authors attribute
 the loss of similarity to the entanglement of accent and speaker, and they
 name listening tests and edits that better preserve the source as future
-work. Three limitations follow from the paper itself: accent is measured
-only by a classifier whose training data are not described, no perceptual
-evaluation is reported, and neither stage uses phonetic information.
+work. Moreover, accent is measured only by a classifier whose training data
+are not described, no perceptual evaluation is reported, and neither stage
+uses phonetic information.
 
 A second group of studies steers accent with a single direction. Sun et al.
 [8] added a mean-shift direction to the encoder activations of an audio
 language model and reduced its word error rate on accented speech. Yang and
 Hansen [9] subtracted an analogous vector inside a text-to-speech model in
 order to neutralise the accent of a cloned voice, and our earlier work [10]
-added one vector to a speaker embedding. In all three cases the direction is
+added one vector to a speaker embedding. In each case the direction is
 computed from averages over utterances and is identical for every sound.
 Yang and Hansen further report that speaker similarity decreased as the
 accent was removed, and that about a quarter of this decrease disappeared
@@ -106,28 +107,29 @@ accuracy from 77.1% to 81.4%; with WavLM features, removing the phoneme-level
 units roughly halved the macro-F1 score, whereas speaker embeddings performed
 near chance. Finally, Liu et al. [15] showed for two predictive-coding models
 that speaker and phonetic variance occupy nearly orthogonal subspaces, which
-supports an additive treatment of the two. Taken together, these studies
-establish that accent can be read from phone-level structure. They do not
+supports an additive treatment of the two. These studies thus establish that accent can be read from phone-level structure. They do not
 state how large this structure is relative to the variation between
 speakers, how many speakers are needed to estimate it, or whether it can be
 used to edit speech.
 
 ## 2.5 Summary and research gap
 
-Table 1 compares the editing methods. Three observations emerge. First, a
-loss of speaker similarity accompanies a change of accent in every system
+Table 1 compares the editing methods. A loss of speaker similarity
+accompanies a change of accent in every system
 that reports both [2, 7, 9, 14], yet its cause is disputed: entanglement in
 the representation [7], the sensitivity of the similarity measure [9], or,
-as we argue, the import of reference voices by retrieval. Second, the maps
-that preserve the source frame, namely translations, have been conditioned
+as we argue, the import of reference voices by retrieval. The maps that
+preserve the source frame, namely translations, have been conditioned
 either on acoustic states [6] or on nothing at all [8–10], whereas the
-evidence in Section 2.4 points to phones. Third, the evaluation of accent
+evidence in Section 2.4 points to phones. The evaluation of accent, finally,
 rests largely on classifiers, although such classifiers are known to exploit
-speaker identity when speakers are few [11]. The present study addresses
-these three points. It conditions a translation on phones, removes each
-speaker's own average before the translation is estimated, and measures
+speaker identity when speakers are few [11]. The present study responds to
+each of these points. It conditions a translation on phones and removes each
+speaker's own average before the translation is estimated. It measures
 accent against speakers that neither the editor nor the reference set has
-seen.
+seen, with a phone recogniser rather than an accent classifier. Unlike
+DLM-AN [2], it sets the strength of the accent with one parameter and
+without training.
 
 \begingroup\small\singlespacing
 
@@ -142,7 +144,7 @@ property does not apply or was not evaluated.
 | StateVC [6] | voice | translation per state | acoustic states | no | — |
 | PACE [7] | accent | subspace transport and retrieval | no | no | classifier |
 | Steering [8, 9] | accent | one global direction | no | no | error rate; classifier and listeners |
-| This study | accent | translation per phone, speaker-centred | phones from the transcript | no | unseen speakers; listeners |
+| This study | accent | translation per phone, speaker-centred | phones from the transcript | no | phone recogniser, unseen speakers; listeners |
 
 \endgroup
 

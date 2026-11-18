@@ -152,7 +152,7 @@ text \\
 {[}6{]} & Y. Qu, M. Panariello, M. Todisco, N. Evans & 2026 &
 Shared-state local translations for training-free voice conversion &
 preprint & arXiv:2610.01952 & voice conversion, training-free, local
-translation & code documentation only \\
+translation & code documentation; conclusions of the paper \\
 {[}7{]} & Y. Qu, M. Panariello, M. Todisco, N. Evans & 2026 & Partial
 accent-control editing in frozen speech representations for accent
 conversion & preprint & arXiv:2609.22031 & accent conversion, frozen
@@ -168,7 +168,7 @@ neutralization & full text \\
 {[}10{]} & A. Ostrovskii, A. Sheremet, A. Karpov & 2026 & AccentFlow:
 Continuous accent transfer via accent delta vectors in speaker embedding
 space & Proc. SPECOM 2026 & LNCS 16935 & accent transfer, speaker
-embedding, delta vector & own work \\
+embedding, delta vector & own work; SPECOM talk \\
 {[}11{]} & M. Yang, R. C. M. C. Shekar, O. Kang, J. H. L. Hansen & 2023
 & What can an accent identifier learn? Probing phonetic and prosodic
 information in a wav2vec2-based accent identification model & Proc.
@@ -288,13 +288,20 @@ conversion by local translations? & A mixture of one to four Gaussian
 states is fitted to pooled source and reference frames in 24
 high-variance coordinates. A mean displacement per state, computed in
 the full space, is applied with smoothed posterior weights. No
-retrieval. & Not read. & Not read. & A translation keeps the detail of
-the source frame. One reference utterance. Public code. & States are
-few, data-driven and specific to one pair of utterances. The aim is to
-change the voice. No notion of accent and no removal of the speaker's
-average. & The same class of map as ours: a translation per cell. Ours
-differs in the cells (phones from the transcript), in pooling over
-speakers, and in its aim (to keep the voice). \\
+retrieval. & LibriSpeech, one-shot protocol. Word and character error
+rate, speaker similarity. & Lowest error rates among the compared
+systems (word error rate 8.01\%, character error rate 3.22\%) at a
+similarity of 0.951. Jointly defined states give lower error rates than
+separately fitted ones, and a simple mean shift captures most of the
+similarity gain of more flexible transforms. & A translation keeps the
+detail of the source frame. One reference utterance. Public code. &
+States are few, data-driven and specific to one pair of utterances. The
+aim is to change the voice. No notion of accent and no removal of the
+speaker's average. & The same class of map as ours: a translation per
+cell. Ours differs in the cells (phones from the transcript), in pooling
+over speakers, and in its aim (to keep the voice). Its finding that a
+mean shift is nearly as good as more flexible maps supports our choice
+of a shift. \\
 {[}7{]} & Can accent conversion without parallel data be treated as
 controllable partial editing of frozen features? & A subspace predictive
 of accent is found by partial least squares. Frames are shifted by an
@@ -342,11 +349,20 @@ to report identity relative to a placebo. \\
 {[}10{]} & Can accent be transferred continuously by one vector in a
 speaker-embedding space? & The difference between mean speaker
 embeddings of two accent groups is added, with a scalar strength, to the
-conditioning of a frozen synthesiser. & To be completed by the author. &
-Accent changes with strength; speaker similarity declines as strength
-grows. & Simple; continuous control. & A global direction mixes the
-accent with the identity of the reference speakers; nothing protects the
-speaker. & The origin of the present question. \\
+speaker embedding of a frozen synthesiser (XTTS v2). & L2-ARCTIC, six
+accents: three speakers per accent for the centroid, the fourth held
+out; 50 utterances per direction; a British English anchor from four
+VCTK speakers; a Russian accent from about one hour of Russian speech.
+HuBERT accent similarity, WhisperScore, Resemblyzer similarity, UTMOS,
+word error rate. & Accent scores rise in all six directions (HuBERT
+accent similarity +0.024 to +0.040 at the chosen strength), the word
+error rate degrades by less than 12\% relative, and UTMOS stays above
+3.0; speaker similarity declines as strength grows. The Russian accent
+is transferred without accented training data. & Simple; continuous
+control; no training. & A global direction mixes the accent with the
+identity of the reference speakers; nothing protects the speaker.
+Automatic measures only, without listeners or confidence intervals. &
+The origin of the present question. \\
 {[}11{]} & How does fine-tuning for accent identification change
 phonetic and prosodic information across layers? & wav2vec 2.0 base
 fine-tuned for seven-way accent identification. Probing by canonical
