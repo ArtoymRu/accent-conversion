@@ -75,103 +75,82 @@ expected to preserve the identity of the speaker as well as the words.
 Accent conversion addresses one part of this task: it changes the accent
 of an utterance while keeping its linguistic content and its speaker. A
 foreign accent is understood here as the trace that a first language
-leaves in speech produced in a second one. The ability to control it,
-and not merely to remove it, is of practical value in translation, in
-dubbing, and in pronunciation teaching.
+leaves in speech produced in a second one. In practice, one may want to
+keep this accent, remove it, add one, or make it weaker or stronger.
 
 Most accent conversion systems are trained for the purpose. Recent
 examples normalise accent with discrete speech tokens and generative
-decoders {[}1, 2{]}; such systems require training data and a trained
-model for the accents they cover. An alternative has emerged from voice
-conversion. Self-supervised speech encoders such as WavLM {[}3{]} are
-trained on unlabelled speech and map a waveform to a sequence of
-vectors, called frames, one for every 20 ms of signal. Baas et
-al.~{[}4{]} showed that these frames can be edited without any training:
-each frame of a source utterance is replaced by the average of its
-nearest neighbours among the frames of a reference speaker, and a
-vocoder, a network that converts frames back into a waveform, renders
-the result in the reference voice. Because the encoder and the vocoder
-remain frozen, the same pair of models serves any target for which
-reference speech is available.
+decoders {[}1, 2{]} and need training data for every accent they cover.
+Voice conversion has suggested an alternative. Self-supervised encoders
+such as WavLM {[}3{]} map a waveform to a sequence of vectors, called
+frames, one for every 20 ms of signal. Baas et al.~{[}4{]} showed that
+these frames can be edited without any training: each frame of a source
+utterance is replaced by the average of its nearest neighbours among the
+frames of a reference speaker, and a vocoder, a network that turns
+frames back into a waveform, renders the result. Because both models
+stay frozen, one pair serves any target with some reference speech.
 
-Several ways of editing frozen frames have since been proposed.
-Retrieval, as in {[}4{]}, substitutes reference frames for source
-frames. Transport maps move the distribution of source frames onto that
-of the reference; Lobashev et al.~{[}5{]} used a Gaussian map of this
-kind for voice conversion. Local translations shift frames by
-differences of means estimated within the states of a mixture model
-{[}6{]}. For accent, the study closest to the present one is PACE
-{[}7{]}, in which frames are moved inside a subspace that predicts
-accent and are then fused with retrieved frames of the target accent; it
-relies on the same encoder, vocoder and corpus as this work. A separate
-line of research steers accent along directions in the activation space
-of an audio language model used for recognition {[}8{]} or of a speech
-synthesiser {[}9{]}, or adds a single direction to a speaker embedding
-{[}10{]}. Finally, analyses of where accent is encoded indicate that it
-is tied to phonetic content: an accent identifier develops
-accent-specific phoneme representations in an intermediate layer
-{[}11{]}, and phoneme-aligned evidence improves accent identification
-for unseen speakers {[}12{]}.
+Later work has edited frozen frames with transport maps {[}5{]} and with
+mean shifts inside shared local states {[}6{]}. For accent, the closest
+study is PACE {[}7{]}, which moves frames inside a subspace that
+predicts accent and then fuses them with retrieved frames of the target
+accent; it uses the same encoder, vocoder and corpus as this work. Other
+studies steer accent along directions in a recognition model {[}8{]}, a
+speech synthesiser {[}9{]} or a speaker embedding {[}10{]}. Analyses of
+accent identification, in turn, find that accent is tied to individual
+phonemes {[}11, 12{]}.
 
-Three issues remain open. The first concerns a pattern in the results
-reported for PACE. Two quantities are involved: accent score, the degree
-to which an automatic measure indicates the target accent, and speaker
-similarity, the closeness of the converted voice to the original as
-scored by a speaker-verification model. The authors of {[}7{]} report a
-consistent trade-off between the two and suggest that, since the
-identity of a speaker is entangled with their accent, it may simply
-reflect stronger accent conversion; whether the editing method also
-contributes remains unclear. The second issue is one of measurement.
-Although accent appears to be organised by phone {[}11, 12{]}, the
-editing methods described above either treat it as one global direction
-or retrieve whole frames. To our knowledge, the share of a frozen
-representation that accent occupies, phone by phone, has not been
-quantified, nor has the number of speakers needed to estimate it. The
-third issue is one of evaluation. In {[}7{]}, accent is scored by a
-pretrained classifier whose training data are not described, and accent
-classifiers trained on few speakers have been observed to rely on
-speaker identity {[}11{]}. Since retrieved frames come from the
-reference speakers, such a score may respond to their voices as well as
-to their accent.
+Two problems motivate the present study. The first is a trade-off. PACE
+reports that the higher its accent score, the lower its speaker
+similarity, that is, the closeness of the converted voice to the
+original as judged by a speaker-verification model. Its authors
+attribute this to the entanglement of accent and identity {[}7{]}. Yet
+most of the accent score comes from retrieval, which brings in the
+frames, and with them the voices, of the reference speakers, so the
+editing method may itself be part of the cost. The second problem is one
+of measurement. Although accent appears to be organised by phone {[}11,
+12{]}, existing editors either treat it as one global direction or
+retrieve whole frames. To our knowledge, no study has measured how much
+of a frozen representation accent occupies phone by phone, or how many
+speakers are needed to estimate it. Evaluation adds a further
+difficulty: in {[}7{]}, accent is scored by a pretrained classifier
+whose training data are not described, and accent classifiers trained on
+few speakers have been observed to rely on speaker identity {[}11{]}.
 
-This study starts from the hypothesis that accent is conditional on the
-phone. An accent does not displace all frames uniformly; it alters the
-realisation of particular sounds. In a representation, this corresponds
-to an accent-by-phone interaction, that is, a change in the mean of each
-phone relative to the speaker's own average. If the hypothesis holds, a
-translation of speaker-centred frames along this component, phone by
-phone, should change the accent and leave the speaker-specific part of
-each frame unchanged, whereas retrieval replaces that part with the
-corresponding part of the reference speakers. Three research questions
-follow. First, what share of the variance of frames belongs to an
-accent-by-phone component, relative to a placebo in which accent labels
-are shuffled across speakers? Second, how many speakers per accent are
-required to estimate a per-phone accent direction, compared with a
-single global direction? Third, does a per-phone translation move the
-accent score for unseen speakers while preserving speaker similarity
-better than retrieval-based editing does?
+We start from the hypothesis that accent is conditional on the phone. An
+accent does not move all frames in the same way; it changes how
+particular sounds are realised. In a representation, this is an
+accent-by-phone interaction: a change in the mean of each phone relative
+to the speaker's own average. If the hypothesis holds, shifting
+speaker-centred frames along this component, phone by phone, should
+change the accent and keep the speaker-specific part of each frame,
+whereas retrieval replaces that part with the reference speakers'.
+Scaling the shift should then also set the strength of the accent. The
+first research question is what share of the variance of frames this
+component holds, compared with a placebo in which accent labels are
+shuffled across speakers. The second is how many speakers per accent are
+needed to estimate it, compared with a global direction. The third is
+whether a per-phone shift can change, add, remove or scale the accent of
+unseen speakers while keeping speaker similarity better than retrieval
+does.
 
 The purpose of this paper is to test the hypothesis and to derive from
-it an accent editor that requires no training. The objectives are
-threefold: to decompose frames into phone, speaker, accent-by-phone and
-speaker-by-phone terms and to measure each of them; to establish how the
-error of an estimated accent direction depends on the number of
-speakers; and to compare the per-phone translation with retrieval-based
-baselines and with a placebo map, on speakers excluded from all
-estimates, by means of automatic measures and a listening test. The
-experiments use L2-ARCTIC {[}13{]}, a corpus of 24 non-native speakers
-of English with six first languages, together with a frozen WavLM-Large
-encoder and the HiFi-GAN vocoder released with {[}4{]}. The accent score
-is measured against speakers of the target accent that no method has
-seen. \expected{The experiments are expected to show that an
-accent-by-phone component exceeds its placebo level, and that the
-per-phone translation moves the accent score for unseen speakers at a
-smaller cost in speaker similarity than retrieval. These statements are
-predictions: the experiments are still in progress.} The remainder of
-the paper is organised as follows. Section 2 reviews related work,
-Section 3 presents the model and the editor, Section 4 describes the
-experimental setup, Section 5 reports the results, and Section 6
-discusses their implications and limitations.
+it an accent editor that needs no training. We decompose frames into
+phone, speaker, accent-by-phone and speaker-by-phone terms, derive how
+the error of an accent direction depends on the number of speakers, and
+compare the per-phone shift with retrieval and with a placebo matched in
+the size of the edit. The experiments use L2-ARCTIC {[}13{]}, with 24
+non-native speakers of English from six first languages, together with
+four native speakers from CMU ARCTIC, a frozen WavLM-Large encoder and
+the HiFi-GAN vocoder released with {[}4{]}. Accent is scored against
+unseen speakers of the target accent with a phone recogniser that is
+independent of the edited model, and a listening test completes the
+evaluation. \expected{We expect an accent-by-phone component above its
+placebo level, and a per-phone shift that moves the accent score of
+unseen speakers at a smaller cost in speaker similarity than retrieval.
+These are predictions: the experiments are still in progress.} Sections
+2 to 6 cover related work, the model and the editor, the experimental
+setup, the results and their discussion.
 
 \hypertarget{references}{%
 \section{References}\label{references}}
