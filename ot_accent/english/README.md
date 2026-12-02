@@ -7,6 +7,7 @@
 - Literature review (Section 2): https://docs.google.com/document/d/1vmZofJ3Ljv44BQJP5RfkEApOOa3oey8L4xNBU7O_FVU/edit
 - Literature review matrix: https://docs.google.com/document/d/12RFq2rn4J3Nvi1rhaQ9l8J1m61HSnNbYJ-q-byc70TA/edit
 - Results (Section 5): https://docs.google.com/document/d/1oipu-kiqhgX08AIZSOHQKssjC2sPpqooHtGfJmSTdkg/edit
+- Discussion (Section 6): https://docs.google.com/document/d/1Exsbp7w9vHXL8or-AprhcUKPkpHQsz545Czv3Y6on74/edit (copy of 2 Dec)
 
 Texts for the English candidate exam, written on the paper of this folder
 ([../paper/paper.md](../paper/paper.md)). The exam takes the article part by
@@ -20,7 +21,7 @@ and its PDF in `pdf/`, both committed.
 | 3 | Literature review | [guides/literature_review.md](guides/literature_review.md) | matrix: [03_literature_matrix.md](03_literature_matrix.md) · [tex](tex/03_literature_matrix.tex) · [PDF](pdf/03_literature_matrix.pdf); text: [03_literature_review.md](03_literature_review.md) · [tex](tex/03_literature_review.tex) · [PDF](pdf/03_literature_review.pdf) | drafted 16 Nov 2026; 18 Nov: wording, amendments A1–A8 in 2.5 and Table 1, matrix rows [6] and [10] filled; quoted figures to confirm against the PDFs |
 | 4 | Methods | [guides/methods.md](guides/methods.md) | [04_methods.md](04_methods.md) · [tex](tex/04_methods.tex) · [PDF](pdf/04_methods.pdf) | drafted 16 Nov 2026 **before any experiment**: describes the fixed protocol; outcome-dependent items are marked; must be checked against the journal's logs after the runs |
 | 5 | Results | [guides/results.md](guides/results.md) | [05_results.md](05_results.md) · [tex](tex/05_results.tex) · [PDF](pdf/05_results.pdf) · [Google Doc](https://docs.google.com/document/d/1oipu-kiqhgX08AIZSOHQKssjC2sPpqooHtGfJmSTdkg/edit) (copy of 18 Nov; the markdown file is the source) | template drafted 16 Nov 2026 **before any experiment**, wording smoothed 18 Nov: blanks, empty tables, figure boxes, and expected results marked as such; fills from result files. Matched placebo (A3) and accent retention (A2) added; native group, pair families, strength dial, phone-recogniser metric and M2 (A1, A5, A6, A8) not yet covered |
-| 6 | Discussion | — | `06_discussion.md` | waiting for the course guide |
+| 6 | Discussion | [guides/discussion.md](guides/discussion.md) | [06_discussion.md](06_discussion.md) · [tex](tex/06_discussion.tex) · [PDF](pdf/06_discussion.pdf) · [Google Doc](https://docs.google.com/document/d/1Exsbp7w9vHXL8or-AprhcUKPkpHQsz545Czv3Y6on74/edit) (copy of 2 Dec; the markdown file is the source) | drafted 2 Dec 2026 **before any experiment**, on the course's generic Discussion model: blanks and interpretations marked as expected; AccentFlow [10] used in words only (abstract and t-SNE figure); strength dial (A5) and studio check (A8) referred to without section numbers until Results covers them; Conclusion not written |
 | 7 | Title and abstract (about 250 words) | — | `07_abstract.md` | waiting for the course guide |
 
 The course's requirements and what it teaches about each part are
@@ -36,9 +37,10 @@ is Artem's decision and responsibility.
   evidence. Notes, not prose.
 - **Texts** (`NN_name.md`): the comment at the top of each file records who
   drafted it and what still has to be checked. The introduction, the
-  literature matrix, the literature review, the methods and the results
-  template were drafted by Claude at Artem's request.
-- **Review**: comments on a text against the five marking criteria.
+  literature matrix, the literature review, the methods, the results
+  template and the discussion were drafted by Claude at Artem's request.
+- **Review** (`reviews/`): comments on a text against the five marking criteria.
+  Latest: [Literature review and Methods, 2 Dec 2026](reviews/2026-12-02_literature_review_and_methods.md).
 
 ## Conventions for results that do not exist yet
 
