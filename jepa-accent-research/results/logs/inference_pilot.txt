@@ -1,0 +1,39 @@
+{'model': 'jepa', 'n': 10, 'load_s': 7.263614032000078, 'forward_s': 0.6422733928000526, 'peak_rss_mib': 983.08984375, 'states': 13, 'channels': 768, 'sample_rate': 16000, 'normalize': True, 'min_state_sd': np.float32(0.03183261), 'max_repeat_error': np.float32(0.0), 'estimated_s_3072': 1973.0638626817613, 'revision': '11d06c8e2193c390d4cbef888a56383c12796036'}
+done smoke jepa 10 20.3
+{'model': 'hubert', 'n': 10, 'load_s': 5.883381083999666, 'forward_s': 0.6056161389999943, 'peak_rss_mib': 1009.24609375, 'states': 13, 'channels': 768, 'sample_rate': 16000, 'normalize': True, 'min_state_sd': np.float32(0.029624276), 'max_repeat_error': np.float32(0.0), 'estimated_s_3072': 1860.4527790079824, 'revision': 'dba3bb02fda4248b6e082697eee756de8fe8aa8a'}
+done smoke hubert 10 17.74
+/home/agent/.local/lib/python3.12/site-packages/torch/nn/functional.py:6371: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+{'model': 'wavlm', 'n': 10, 'load_s': 6.027390295999794, 'forward_s': 0.6547164868999971, 'peak_rss_mib': 1038.15234375, 'states': 13, 'channels': 768, 'sample_rate': 16000, 'normalize': False, 'min_state_sd': np.float32(0.02889804), 'max_repeat_error': np.float32(0.0), 'estimated_s_3072': 2011.2890477567912, 'revision': 'efa81aae7ff777e464159e0f877d54eac5b84f81'}
+done smoke wavlm 10 18.62
+{'model': 'data2vec', 'n': 10, 'load_s': 5.863671293000152, 'forward_s': 0.8087908649999918, 'peak_rss_mib': 1048.55859375, 'states': 13, 'channels': 768, 'sample_rate': 16000, 'normalize': True, 'min_state_sd': np.float32(0.013994291), 'max_repeat_error': np.float32(0.0), 'estimated_s_3072': 2484.6055372799747, 'revision': '1f5a6404ec3d696d09d505c66b828124b70d50c8'}
+done smoke data2vec 10 21.71
+{'model': 'mfcc', 'n': 10, 'load_s': 0.0008506800004397519, 'forward_s': 0.0016199914000026184, 'peak_rss_mib': 123.96875, 'states': 1, 'channels': 13, 'sample_rate': 16000, 'normalize': False, 'min_state_sd': np.float32(1.0761838), 'max_repeat_error': np.float32(0.0), 'estimated_s_3072': 4.976613580808044, 'revision': 'mfcc-v1'}
+done smoke mfcc 10 0.08
+jepa 25 22.98
+jepa 50 38.08
+jepa 75 55.86
+jepa 100 70.99
+done pilot jepa 118 82.8
+hubert 25 25.35
+hubert 50 43.71
+hubert 75 68.74
+hubert 100 84.23
+done pilot hubert 118 95.63
+/home/agent/.local/lib/python3.12/site-packages/torch/nn/functional.py:6371: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+wavlm 25 23.43
+wavlm 50 41.6
+wavlm 75 71.27
+wavlm 100 88.1
+done pilot wavlm 118 101.24
+data2vec 25 26.75
+data2vec 50 42.29
+data2vec 75 61.75
+data2vec 100 78.62
+done pilot data2vec 118 92.27
+mfcc 25 0.12
+mfcc 50 0.22
+mfcc 75 0.34
+mfcc 100 0.44
+done pilot mfcc 118 0.52
