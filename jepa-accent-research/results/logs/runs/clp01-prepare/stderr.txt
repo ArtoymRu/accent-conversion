@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/accent-conversion/jepa-accent-research/src/clp_prepare.py", line 72, in <module>
+    if __name__=='__main__':prepare()
+                            ^^^^^^^^^
+  File "/workspace/accent-conversion/jepa-accent-research/src/clp_prepare.py", line 65, in prepare
+    meta=dict(manifest=digest(MAN),splits=digest(OUT/'splits.csv'),panel=digest(PANEL),config=digest('configs/clp01.json'),
+                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/accent-conversion/jepa-accent-research/src/clp_prepare.py", line 15, in digest
+    with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+         ^^^^^^^^^
+AttributeError: 'str' object has no attribute 'open'

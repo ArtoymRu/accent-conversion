@@ -12,7 +12,7 @@ ROOT=Path('cache/clp01')
 PANEL=ROOT/'state6.npz'
 
 def digest(path):
-    with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+    with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 
 def atomic(path,fn):
     temp=path.with_suffix('.tmp'+path.suffix)
