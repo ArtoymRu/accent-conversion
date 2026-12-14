@@ -1,0 +1,9 @@
+validation jepa 0 5670
+validation jepa 1 11340
+validation jepa 2 17010
+validation jepa 3 22680
+validation hubert 0 28350
+validation hubert 1 34020
+validation hubert 2 39690
+validation hubert 3 45360
+peak_rss_KiB 458976
