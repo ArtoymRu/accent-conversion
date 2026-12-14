@@ -1,3 +1,108 @@
+# Controllable Speech Representations · JEPA-inspired predictive learning
+
+> Research roadmap — hypothesis-driven, CPU-first, reproducible. Not a claim of a completed method or established novelty.
+
+**Working question:** Can a lightweight conditional latent predictor change a speech attribute while preserving linguistic content and other speaker characteristics better than distribution matching alone?
+
+The long-term motivation is controllable speech-to-speech translation: preserve the individual characteristics of a speaker while selectively changing language, accent, prosody or emotion. Accent is the first test case, not the entire research agenda.
+
+[Research journal](results/research_journal.md) · [Latest verified comparison](results/extended/experiment_report.md) · [Paused checkpoint](results/pause.md) · [Resume](RESUME.md) · [Reproduction protocol](REPRODUCE.md) · [Sources and licenses](SOURCES.md)
+
+## Research direction
+
+The initial study treats Speech-JEPA as a frozen feature extractor and compares it with HuBERT, WavLM, data2vec and MFCC. This is a useful baseline, but not the intended main contribution.
+
+```mermaid
+flowchart LR
+    X[Source speech] --> E[Frozen encoder]
+    E --> Z[Speech embedding]
+    Z --> T[Centroid shift or OT]
+    A[Target accent] --> T
+    T --> O[Transformed embedding]
+```
+
+The proposed next stage learns a conditional prediction in representation space rather than merely matching marginal distributions.
+
+```mermaid
+flowchart LR
+    X[Source speech] --> E[Frozen encoder]
+    E --> Z[Source latent]
+    Z --> P[Lightweight conditional predictor]
+    A[Target attribute] --> P
+    P --> H[Predicted latent]
+    Y[Matched target utterance] --> F[Frozen target encoder]
+    F --> R[Target latent]
+    H --> L[Training objective]
+    R --> L
+    Z --> C[Content preservation constraint]
+    H --> C
+```
+
+A minimal candidate is a residual predictor: **z_hat = z + g_theta(z, a_target)**. Start with utterance-level embeddings and a small MLP or low-rank linear map. A two-layer 768–256–768 MLP has approximately 394k parameters before conditioning. A frozen encoder plus supervised predictor is JEPA-inspired, not automatically a new JEPA architecture. Investigate whether the predictive objective itself adds value before making stronger claims.
+
+The target utterance has the same transcript but generally a different speaker. These are weakly paired observations, not true same-speaker counterfactuals. Do not claim speaker preservation or causal disentanglement from this supervision alone.
+
+## What the experiments tell us so far
+
+Full matched panel: 24 speakers, six L1 groups, 87 exact shared transcripts, 2,088 recordings. Only JEPA and HuBERT have completed full-panel per-encoder analysis; the five-way comparison is unfinished.
+
+| Speech-JEPA, state 6, full panel | Target L1 prediction | Prompt retrieval R@1 |
+|---|---:|---:|
+| Identity | 9.54% | 17.60% |
+| Centroid shift | 77.54% | 16.53% |
+| Gaussian OT | 74.16% | 15.44% |
+| Entropic OT | 99.49% | 3.70% |
+
+Source: [paused numerical outputs](results/pause.md). Similar retrieval degradation occurs with HuBERT. This motivates a content-preserving objective, but does not prove that speech intelligibility is degraded: retrieval is a latent-space proxy. Target classifier success alone is not evidence of successful accent conversion. L1 is also only a proxy for accent.
+
+## Hypotheses and decisive experiments
+
+- H1: conditional prediction improves the target-attribute/content trade-off over identity, centroid shift and OT.
+- H2: predictive speech representations offer an advantage over conventional frozen encoders under identical predictors, data and parameter budgets. A negative result is acceptable.
+- H3 (later): the transformed representations can support controllable waveform synthesis without unacceptable content or speaker degradation.
+
+Use the same speaker-disjoint splits, add held-out prompt evaluation, and fit all preprocessing and hyperparameters on training/validation data only. Compare a conditional linear map, residual MLP, and content-preserving objective against existing baselines. Include shuffled-pair/label controls, independent evaluation probes, multiple seeds and speaker-level uncertainty. Report trade-off curves rather than optimizing target accuracy alone. Avoid choosing layers on the test set.
+
+Primary endpoints: target attribute score and matched-prompt retrieval on held-out speakers and prompts. Speaker verification is a guardrail; phoneme probing is optional diagnostic work, not the research objective. Report results in latent space as such. Waveform claims require synthesis, ASR/intelligibility, speaker similarity and perceptual accent evaluation.
+
+## Roadmap and resource gates
+
+```mermaid
+flowchart TD
+    A[Finish and preserve baseline] --> B[Focused literature and novelty review]
+    B --> C[CPU conditional predictor pilot]
+    C --> D{Robust improvement over baselines?}
+    D -->|No| E[Diagnose or pivot]
+    D -->|Yes| F[Validate across encoders and splits]
+    F --> G{Evidence supports synthesis?}
+    G -->|Yes| H[Small decoder or synthesis experiment]
+    G -->|No| E
+```
+
+1. Preserve caches outside Git and finish missing baseline encoders when feasible. Do not restart an active job or assume the original host still exists.
+2. Review current literature on conditional latent prediction, speech JEPA, attribute editing and accent conversion. Verify exact checkpoint provenance. Novelty is not yet established.
+3. Train inexpensive predictors on cached vectors; use a small pilot before scaling. Record actual runtime and memory.
+4. Scale only if the pilot improves the trade-off robustly. Do not expand phoneme analysis or architecture complexity without a specific hypothesis.
+5. Consider synthesis and broader attributes only after evidence supports the core method.
+
+Potential paper framing: *Conditional Latent Prediction for Controllable Speech Representations*. INTERSPEECH, ICASSP and ASRU are candidate venues, not promises of acceptance. A stronger ML contribution would require demonstrating generality beyond this accent dataset.
+
+## Research principles
+
+- Scientific question first; JEPA and OT are tools, not mandatory conclusions.
+- Prefer a small decisive experiment over a large benchmark without a hypothesis.
+- No fabricated results, selective reporting or claims beyond the evaluated setting.
+- Preserve raw numerical outputs, commands, split indices, seeds, source hashes, failures and independent recomputation.
+- CPU-first; no paid compute or large-scale training without explicit approval.
+- Keep raw audio, weights and large caches outside Git; respect licenses and maintain private backups.
+- Keep the research journal current and distinguish planned, running, completed and independently verified work.
+
+---
+
+## Historical baseline implementation and protocol
+
+The original README follows below for reproducibility. Its older 128-prompt configuration describes the original planned workflow, not the later audited 87-prompt matched panel. For the current real-speech workflow use REPRODUCE.md and RESUME.md.
+
 [Paused checkpoint and recovery](results/pause.md)
 
 ## Real L2-ARCTIC experiments
