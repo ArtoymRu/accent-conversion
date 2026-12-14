@@ -110,6 +110,7 @@ def phones(df, key, layers):
                 model=key,
                 layer=layer,
                 fold=k,
+                phone_correct=int((pred == y[te]).sum()),
                 phone_accuracy=np.mean(pred == y[te]),
                 phone_f1=f1_score(y[te], pred, average="macro"),
                 phone_n=te.sum(),
@@ -123,16 +124,28 @@ def analyze(stage, key):
     layers = layer_ids(stage, key)
     base = []
     matrices = []
+    predictions = []
     spectra = []
     labels = df.language.to_numpy()
     names = df.l1.unique()
     for layer in layers:
         unseen = {}
         for k, tr, te, z, clf in folds(df, X, layer, True):
-            unseen[k] = balanced_accuracy_score(labels[te], clf.predict(z[te]))
+            pred = clf.predict(z[te])
+            unseen[k] = balanced_accuracy_score(labels[te], pred)
+            predictions.append(
+                df.loc[te, ["speaker", "utterance", "fold", "language"]].assign(
+                    layer=layer, unseen=True, prediction=pred
+                )
+            )
         for k, tr, te, z, clf in folds(df, X, layer):
             spec = dict(model=key, layer=layer, fold=k)
             pred = clf.predict(z[te])
+            predictions.append(
+                df.loc[te, ["speaker", "utterance", "fold", "language"]].assign(
+                    layer=layer, unseen=False, prediction=pred
+                )
+            )
             counts = confusion_matrix(labels[te], pred)
             for i, j in np.ndindex(counts.shape):
                 matrices.append(
@@ -179,6 +192,11 @@ def analyze(stage, key):
             ],
             on=["model", "fold", "layer"],
         )
+    pd.concat(predictions).to_csv(
+        folder / f"{key}_predictions.csv.gz",
+        index=False,
+        compression={"method": "gzip", "mtime": 0},
+    )
     metrics.to_csv(folder / f"{key}_probes.csv", index=False)
     pd.DataFrame(matrices).to_csv(folder / f"{key}_confusion.csv", index=False)
     pd.DataFrame(spectra).to_csv(folder / f"{key}_spectrum.csv", index=False)

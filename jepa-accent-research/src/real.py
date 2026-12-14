@@ -99,12 +99,13 @@ def run(key, stage, trust):
     folder.mkdir(parents=True, exist_ok=True)
     stamp = LOG / (key + "_benchmark.csv")
     smoke = stage == "smoke"
-    if smoke and stamp.exists():
+    if smoke and stamp.exists() and os.getenv("RECOMPUTE") != "1":
         return
     started = time.monotonic()
     net = None
     count = 0
     means = []
+    samples = []
     for row in rows.itertuples():
         dest = folder / (row.sha256 + ".npz")
         if dest.exists() and not smoke:
@@ -118,7 +119,8 @@ def run(key, stage, trust):
         assert rate == 16000 and x.ndim == 1 and x.std() > 0
         begin = time.monotonic()
         y = net(x)
-        run_time += time.monotonic() - begin
+        elapsed = time.monotonic() - begin
+        run_time += elapsed
         if not np.isfinite(y).all() or y.shape[1] != (len(x) - 400) // 320 + 1:
             raise ValueError(row)
         if smoke:
@@ -141,9 +143,25 @@ def run(key, stage, trust):
                 frames=y[:, idx[valid]].astype("float16"),
                 labels=np.array([ph[i]["phoneme"] for i in valid]),
             )
-        temp = dest.with_suffix(".tmp.npz")
-        np.savez(temp, **values)
-        temp.replace(dest)
+        if smoke:
+            samples.append(
+                dict(
+                    model=key,
+                    speaker=row.speaker,
+                    utterance=row.utterance,
+                    forward_s=elapsed,
+                    frames=y.shape[1],
+                    repeat_max_abs=errors[-1],
+                )
+            )
+        if smoke and dest.exists():
+            with np.load(dest) as stored:
+                for k, v in values.items():
+                    np.testing.assert_array_equal(stored[k], v)
+        else:
+            temp = dest.with_suffix(".tmp.npz")
+            np.savez(temp, **values)
+            temp.replace(dest)
         means.append(values["mean"])
         count += 1
         if count % 25 == 0:
@@ -163,9 +181,9 @@ def run(key, stage, trust):
             normalize=norm,
             min_state_sd=sd,
             max_repeat_error=max(errors),
-            estimated_s_3072=3072 * run_time / count,
             revision=MODELS[key]["revision"],
         )
+        pd.DataFrame(samples).to_csv(LOG / (key + "_timings.csv"), index=False)
         print(rec)
         pd.DataFrame([rec]).to_csv(stamp, index=False)
     print("done", stage, key, count, round(time.monotonic() - started, 2))
