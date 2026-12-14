@@ -1,0 +1,9 @@
+{
+  "seed": 17,
+  "accents": ["Arabic", "Mandarin"],
+  "prompts": 16,
+  "layers": [0, 6, 12],
+  "dimensions": 12,
+  "ridge": 0.1,
+  "C": 1.0
+}

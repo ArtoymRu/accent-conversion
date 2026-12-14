@@ -1,0 +1,26 @@
+{
+  "jepa": {
+    "repo": "labhamlet/speech-jepa-base",
+    "revision": "11d06c8e2193c390d4cbef888a56383c12796036",
+    "license": "BSD-3-Clause",
+    "sha256": "6d9b5b745b2b8fca42ee16d9993facad89be9baf784224671b0839638ae4a4aa"
+  },
+  "hubert": {
+    "repo": "facebook/hubert-base-ls960",
+    "revision": "dba3bb02fda4248b6e082697eee756de8fe8aa8a",
+    "license": "Apache-2.0",
+    "sha256": "062249fffb353eab67547a2fbc129f7c31a2f459faf641b19e8fb007cc5c48ad"
+  },
+  "wavlm": {
+    "repo": "microsoft/wavlm-base",
+    "revision": "efa81aae7ff777e464159e0f877d54eac5b84f81",
+    "license": "CC-BY-SA-3.0",
+    "sha256": "b41ab60fdcdc113ff164212c72b371dcd420a5773ca1f6c8f54d6809225ce072"
+  },
+  "data2vec": {
+    "repo": "facebook/data2vec-audio-base",
+    "revision": "1f5a6404ec3d696d09d505c66b828124b70d50c8",
+    "license": "Apache-2.0",
+    "sha256": "4fd2317db95a7d67d3e328647a06f3f90c1b30e2044024a56ccec18827841225"
+  }
+}

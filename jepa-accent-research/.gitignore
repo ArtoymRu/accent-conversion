@@ -1,0 +1,8 @@
+cache/
+results/**/*.json
+results/**/*.npy
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.wav
+data/

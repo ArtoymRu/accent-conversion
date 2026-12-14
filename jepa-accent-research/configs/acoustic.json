@@ -1,0 +1,19 @@
+{
+  "seed": 17,
+  "accents": [
+    "Arabic",
+    "Mandarin",
+    "Hindi",
+    "Korean",
+    "Spanish",
+    "Vietnamese"
+  ],
+  "prompts": 24,
+  "layers": [
+    0
+  ],
+  "dimensions": 13,
+  "ridge": 0.1,
+  "C": 1.0,
+  "paired": false
+}

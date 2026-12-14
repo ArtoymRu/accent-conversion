@@ -1,0 +1,2 @@
+model,source,sha256,python,config.seed,config.accents,config.prompts,config.layers,config.dimensions,config.ridge,config.C,config.paired,versions.numpy,versions.scipy,versions.matplotlib,versions.scikit-learn,versions.pandas
+mfcc,../accent_l2/outputs/exploratory_analysis/acoustic/acoustic_features_raw.csv,b38fe708778e0c63b6645613fad892364f52dadd15e92ec0b5ef007394f91da9,3.12.14,17,"['Arabic', 'Mandarin', 'Hindi', 'Korean', 'Spanish', 'Vietnamese']",24,[0],13,0.1,1.0,False,2.3.5,1.17.0,3.10.8,1.8.0,2.2.3

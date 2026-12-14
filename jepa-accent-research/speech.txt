@@ -1,0 +1,4 @@
+-r requirements.txt
+torch>=2.6,<3
+transformers==5.2.0
+soundfile==0.13.1
