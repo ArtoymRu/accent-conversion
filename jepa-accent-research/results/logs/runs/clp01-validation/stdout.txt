@@ -1,0 +1,9 @@
+validation jepa 0 rows 10110 seconds 3.685
+validation jepa 1 rows 10110 seconds 3.181
+validation jepa 2 rows 10110 seconds 3.452
+validation jepa 3 rows 10110 seconds 3.709
+validation hubert 0 rows 10110 seconds 3.391
+validation hubert 1 rows 10110 seconds 3.456
+validation hubert 2 rows 10110 seconds 3.235
+validation hubert 3 rows 10110 seconds 3.112
+peak_rss_KiB 511948

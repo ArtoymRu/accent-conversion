@@ -1,0 +1,16 @@
+{
+  "selection_sha256": "927a1fc7c53e2c6ef8423c117e9f8f1e748fad6e2ac9adcd03374a9c9232bdf8",
+  "primary": "Content",
+  "comparators": [
+    "Centroid",
+    "Ridge"
+  ],
+  "max_target_gap": 0.05,
+  "min_recall_gain": 0.02,
+  "min_positive_folds": 3,
+  "positive_in_both_galleries": true,
+  "control_checks": {
+    "PairShuffle": "recall",
+    "LabelShuffle": "target"
+  }
+}
