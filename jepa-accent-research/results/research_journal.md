@@ -67,3 +67,19 @@ We changed the question after reading the competing papers. Can correct prompt s
 The [first independent audit](logs/runs/clp01-verify/stderr.txt) asked a direction curve for cosine. Cosine exists only in the selected predictions. We checked the curve's recorded metrics and checked cosine in the selected-point tables. The [retry](logs/runs/clp01-verify-retry/) passed. Neither fix changed any fitted head or operating point.
 
 The [paired comparison](conditional/effects.csv) gave a helpful split decision. Relative to centroid the change in recall was +4.11 points for Speech-JEPA and +1.46 for HuBERT. HuBERT had the stronger absolute retrieval. Some speaker folds were poorly matched for control. We will test the role of the objective and evaluator before expanding the architecture. [Full report and plots](conditional/REPORT.md) · [Next steps](../research/NEXT_STEPS.md)
+
+## CLP-02 · Close pooled editing
+
+[Recovery](../research/RECOVERY.md) found the complete private pooled panel and no independent backup evidence. Historical phone centers could not supply the sequences needed for temporal work. We preserved the paused five-way run.
+
+[Validation](logs/runs/clp02-validation/) and [locked test](logs/runs/clp02-test/) reused the parent choices and added loss-matched affine heads. Adding text discrimination to the affine model changed Euclidean R@1 by +3.53 points on Speech-JEPA and +3.64 on HuBERT. The [alternate readouts](clp02/effects.csv) changed apparent comparability. We closed the nonlinear claim after [independent counting](clp02/verification.csv) and [selection replay](clp02/choice_check.csv).
+
+## TLP-01 · Test the actual masked predictor
+
+The [architecture audit](../research/JEPA_ARCHITECTURE_AUDIT.md) located the predictor and EMA transformer in separate weights. Two [functional](logs/runs/tlp01-smoke-jepa/) [attempts](logs/runs/tlp01-smoke-jepa2/) failed numerical parity. We loaded the actual upstream decoder and checked exact reloads and hidden-sample substitution. We committed the [raw-gap contract](../research/TLP01.md) before extraction.
+
+The released head passed [both held-out folds](tlp01/fold.csv). Its normalized error was 0.405 versus 1.220 for interpolation, despite matching retrieval. That divergence moved the priority from editing architectures to testing measurement validity. [Checks](tlp01/verification.csv) · [Wall times](recovery/ledger.csv)
+
+## TLP-02 · Stop at the training screen
+
+Text matching survived normalized-time binning, but the [cross-fitted L1 probe](tlp02/screen_probe.csv) scored 16/96. The [independent recount](tlp02/verification.csv) confirmed the blocked decision. Conditional fits and evaluation are NOT RUN. The same corpus has now informed several research decisions. Require fresh material for confirmation. [Report](TEMPORAL_REPORT.md) · [Decision record](../DECISIONS.md)

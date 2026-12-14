@@ -2,7 +2,9 @@
 
 **Modify.** Retain matched-prompt prediction as a hypothesis. Drop any claim that the benefit is specific to JEPA. Leave the larger encoder sweep and synthesis paused. The [held-out comparisons](../results/conditional/REPORT.md) justify a cheaper test of the loss, the head and the evaluator.
 
-## CLP-02 · NOT RUN
+## CLP-02 · original plan
+
+Completed as a diagnostic. [Results](../results/TEMPORAL_REPORT.md) · [Live roadmap](../RESEARCH_ROADMAP.md). The text below records the plan before execution.
 
 **Cheapest falsifier.** Give a single affine residual head the same sentence discrimination term as Content. The existing ridge baseline used squared error alone. If a linear map closes the retrieval gap, nonlinear conditional prediction is unnecessary here. A positive effect for both heads over prompt-shuffled training would instead support a question about which supervision preserves text.
 

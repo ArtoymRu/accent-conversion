@@ -1,6 +1,6 @@
 # Recovering a run
 
-**Current checkpoint.** [CLP-01](results/conditional/REPORT.md) is complete. [Audit or reproduce it](REPRODUCE.md#clp-01) independently. [CLP-02](research/NEXT_STEPS.md) is NOT RUN. The instructions below concern the earlier paused encoder comparison.
+**Current checkpoint.** [CLP-02 and TLP-01](results/TEMPORAL_REPORT.md) passed numerical audits. TLP-02 stopped after its training probe failed. No conditional fit or test. See [replay](REPRODUCE.md#clp-02-and-temporal-work) and [future work](RESEARCH_ROADMAP.md). The instructions below concern the earlier paused encoder comparison.
 
 ## Earlier baseline sweep
 

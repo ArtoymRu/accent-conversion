@@ -27,8 +27,8 @@ Every experiment must answer a question. No metric expansion, model expansion or
 | Stage | Status / action | Exit condition |
 |---|---|---|
 | Baseline | Paused; inspect RESUME.md and actual caches | Verified comparable results, or documented resource-limited subset |
-| Literature | Planned | Evidence table with primary sources and explicit novelty gap |
-| Conditional predictor | Planned | Small CPU experiment with held-out speakers and prompts |
+| Literature | [Reviewed](research/LITERATURE_REVIEW.md) | Evidence table with primary sources and explicit novelty gap |
+| Conditional predictor | [Pooled work complete, temporal gate blocked](results/TEMPORAL_REPORT.md) | Small CPU experiment with held-out speakers and prompts |
 | Robustness | Conditional | Consistent improvement over strong baselines |
 | Synthesis | Deferred | Evidence and explicit resource approval |
 

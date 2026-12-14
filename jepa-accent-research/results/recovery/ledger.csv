@@ -13,6 +13,7 @@ clp02-check,python -m src.clp2_reduce,2026-12-14T19:18:16.331934+00:00,2026-12-1
 clp02-choicecheck,python -m src.check_choices,2026-12-14T19:25:28.112686+00:00,2026-12-14T19:25:28.333655+00:00,0.22049842400156194,0,5f8c34a53d2783fd6527657e940909333531716c,results/logs/runs/clp02-choicecheck
 clp02-test,python -m src.clp2 test,2026-12-14T19:16:57.067849+00:00,2026-12-14T19:17:36.203101+00:00,39.134798674000194,0,278bf0aaefb9c79e4d61ff80fdc9c9a8b8d807c3,results/logs/runs/clp02-test
 clp02-validation,python -m src.clp2 validation,2026-12-14T19:16:29.501197+00:00,2026-12-14T19:16:51.817349+00:00,22.31588676699903,0,44931a3a461e1e9f1bce46176a00da4029127c4b,results/logs/runs/clp02-validation
+continuation-note,python -m src.continuation,2026-12-14T19:31:23.505352+00:00,2026-12-14T19:31:24.270529+00:00,0.7647739909989468,0,28d8a5891a7c59dd0b7dad63581644fb3addaf1f,results/logs/runs/continuation-note
 environment,python -m src.environment,2026-12-14T15:16:20.869381+00:00,2026-12-14T15:16:23.703637+00:00,2.8338765030002833,0,279ec5a7e737e9a75863d3e2ea13aeaac7ae3a09,results/logs/runs/environment
 export-extended,python -m src.archive extended /workspace/jepa-offline --hardlink,2026-12-14T15:14:56.113948+00:00,2026-12-14T15:15:10.386356+00:00,14.271985069999573,0,279ec5a7e737e9a75863d3e2ea13aeaac7ae3a09,results/logs/runs/export-extended
 extended-controls,python -m src.controls extended,2026-12-14T15:23:14.245722+00:00,2026-12-14T15:23:25.093508+00:00,10.846761610000613,0,78072ddfe9abfdebcad5fe08505ec148250336e9,results/logs/runs/extended-controls

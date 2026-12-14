@@ -10,11 +10,17 @@ The long-term motivation is controllable speech-to-speech translation: preserve 
 
 **[Research workflow and diagrams](WORKFLOW.md)** — experimental protocol, decision gates, collaboration and handoff.
 
-## Latest experiment · CLP-01
+## Current checkpoint · Predictive speech modeling
+
+[Scientific report and plots](results/TEMPORAL_REPORT.md) · [Registry](EXPERIMENT_REGISTRY.csv) · [Roadmap](RESEARCH_ROADMAP.md) · [Decisions](DECISIONS.md) · [Architecture audit](research/JEPA_ARCHITECTURE_AUDIT.md) · [Replay](REPRODUCE.md#clp-02-and-temporal-work)
+
+CLP-02 closed the pooled architecture search. The released Speech-JEPA predictor recovered temporal structure across acoustic gaps, yet text retrieval tied trivial edge baselines. The training-only TLP-02 L1 screen scored at chance. Conditional training and evaluation are NOT RUN. No evidence of waveform conversion or a causal advantage of JEPA pretraining. The next proposed study tests sensitivity to temporal order.
+
+## Earlier experiment · CLP-01
 
 [Verified pilot report and figures](results/conditional/REPORT.md) · [Literature review](research/LITERATURE_REVIEW.md) · [Method and gate](research/METHOD.md) · [Next test](research/NEXT_STEPS.md) · [Reproduce](REPRODUCE.md#clp-01)
 
-The conditional predictor with text discrimination passed the pilot gate on Speech-JEPA. HuBERT retrieved more sentences in absolute terms. The control rates differ, and neither measurement establishes audible conversion or preserved speaker identity. The next question is whether a linear predictor trained with the same loss can explain the effect. The earlier full-panel encoder sweep remains paused.
+The conditional predictor with text discrimination passed the pilot gate on Speech-JEPA. HuBERT retrieved more sentences in absolute terms. The control rates differ, and neither measurement establishes audible conversion or preserved speaker identity. CLP-02 subsequently tested a linear predictor with the same loss. The earlier full-panel encoder sweep remains paused.
 
 ## Research direction
 
