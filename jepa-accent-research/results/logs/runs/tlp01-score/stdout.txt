@@ -1,0 +1,14 @@
+jepa 96 cases
+hubert 96 cases
+                    nmse  velocity  variance     hit
+encoder method                                      
+hubert  Linear    1.3172    0.1017    0.1568  0.6458
+        MLP       1.0900    0.0014    0.0007  0.1528
+        Mean      1.0066    0.0000    0.0000  0.1250
+        Nearest   1.6660    0.0236    0.9034  0.7188
+jepa    Linear    1.2203    0.0777    0.1072  0.9896
+        MLP       1.0046   -0.0000    0.0000  0.1250
+        Mean      1.0077    0.0000    0.0000  0.1250
+        Nearest   1.3954    0.0605    0.6178  0.9896
+        Released  0.4049    0.5988    0.6022  0.9896
+peak_rss_KiB 615356

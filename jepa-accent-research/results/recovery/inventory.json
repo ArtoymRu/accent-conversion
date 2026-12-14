@@ -1,0 +1,358 @@
+{
+  "uname": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": 3,
+  "quota": "200000 100000",
+  "ram": "8589934592",
+  "free_disk": 636375040,
+  "packages": {
+    "transformers": "5.2.0",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8",
+    "scikit-learn": "1.8.0",
+    "safetensors": "0.8.0",
+    "soundfile": "0.13.1"
+  },
+  "gpu": false,
+  "panel": "1f5b2a413c766d00edc2041ef2246e173e324172834eb8a30a89a9e58cf0b9f4",
+  "same_device_copy": true,
+  "features": {
+    "data2vec": {
+      "frames,labels,mean": 384
+    },
+    "hubert": {
+      "frames,labels,mean": 384,
+      "mean": 1704
+    },
+    "jepa": {
+      "frames,labels,mean": 384,
+      "mean": 1704
+    },
+    "mfcc": {
+      "frames,labels,mean": 384
+    },
+    "wavlm": {
+      "frames,labels,mean": 384,
+      "mean": 36
+    }
+  },
+  "prior_runs": {
+    "clp01-clean-audit": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "clp01-figures": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "clp01-prepare": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "clp01-prepare-retry": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "clp01-report": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "clp01-summary": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "clp01-test": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "clp01-validation": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "clp01-verify": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "clp01-verify-retry": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "environment": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "export-extended": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-controls": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-mappings-data2vec": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-mappings-hubert": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-mappings-jepa": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-mappings-jepa-retry": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-mappings-mfcc": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-mappings-wavlm": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-representation-data2vec": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-representation-hubert": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-representation-jepa": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-representation-mfcc": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-representation-wavlm": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extended-summary": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extract-scale-hubert": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extract-scale-jepa": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extract-scale-wavlm": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extract-smoke-data2vec": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extract-smoke-hubert": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extract-smoke-jepa": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extract-smoke-mfcc": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "extract-smoke-wavlm": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "figures-extended": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "figures-pilot": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "index-extended": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "index-pilot": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "journal-extended": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "journal-pilot": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pause-inventory": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pilot-controls": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pilot-mappings-data2vec": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pilot-mappings-hubert": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pilot-mappings-jepa": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pilot-mappings-mfcc": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pilot-mappings-wavlm": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pilot-representation-data2vec": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pilot-representation-hubert": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pilot-representation-jepa": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pilot-representation-mfcc": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pilot-representation-wavlm": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "pilot-summary": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "prepare": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "progress-hubert": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "progress-jepa": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "report-extended": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "scale-mappings-hubert": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "scale-mappings-jepa": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "scale-representation-hubert": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "scale-representation-jepa": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "tests": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "verify-extended": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    },
+    "verify-pilot": {
+      "logs": true,
+      "complete": true,
+      "source": true
+    }
+  }
+}
