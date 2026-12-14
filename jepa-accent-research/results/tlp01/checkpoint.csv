@@ -1,0 +1,412 @@
+file,key,shape,parameters
+base,masked_spec_embed,[768],768
+base,feature_extractor.conv_layers.0.conv.weight,"[512, 1, 10]",5120
+base,feature_extractor.conv_layers.0.layer_norm.weight,[512],512
+base,feature_extractor.conv_layers.0.layer_norm.bias,[512],512
+base,feature_extractor.conv_layers.1.conv.weight,"[512, 512, 3]",786432
+base,feature_extractor.conv_layers.2.conv.weight,"[512, 512, 3]",786432
+base,feature_extractor.conv_layers.3.conv.weight,"[512, 512, 3]",786432
+base,feature_extractor.conv_layers.4.conv.weight,"[512, 512, 3]",786432
+base,feature_extractor.conv_layers.5.conv.weight,"[512, 512, 2]",524288
+base,feature_extractor.conv_layers.6.conv.weight,"[512, 512, 2]",524288
+base,feature_projection.layer_norm.weight,[512],512
+base,feature_projection.layer_norm.bias,[512],512
+base,feature_projection.projection.weight,"[768, 512]",393216
+base,feature_projection.projection.bias,[768],768
+base,feature_projection.post_layer_norm.weight,[768],768
+base,feature_projection.post_layer_norm.bias,[768],768
+base,encoder.layers.0.attention.q_proj.weight,"[768, 768]",589824
+base,encoder.layers.0.attention.q_proj.bias,[768],768
+base,encoder.layers.0.attention.k_proj.weight,"[768, 768]",589824
+base,encoder.layers.0.attention.k_proj.bias,[768],768
+base,encoder.layers.0.attention.v_proj.weight,"[768, 768]",589824
+base,encoder.layers.0.attention.v_proj.bias,[768],768
+base,encoder.layers.0.attention.out_proj.weight,"[768, 768]",589824
+base,encoder.layers.0.attention.out_proj.bias,[768],768
+base,encoder.layers.0.layer_norm.weight,[768],768
+base,encoder.layers.0.layer_norm.bias,[768],768
+base,encoder.layers.0.feed_forward.intermediate_dense.weight,"[3072, 768]",2359296
+base,encoder.layers.0.feed_forward.intermediate_dense.bias,[3072],3072
+base,encoder.layers.0.feed_forward.output_dense.weight,"[768, 3072]",2359296
+base,encoder.layers.0.feed_forward.output_dense.bias,[768],768
+base,encoder.layers.0.final_layer_norm.weight,[768],768
+base,encoder.layers.0.final_layer_norm.bias,[768],768
+base,encoder.layers.1.attention.q_proj.weight,"[768, 768]",589824
+base,encoder.layers.1.attention.q_proj.bias,[768],768
+base,encoder.layers.1.attention.k_proj.weight,"[768, 768]",589824
+base,encoder.layers.1.attention.k_proj.bias,[768],768
+base,encoder.layers.1.attention.v_proj.weight,"[768, 768]",589824
+base,encoder.layers.1.attention.v_proj.bias,[768],768
+base,encoder.layers.1.attention.out_proj.weight,"[768, 768]",589824
+base,encoder.layers.1.attention.out_proj.bias,[768],768
+base,encoder.layers.1.layer_norm.weight,[768],768
+base,encoder.layers.1.layer_norm.bias,[768],768
+base,encoder.layers.1.feed_forward.intermediate_dense.weight,"[3072, 768]",2359296
+base,encoder.layers.1.feed_forward.intermediate_dense.bias,[3072],3072
+base,encoder.layers.1.feed_forward.output_dense.weight,"[768, 3072]",2359296
+base,encoder.layers.1.feed_forward.output_dense.bias,[768],768
+base,encoder.layers.1.final_layer_norm.weight,[768],768
+base,encoder.layers.1.final_layer_norm.bias,[768],768
+base,encoder.layers.2.attention.q_proj.weight,"[768, 768]",589824
+base,encoder.layers.2.attention.q_proj.bias,[768],768
+base,encoder.layers.2.attention.k_proj.weight,"[768, 768]",589824
+base,encoder.layers.2.attention.k_proj.bias,[768],768
+base,encoder.layers.2.attention.v_proj.weight,"[768, 768]",589824
+base,encoder.layers.2.attention.v_proj.bias,[768],768
+base,encoder.layers.2.attention.out_proj.weight,"[768, 768]",589824
+base,encoder.layers.2.attention.out_proj.bias,[768],768
+base,encoder.layers.2.layer_norm.weight,[768],768
+base,encoder.layers.2.layer_norm.bias,[768],768
+base,encoder.layers.2.feed_forward.intermediate_dense.weight,"[3072, 768]",2359296
+base,encoder.layers.2.feed_forward.intermediate_dense.bias,[3072],3072
+base,encoder.layers.2.feed_forward.output_dense.weight,"[768, 3072]",2359296
+base,encoder.layers.2.feed_forward.output_dense.bias,[768],768
+base,encoder.layers.2.final_layer_norm.weight,[768],768
+base,encoder.layers.2.final_layer_norm.bias,[768],768
+base,encoder.layers.3.attention.q_proj.weight,"[768, 768]",589824
+base,encoder.layers.3.attention.q_proj.bias,[768],768
+base,encoder.layers.3.attention.k_proj.weight,"[768, 768]",589824
+base,encoder.layers.3.attention.k_proj.bias,[768],768
+base,encoder.layers.3.attention.v_proj.weight,"[768, 768]",589824
+base,encoder.layers.3.attention.v_proj.bias,[768],768
+base,encoder.layers.3.attention.out_proj.weight,"[768, 768]",589824
+base,encoder.layers.3.attention.out_proj.bias,[768],768
+base,encoder.layers.3.layer_norm.weight,[768],768
+base,encoder.layers.3.layer_norm.bias,[768],768
+base,encoder.layers.3.feed_forward.intermediate_dense.weight,"[3072, 768]",2359296
+base,encoder.layers.3.feed_forward.intermediate_dense.bias,[3072],3072
+base,encoder.layers.3.feed_forward.output_dense.weight,"[768, 3072]",2359296
+base,encoder.layers.3.feed_forward.output_dense.bias,[768],768
+base,encoder.layers.3.final_layer_norm.weight,[768],768
+base,encoder.layers.3.final_layer_norm.bias,[768],768
+base,encoder.layers.4.attention.q_proj.weight,"[768, 768]",589824
+base,encoder.layers.4.attention.q_proj.bias,[768],768
+base,encoder.layers.4.attention.k_proj.weight,"[768, 768]",589824
+base,encoder.layers.4.attention.k_proj.bias,[768],768
+base,encoder.layers.4.attention.v_proj.weight,"[768, 768]",589824
+base,encoder.layers.4.attention.v_proj.bias,[768],768
+base,encoder.layers.4.attention.out_proj.weight,"[768, 768]",589824
+base,encoder.layers.4.attention.out_proj.bias,[768],768
+base,encoder.layers.4.layer_norm.weight,[768],768
+base,encoder.layers.4.layer_norm.bias,[768],768
+base,encoder.layers.4.feed_forward.intermediate_dense.weight,"[3072, 768]",2359296
+base,encoder.layers.4.feed_forward.intermediate_dense.bias,[3072],3072
+base,encoder.layers.4.feed_forward.output_dense.weight,"[768, 3072]",2359296
+base,encoder.layers.4.feed_forward.output_dense.bias,[768],768
+base,encoder.layers.4.final_layer_norm.weight,[768],768
+base,encoder.layers.4.final_layer_norm.bias,[768],768
+base,encoder.layers.5.attention.q_proj.weight,"[768, 768]",589824
+base,encoder.layers.5.attention.q_proj.bias,[768],768
+base,encoder.layers.5.attention.k_proj.weight,"[768, 768]",589824
+base,encoder.layers.5.attention.k_proj.bias,[768],768
+base,encoder.layers.5.attention.v_proj.weight,"[768, 768]",589824
+base,encoder.layers.5.attention.v_proj.bias,[768],768
+base,encoder.layers.5.attention.out_proj.weight,"[768, 768]",589824
+base,encoder.layers.5.attention.out_proj.bias,[768],768
+base,encoder.layers.5.layer_norm.weight,[768],768
+base,encoder.layers.5.layer_norm.bias,[768],768
+base,encoder.layers.5.feed_forward.intermediate_dense.weight,"[3072, 768]",2359296
+base,encoder.layers.5.feed_forward.intermediate_dense.bias,[3072],3072
+base,encoder.layers.5.feed_forward.output_dense.weight,"[768, 3072]",2359296
+base,encoder.layers.5.feed_forward.output_dense.bias,[768],768
+base,encoder.layers.5.final_layer_norm.weight,[768],768
+base,encoder.layers.5.final_layer_norm.bias,[768],768
+base,encoder.layers.6.attention.q_proj.weight,"[768, 768]",589824
+base,encoder.layers.6.attention.q_proj.bias,[768],768
+base,encoder.layers.6.attention.k_proj.weight,"[768, 768]",589824
+base,encoder.layers.6.attention.k_proj.bias,[768],768
+base,encoder.layers.6.attention.v_proj.weight,"[768, 768]",589824
+base,encoder.layers.6.attention.v_proj.bias,[768],768
+base,encoder.layers.6.attention.out_proj.weight,"[768, 768]",589824
+base,encoder.layers.6.attention.out_proj.bias,[768],768
+base,encoder.layers.6.layer_norm.weight,[768],768
+base,encoder.layers.6.layer_norm.bias,[768],768
+base,encoder.layers.6.feed_forward.intermediate_dense.weight,"[3072, 768]",2359296
+base,encoder.layers.6.feed_forward.intermediate_dense.bias,[3072],3072
+base,encoder.layers.6.feed_forward.output_dense.weight,"[768, 3072]",2359296
+base,encoder.layers.6.feed_forward.output_dense.bias,[768],768
+base,encoder.layers.6.final_layer_norm.weight,[768],768
+base,encoder.layers.6.final_layer_norm.bias,[768],768
+base,encoder.layers.7.attention.q_proj.weight,"[768, 768]",589824
+base,encoder.layers.7.attention.q_proj.bias,[768],768
+base,encoder.layers.7.attention.k_proj.weight,"[768, 768]",589824
+base,encoder.layers.7.attention.k_proj.bias,[768],768
+base,encoder.layers.7.attention.v_proj.weight,"[768, 768]",589824
+base,encoder.layers.7.attention.v_proj.bias,[768],768
+base,encoder.layers.7.attention.out_proj.weight,"[768, 768]",589824
+base,encoder.layers.7.attention.out_proj.bias,[768],768
+base,encoder.layers.7.layer_norm.weight,[768],768
+base,encoder.layers.7.layer_norm.bias,[768],768
+base,encoder.layers.7.feed_forward.intermediate_dense.weight,"[3072, 768]",2359296
+base,encoder.layers.7.feed_forward.intermediate_dense.bias,[3072],3072
+base,encoder.layers.7.feed_forward.output_dense.weight,"[768, 3072]",2359296
+base,encoder.layers.7.feed_forward.output_dense.bias,[768],768
+base,encoder.layers.7.final_layer_norm.weight,[768],768
+base,encoder.layers.7.final_layer_norm.bias,[768],768
+base,encoder.layers.8.attention.q_proj.weight,"[768, 768]",589824
+base,encoder.layers.8.attention.q_proj.bias,[768],768
+base,encoder.layers.8.attention.k_proj.weight,"[768, 768]",589824
+base,encoder.layers.8.attention.k_proj.bias,[768],768
+base,encoder.layers.8.attention.v_proj.weight,"[768, 768]",589824
+base,encoder.layers.8.attention.v_proj.bias,[768],768
+base,encoder.layers.8.attention.out_proj.weight,"[768, 768]",589824
+base,encoder.layers.8.attention.out_proj.bias,[768],768
+base,encoder.layers.8.layer_norm.weight,[768],768
+base,encoder.layers.8.layer_norm.bias,[768],768
+base,encoder.layers.8.feed_forward.intermediate_dense.weight,"[3072, 768]",2359296
+base,encoder.layers.8.feed_forward.intermediate_dense.bias,[3072],3072
+base,encoder.layers.8.feed_forward.output_dense.weight,"[768, 3072]",2359296
+base,encoder.layers.8.feed_forward.output_dense.bias,[768],768
+base,encoder.layers.8.final_layer_norm.weight,[768],768
+base,encoder.layers.8.final_layer_norm.bias,[768],768
+base,encoder.layers.9.attention.q_proj.weight,"[768, 768]",589824
+base,encoder.layers.9.attention.q_proj.bias,[768],768
+base,encoder.layers.9.attention.k_proj.weight,"[768, 768]",589824
+base,encoder.layers.9.attention.k_proj.bias,[768],768
+base,encoder.layers.9.attention.v_proj.weight,"[768, 768]",589824
+base,encoder.layers.9.attention.v_proj.bias,[768],768
+base,encoder.layers.9.attention.out_proj.weight,"[768, 768]",589824
+base,encoder.layers.9.attention.out_proj.bias,[768],768
+base,encoder.layers.9.layer_norm.weight,[768],768
+base,encoder.layers.9.layer_norm.bias,[768],768
+base,encoder.layers.9.feed_forward.intermediate_dense.weight,"[3072, 768]",2359296
+base,encoder.layers.9.feed_forward.intermediate_dense.bias,[3072],3072
+base,encoder.layers.9.feed_forward.output_dense.weight,"[768, 3072]",2359296
+base,encoder.layers.9.feed_forward.output_dense.bias,[768],768
+base,encoder.layers.9.final_layer_norm.weight,[768],768
+base,encoder.layers.9.final_layer_norm.bias,[768],768
+base,encoder.layers.10.attention.q_proj.weight,"[768, 768]",589824
+base,encoder.layers.10.attention.q_proj.bias,[768],768
+base,encoder.layers.10.attention.k_proj.weight,"[768, 768]",589824
+base,encoder.layers.10.attention.k_proj.bias,[768],768
+base,encoder.layers.10.attention.v_proj.weight,"[768, 768]",589824
+base,encoder.layers.10.attention.v_proj.bias,[768],768
+base,encoder.layers.10.attention.out_proj.weight,"[768, 768]",589824
+base,encoder.layers.10.attention.out_proj.bias,[768],768
+base,encoder.layers.10.layer_norm.weight,[768],768
+base,encoder.layers.10.layer_norm.bias,[768],768
+base,encoder.layers.10.feed_forward.intermediate_dense.weight,"[3072, 768]",2359296
+base,encoder.layers.10.feed_forward.intermediate_dense.bias,[3072],3072
+base,encoder.layers.10.feed_forward.output_dense.weight,"[768, 3072]",2359296
+base,encoder.layers.10.feed_forward.output_dense.bias,[768],768
+base,encoder.layers.10.final_layer_norm.weight,[768],768
+base,encoder.layers.10.final_layer_norm.bias,[768],768
+base,encoder.layers.11.attention.q_proj.weight,"[768, 768]",589824
+base,encoder.layers.11.attention.q_proj.bias,[768],768
+base,encoder.layers.11.attention.k_proj.weight,"[768, 768]",589824
+base,encoder.layers.11.attention.k_proj.bias,[768],768
+base,encoder.layers.11.attention.v_proj.weight,"[768, 768]",589824
+base,encoder.layers.11.attention.v_proj.bias,[768],768
+base,encoder.layers.11.attention.out_proj.weight,"[768, 768]",589824
+base,encoder.layers.11.attention.out_proj.bias,[768],768
+base,encoder.layers.11.layer_norm.weight,[768],768
+base,encoder.layers.11.layer_norm.bias,[768],768
+base,encoder.layers.11.feed_forward.intermediate_dense.weight,"[3072, 768]",2359296
+base,encoder.layers.11.feed_forward.intermediate_dense.bias,[3072],3072
+base,encoder.layers.11.feed_forward.output_dense.weight,"[768, 3072]",2359296
+base,encoder.layers.11.feed_forward.output_dense.bias,[768],768
+base,encoder.layers.11.final_layer_norm.weight,[768],768
+base,encoder.layers.11.final_layer_norm.bias,[768],768
+extras,decoder.blocks.0.conv.conv.bias,[384],384
+extras,decoder.blocks.0.conv.conv.weight,"[384, 48, 7]",129024
+extras,decoder.blocks.1.conv.conv.bias,[384],384
+extras,decoder.blocks.1.conv.conv.weight,"[384, 24, 7]",64512
+extras,decoder.blocks.2.conv.conv.bias,[384],384
+extras,decoder.blocks.2.conv.conv.weight,"[384, 24, 7]",64512
+extras,decoder.blocks.3.conv.conv.bias,[384],384
+extras,decoder.blocks.3.conv.conv.weight,"[384, 24, 7]",64512
+extras,decoder.proj.bias,[768],768
+extras,decoder.proj.weight,"[768, 384]",294912
+extras,mask_token,"[1, 1, 768]",768
+extras,teacher_encoder.layers.0.attn.k_proj.bias,[768],768
+extras,teacher_encoder.layers.0.attn.k_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.0.attn.output_proj.bias,[768],768
+extras,teacher_encoder.layers.0.attn.output_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.0.attn.q_proj.bias,[768],768
+extras,teacher_encoder.layers.0.attn.q_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.0.attn.v_proj.bias,[768],768
+extras,teacher_encoder.layers.0.attn.v_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.0.mlp.0.bias,[3072],3072
+extras,teacher_encoder.layers.0.mlp.0.weight,"[3072, 768]",2359296
+extras,teacher_encoder.layers.0.mlp.3.bias,[768],768
+extras,teacher_encoder.layers.0.mlp.3.weight,"[768, 3072]",2359296
+extras,teacher_encoder.layers.0.norm_mlp.bias,[768],768
+extras,teacher_encoder.layers.0.norm_mlp.weight,[768],768
+extras,teacher_encoder.layers.0.norm_sa.bias,[768],768
+extras,teacher_encoder.layers.0.norm_sa.weight,[768],768
+extras,teacher_encoder.layers.1.attn.k_proj.bias,[768],768
+extras,teacher_encoder.layers.1.attn.k_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.1.attn.output_proj.bias,[768],768
+extras,teacher_encoder.layers.1.attn.output_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.1.attn.q_proj.bias,[768],768
+extras,teacher_encoder.layers.1.attn.q_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.1.attn.v_proj.bias,[768],768
+extras,teacher_encoder.layers.1.attn.v_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.1.mlp.0.bias,[3072],3072
+extras,teacher_encoder.layers.1.mlp.0.weight,"[3072, 768]",2359296
+extras,teacher_encoder.layers.1.mlp.3.bias,[768],768
+extras,teacher_encoder.layers.1.mlp.3.weight,"[768, 3072]",2359296
+extras,teacher_encoder.layers.1.norm_mlp.bias,[768],768
+extras,teacher_encoder.layers.1.norm_mlp.weight,[768],768
+extras,teacher_encoder.layers.1.norm_sa.bias,[768],768
+extras,teacher_encoder.layers.1.norm_sa.weight,[768],768
+extras,teacher_encoder.layers.10.attn.k_proj.bias,[768],768
+extras,teacher_encoder.layers.10.attn.k_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.10.attn.output_proj.bias,[768],768
+extras,teacher_encoder.layers.10.attn.output_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.10.attn.q_proj.bias,[768],768
+extras,teacher_encoder.layers.10.attn.q_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.10.attn.v_proj.bias,[768],768
+extras,teacher_encoder.layers.10.attn.v_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.10.mlp.0.bias,[3072],3072
+extras,teacher_encoder.layers.10.mlp.0.weight,"[3072, 768]",2359296
+extras,teacher_encoder.layers.10.mlp.3.bias,[768],768
+extras,teacher_encoder.layers.10.mlp.3.weight,"[768, 3072]",2359296
+extras,teacher_encoder.layers.10.norm_mlp.bias,[768],768
+extras,teacher_encoder.layers.10.norm_mlp.weight,[768],768
+extras,teacher_encoder.layers.10.norm_sa.bias,[768],768
+extras,teacher_encoder.layers.10.norm_sa.weight,[768],768
+extras,teacher_encoder.layers.11.attn.k_proj.bias,[768],768
+extras,teacher_encoder.layers.11.attn.k_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.11.attn.output_proj.bias,[768],768
+extras,teacher_encoder.layers.11.attn.output_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.11.attn.q_proj.bias,[768],768
+extras,teacher_encoder.layers.11.attn.q_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.11.attn.v_proj.bias,[768],768
+extras,teacher_encoder.layers.11.attn.v_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.11.mlp.0.bias,[3072],3072
+extras,teacher_encoder.layers.11.mlp.0.weight,"[3072, 768]",2359296
+extras,teacher_encoder.layers.11.mlp.3.bias,[768],768
+extras,teacher_encoder.layers.11.mlp.3.weight,"[768, 3072]",2359296
+extras,teacher_encoder.layers.11.norm_mlp.bias,[768],768
+extras,teacher_encoder.layers.11.norm_mlp.weight,[768],768
+extras,teacher_encoder.layers.11.norm_sa.bias,[768],768
+extras,teacher_encoder.layers.11.norm_sa.weight,[768],768
+extras,teacher_encoder.layers.2.attn.k_proj.bias,[768],768
+extras,teacher_encoder.layers.2.attn.k_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.2.attn.output_proj.bias,[768],768
+extras,teacher_encoder.layers.2.attn.output_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.2.attn.q_proj.bias,[768],768
+extras,teacher_encoder.layers.2.attn.q_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.2.attn.v_proj.bias,[768],768
+extras,teacher_encoder.layers.2.attn.v_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.2.mlp.0.bias,[3072],3072
+extras,teacher_encoder.layers.2.mlp.0.weight,"[3072, 768]",2359296
+extras,teacher_encoder.layers.2.mlp.3.bias,[768],768
+extras,teacher_encoder.layers.2.mlp.3.weight,"[768, 3072]",2359296
+extras,teacher_encoder.layers.2.norm_mlp.bias,[768],768
+extras,teacher_encoder.layers.2.norm_mlp.weight,[768],768
+extras,teacher_encoder.layers.2.norm_sa.bias,[768],768
+extras,teacher_encoder.layers.2.norm_sa.weight,[768],768
+extras,teacher_encoder.layers.3.attn.k_proj.bias,[768],768
+extras,teacher_encoder.layers.3.attn.k_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.3.attn.output_proj.bias,[768],768
+extras,teacher_encoder.layers.3.attn.output_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.3.attn.q_proj.bias,[768],768
+extras,teacher_encoder.layers.3.attn.q_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.3.attn.v_proj.bias,[768],768
+extras,teacher_encoder.layers.3.attn.v_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.3.mlp.0.bias,[3072],3072
+extras,teacher_encoder.layers.3.mlp.0.weight,"[3072, 768]",2359296
+extras,teacher_encoder.layers.3.mlp.3.bias,[768],768
+extras,teacher_encoder.layers.3.mlp.3.weight,"[768, 3072]",2359296
+extras,teacher_encoder.layers.3.norm_mlp.bias,[768],768
+extras,teacher_encoder.layers.3.norm_mlp.weight,[768],768
+extras,teacher_encoder.layers.3.norm_sa.bias,[768],768
+extras,teacher_encoder.layers.3.norm_sa.weight,[768],768
+extras,teacher_encoder.layers.4.attn.k_proj.bias,[768],768
+extras,teacher_encoder.layers.4.attn.k_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.4.attn.output_proj.bias,[768],768
+extras,teacher_encoder.layers.4.attn.output_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.4.attn.q_proj.bias,[768],768
+extras,teacher_encoder.layers.4.attn.q_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.4.attn.v_proj.bias,[768],768
+extras,teacher_encoder.layers.4.attn.v_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.4.mlp.0.bias,[3072],3072
+extras,teacher_encoder.layers.4.mlp.0.weight,"[3072, 768]",2359296
+extras,teacher_encoder.layers.4.mlp.3.bias,[768],768
+extras,teacher_encoder.layers.4.mlp.3.weight,"[768, 3072]",2359296
+extras,teacher_encoder.layers.4.norm_mlp.bias,[768],768
+extras,teacher_encoder.layers.4.norm_mlp.weight,[768],768
+extras,teacher_encoder.layers.4.norm_sa.bias,[768],768
+extras,teacher_encoder.layers.4.norm_sa.weight,[768],768
+extras,teacher_encoder.layers.5.attn.k_proj.bias,[768],768
+extras,teacher_encoder.layers.5.attn.k_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.5.attn.output_proj.bias,[768],768
+extras,teacher_encoder.layers.5.attn.output_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.5.attn.q_proj.bias,[768],768
+extras,teacher_encoder.layers.5.attn.q_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.5.attn.v_proj.bias,[768],768
+extras,teacher_encoder.layers.5.attn.v_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.5.mlp.0.bias,[3072],3072
+extras,teacher_encoder.layers.5.mlp.0.weight,"[3072, 768]",2359296
+extras,teacher_encoder.layers.5.mlp.3.bias,[768],768
+extras,teacher_encoder.layers.5.mlp.3.weight,"[768, 3072]",2359296
+extras,teacher_encoder.layers.5.norm_mlp.bias,[768],768
+extras,teacher_encoder.layers.5.norm_mlp.weight,[768],768
+extras,teacher_encoder.layers.5.norm_sa.bias,[768],768
+extras,teacher_encoder.layers.5.norm_sa.weight,[768],768
+extras,teacher_encoder.layers.6.attn.k_proj.bias,[768],768
+extras,teacher_encoder.layers.6.attn.k_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.6.attn.output_proj.bias,[768],768
+extras,teacher_encoder.layers.6.attn.output_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.6.attn.q_proj.bias,[768],768
+extras,teacher_encoder.layers.6.attn.q_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.6.attn.v_proj.bias,[768],768
+extras,teacher_encoder.layers.6.attn.v_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.6.mlp.0.bias,[3072],3072
+extras,teacher_encoder.layers.6.mlp.0.weight,"[3072, 768]",2359296
+extras,teacher_encoder.layers.6.mlp.3.bias,[768],768
+extras,teacher_encoder.layers.6.mlp.3.weight,"[768, 3072]",2359296
+extras,teacher_encoder.layers.6.norm_mlp.bias,[768],768
+extras,teacher_encoder.layers.6.norm_mlp.weight,[768],768
+extras,teacher_encoder.layers.6.norm_sa.bias,[768],768
+extras,teacher_encoder.layers.6.norm_sa.weight,[768],768
+extras,teacher_encoder.layers.7.attn.k_proj.bias,[768],768
+extras,teacher_encoder.layers.7.attn.k_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.7.attn.output_proj.bias,[768],768
+extras,teacher_encoder.layers.7.attn.output_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.7.attn.q_proj.bias,[768],768
+extras,teacher_encoder.layers.7.attn.q_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.7.attn.v_proj.bias,[768],768
+extras,teacher_encoder.layers.7.attn.v_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.7.mlp.0.bias,[3072],3072
+extras,teacher_encoder.layers.7.mlp.0.weight,"[3072, 768]",2359296
+extras,teacher_encoder.layers.7.mlp.3.bias,[768],768
+extras,teacher_encoder.layers.7.mlp.3.weight,"[768, 3072]",2359296
+extras,teacher_encoder.layers.7.norm_mlp.bias,[768],768
+extras,teacher_encoder.layers.7.norm_mlp.weight,[768],768
+extras,teacher_encoder.layers.7.norm_sa.bias,[768],768
+extras,teacher_encoder.layers.7.norm_sa.weight,[768],768
+extras,teacher_encoder.layers.8.attn.k_proj.bias,[768],768
+extras,teacher_encoder.layers.8.attn.k_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.8.attn.output_proj.bias,[768],768
+extras,teacher_encoder.layers.8.attn.output_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.8.attn.q_proj.bias,[768],768
+extras,teacher_encoder.layers.8.attn.q_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.8.attn.v_proj.bias,[768],768
+extras,teacher_encoder.layers.8.attn.v_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.8.mlp.0.bias,[3072],3072
+extras,teacher_encoder.layers.8.mlp.0.weight,"[3072, 768]",2359296
+extras,teacher_encoder.layers.8.mlp.3.bias,[768],768
+extras,teacher_encoder.layers.8.mlp.3.weight,"[768, 3072]",2359296
+extras,teacher_encoder.layers.8.norm_mlp.bias,[768],768
+extras,teacher_encoder.layers.8.norm_mlp.weight,[768],768
+extras,teacher_encoder.layers.8.norm_sa.bias,[768],768
+extras,teacher_encoder.layers.8.norm_sa.weight,[768],768
+extras,teacher_encoder.layers.9.attn.k_proj.bias,[768],768
+extras,teacher_encoder.layers.9.attn.k_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.9.attn.output_proj.bias,[768],768
+extras,teacher_encoder.layers.9.attn.output_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.9.attn.q_proj.bias,[768],768
+extras,teacher_encoder.layers.9.attn.q_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.9.attn.v_proj.bias,[768],768
+extras,teacher_encoder.layers.9.attn.v_proj.weight,"[768, 768]",589824
+extras,teacher_encoder.layers.9.mlp.0.bias,[3072],3072
+extras,teacher_encoder.layers.9.mlp.0.weight,"[3072, 768]",2359296
+extras,teacher_encoder.layers.9.mlp.3.bias,[768],768
+extras,teacher_encoder.layers.9.mlp.3.weight,"[768, 3072]",2359296
+extras,teacher_encoder.layers.9.norm_mlp.bias,[768],768
+extras,teacher_encoder.layers.9.norm_mlp.weight,[768],768
+extras,teacher_encoder.layers.9.norm_sa.bias,[768],768
+extras,teacher_encoder.layers.9.norm_sa.weight,[768],768

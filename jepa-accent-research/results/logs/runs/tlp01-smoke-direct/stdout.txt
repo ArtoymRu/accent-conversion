@@ -1,0 +1,6 @@
+author decoder maximum error 0.0
+decoder parameters 619776
+teacher tensors 192
+1 269 1.8568
+2 105 0.7109
+peak_rss_KiB 1603740
