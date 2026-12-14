@@ -1,0 +1,12 @@
+test_cache (test_pipeline.Pipeline.test_cache) ... ok
+test_folds (test_pipeline.Pipeline.test_folds) ... ok
+test_map (test_pipeline.Pipeline.test_map) ... ok
+test_mappings (test_real.RealData.test_mappings) ... ok
+test_panel (test_real.RealData.test_panel) ... ok
+test_train_only (test_real.RealData.test_train_only) ... ok
+test_verification (test_real.RealData.test_verification) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.769s
+
+OK
