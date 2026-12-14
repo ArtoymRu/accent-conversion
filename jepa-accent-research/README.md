@@ -8,6 +8,8 @@ The long-term motivation is controllable speech-to-speech translation: preserve 
 
 [Research journal](results/research_journal.md) · [Latest verified comparison](results/extended/experiment_report.md) · [Paused checkpoint](results/pause.md) · [Resume](RESUME.md) · [Reproduction protocol](REPRODUCE.md) · [Sources and licenses](SOURCES.md)
 
+**[Research workflow and diagrams](WORKFLOW.md)** — experimental protocol, decision gates, collaboration and handoff.
+
 ## Research direction
 
 The initial study treats Speech-JEPA as a frozen feature extractor and compares it with HuBERT, WavLM, data2vec and MFCC. This is a useful baseline, but not the intended main contribution.
