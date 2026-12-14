@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/accent-conversion/jepa-accent-research/src/clp_verify.py", line 311, in <module>
+    main()
+  File "/workspace/accent-conversion/jepa-accent-research/src/clp_verify.py", line 188, in main
+    compare(raw, key, c, r[c], fmean(y))
+                         ~^^^
+KeyError: 'source_cosine'

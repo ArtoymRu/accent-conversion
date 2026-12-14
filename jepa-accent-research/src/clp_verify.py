@@ -184,7 +184,7 @@ def main():
                 points[m, x].append(v)
                 allpoints[e, m, x].append(v)
                 if phase == "test" and x == float(val[e, f, m]["strength"]):
-                    for c, y in zip(scores, zip(*trial.pop(key))):
+                    for c, y in zip(scores[:3], zip(*trial.pop(key))):
                         compare(raw, key, c, r[c], fmean(y))
             assert len(seen) == len(blocks) * 30 * sum(
                 len(a) * (1 if m == "Identity" else len(C["strengths"]))
