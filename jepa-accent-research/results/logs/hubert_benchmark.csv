@@ -1,0 +1,2 @@
+model,n,load_s,forward_s,peak_rss_mib,states,channels,sample_rate,normalize,min_state_sd,max_repeat_error,estimated_s_3072,revision
+hubert,10,5.883381083999666,0.6056161389999943,1009.24609375,13,768,16000,True,0.029624276,0.0,1860.4527790079824,dba3bb02fda4248b6e082697eee756de8fe8aa8a

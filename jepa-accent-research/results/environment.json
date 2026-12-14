@@ -1,0 +1,29 @@
+{
+  "python": "3.12.14",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "available_cpus": 3,
+  "cpu_max": "200000 100000",
+  "ram_max": "8589934592",
+  "disk_free_gib": 3.3302345275878906,
+  "device": "cpu",
+  "cuda": false,
+  "torch_threads": 2,
+  "batch": 1,
+  "packages": {
+    "torch": "2.10.0+cpu",
+    "transformers": "5.2.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "pandas": "2.2.3",
+    "pyarrow": "22.0.0",
+    "umap-learn": "0.5.11",
+    "numba": "0.68.1",
+    "pynndescent": "0.8.0",
+    "soundfile": "0.13.1",
+    "llvmlite": "0.50.0",
+    "huggingface-hub": "1.33.0"
+  }
+}
