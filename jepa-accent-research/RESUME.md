@@ -1,0 +1,31 @@
+# Recovering a run
+
+Use branch `research/jepa-accent-ot` and this directory. Start with [the last verified six-group comparison](results/extended/experiment_report.md), the [journal](results/research_journal.md), [execution ledger](results/logs/execution.csv) and [scale checkpoints](results/scale/). A completed model has a progress report under results/logs/runs/progress-MODEL with exit code 0. Files from other stages are **not** a full-panel comparison.
+
+1. Check for active jobs before restarting. On the original host inspect /tmp/newrun, /tmp/fullout and /tmp/encoder-backup.log. The traced logs under results/logs/runs are authoritative. A recorded nonzero exit can belong to an earlier failed attempt. Check subsequent runs and their artifacts.
+2. Follow [environment setup](REPRODUCE.md). Use SNAPSHOTS=/tmp/verified only on the original machine if available. On another host use the pinned Hub revisions or the private offline copy. The local archive is temporary. Git contains the inputs' hashes, analysis code and numerical measurements, but not audio, weights or large feature caches.
+3. If you only need missing encoders, set OPENBLAS_NUM_THREADS=1, MKL_NUM_THREADS=2, OMP_NUM_THREADS=2 and run the following per missing encoder from this directory. Confirm the sources and custom code first. For a fresh checkout with no existing feature caches also regenerate the other model caches before running controls or figures. Running src.corpus recreates the manifest and unpacks audio. Cached inference is resumable at file granularity. The phone estimates on scale refer to the extended prompt panel already saved in Git.
+
+```bash
+bash trace.sh corpus
+key=hubert
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 python -m src.record "extract-scale-$key" python -m src.real scale "$key" --trust-jepa
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+python -m src.record "scale-representation-$key" python -m src.representation scale "$key"
+python -m src.record "scale-mappings-$key" python -m src.mappings scale "$key"
+python -m src.record "progress-$key" python -m src.progress "$key"
+```
+
+4. After all five representations are present, aggregate only completed runs. Do not publish as final if an independent check fails.
+
+```bash
+python -m src.record scale-summary python -m src.summarize scale
+python -m src.record scale-controls python -m src.controls scale
+python -m src.record verify-scale python -m src.verify_real scale
+python -m src.record index-scale python -m src.index_run scale
+python -m src.record journal-scale python -m src.journal
+bash trace.sh figures-scale
+python -m src.record paper-scale python -m src.paper scale
+```
+
+Repeated traced commands get separate timestamped log directories. Compare the current checkout with the remote before publishing. No forced pushes or changes to main are required.
