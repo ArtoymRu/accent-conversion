@@ -207,6 +207,21 @@ def build():
         "Strict load and perturbation smoke",
         "Use upstream decoder directly",
     )
+    screen = R / "tlp02/screen_gate.json"
+    if screen.exists():
+        ok = json.loads(screen.read_text())["proceed"]
+        add(
+            "TLP-02-SCREEN",
+            "TLP-01",
+            "Do normalized time and the L1 readout support requested-attribute evaluation?",
+            "COMPLETED",
+            ["jepa"],
+            "configs/tlp02.json|configs/tlp01.json",
+            "^tlp02-(screen|verify)$",
+            str(screen),
+            verified,
+            "Run conditional test" if ok else "Stop. Probe at chance",
+        )
     for code, sub, hyp, parent in [
         (
             "TLP-01",
@@ -249,17 +264,21 @@ def build():
             and not any(json.load(open(R / "tlp01/gate.json")).values())
         ):
             decision = "Prerequisite failed"
+        if code == "TLP-02" and screen.exists():
+            parent = "TLP-02-SCREEN"
+            if not ok:
+                decision = "Blocked by training-only L1 screen"
         cfg = "configs/" + sub + ".json"
         add(
             code,
             parent,
             hyp,
             "COMPLETED" if exists else "RUNNING" if active else "NOT RUN",
-            both,
+            both if code == "TLP-01" else ["jepa"],
             cfg if Path(cfg).exists() else "research/TLP01.md",
-            f"^{sub}-(?!smoke)",
+            f"^{sub}-(?!smoke)" if code == "TLP-01" else "^tlp02-conditional",
             str(gate) if exists else "NOT RUN",
-            verified if exists else "PENDING",
+            verified if exists else "NOT RUN" if not active else "PENDING",
             decision,
         )
     assert len(families) == len({v["id"] for v in families})

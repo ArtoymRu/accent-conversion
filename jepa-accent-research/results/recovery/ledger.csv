@@ -74,5 +74,7 @@ tlp01-smoke-hubert,python -m src.temporal smoke hubert,2026-12-14T19:19:41.69675
 tlp01-smoke-jepa,python -m src.temporal smoke jepa,2026-12-14T19:19:30.974503+00:00,2026-12-14T19:19:41.373145+00:00,10.398349905000941,1,e928b37c15ac971e0c10c91b2d224a048ef8eb2b,results/logs/runs/tlp01-smoke-jepa
 tlp01-smoke-jepa2,python -m src.temporal smoke jepa,2026-12-14T19:20:03.351213+00:00,2026-12-14T19:20:11.790393+00:00,8.438778888998058,1,599c5089c3bd85d9fb2d6f7041d2c4f564ec3030,results/logs/runs/tlp01-smoke-jepa2
 tlp01-verify,python -m src.gap_verify,2026-12-14T19:28:18.744900+00:00,2026-12-14T19:28:18.869176+00:00,0.12374905799879343,0,00ca95d09e25a0980c5d12123869eedbf7394672,results/logs/runs/tlp01-verify
+tlp02-screen,python -m src.alignment,2026-12-14T19:29:31.122914+00:00,2026-12-14T19:29:35.730909+00:00,4.607507294000243,0,d3d86ee8955bac01964ffda788326141240fbf3a,results/logs/runs/tlp02-screen
+tlp02-verify,python -m src.screen_verify,2026-12-14T19:30:09.375378+00:00,2026-12-14T19:30:10.677438+00:00,1.3017380310011504,0,f61badfe516914612dee21495b05338d7e73ef91,results/logs/runs/tlp02-verify
 verify-extended,python -m src.verify_real extended,2026-12-14T15:23:25.152324+00:00,2026-12-14T15:23:31.794546+00:00,6.64179477000107,0,78072ddfe9abfdebcad5fe08505ec148250336e9,results/logs/runs/verify-extended
 verify-pilot,python -m src.verify_real pilot,2026-12-14T15:17:03.430194+00:00,2026-12-14T15:17:04.421411+00:00,0.990883014001156,0,279ec5a7e737e9a75863d3e2ea13aeaac7ae3a09,results/logs/runs/verify-pilot
