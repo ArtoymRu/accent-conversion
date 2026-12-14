@@ -1,0 +1,12 @@
+encoder jepa n 2088 state 6 verification PASS
+balanced_accuracy    0.522989
+unseen_accuracy      0.468750
+cross_r1             0.175958
+phone_accuracy       0.679682
+eer                  0.163953
+             target_rate  retrieval    energy
+method                                       
+Centroid        0.775383   0.165326  1.712390
+Entropic OT     0.994923   0.036973  1.875253
+Gaussian OT     0.741571   0.154406  2.003243
+Identity        0.095402   0.175958  1.812090
