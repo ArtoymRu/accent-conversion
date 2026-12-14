@@ -1,45 +1,51 @@
 # Research journal · Speech-JEPA and accent transport
 
-**14 December 2026 · Paris time (CET)**
+Entries follow the actual order of the run. The [execution ledger](logs/execution.csv) records UTC timestamps. See [historical provenance](logs/original/README.md) for the distinction between exploratory and instrumented runs. This journal is regenerated from artifacts by [src/journal.py](../src/journal.py). The [protocol](../REPRODUCE.md) records the design.
 
-These notes follow the run in order. Times are approximate. Each entry separates what the run showed from what we still had to test. The [protocol](../REPRODUCE.md) contains the commands and the [logs](logs/) contain the terminal measurements. Results from different panels should be read separately.
+## Starting point
 
-## 15:50 · What was already there
+We kept the earlier [synthetic vectors](pilot/synthetic/) and [unpaired acoustic results](acoustic/mfcc/) intact. The acoustic table lacked prompt IDs. It could not tell us whether a transformed vector still picked out the same sentence in another voice. We chose to recompute MFCC on exactly the same recordings as the neural encoders.
 
-The original branch had [synthetic results](pilot/synthetic/) and [unpaired acoustic measurements](acoustic/mfcc/). The latter covered 24 speakers but did not identify the prompts. They could tell us something about L1 classification. They could not tell us whether a transformed vector still picked out the same sentence in another voice. We left both experiments intact and decided to compute new MFCC features from exactly the same recordings as the neural encoders.
+The [machine](environment.json) exposed 3 logical CPUs with a 2-core quota and 8 GiB of RAM. We used sequential CPU inference. The [audit](logs/audit.md) established the Speech-JEPA objective from the authors' code and model card. A separate publication for these exact weights remains unverified.
 
-The machine exposed three logical CPUs with a two-core quota, 8 GiB of usable memory and about 4.4 GiB of free disk. PyTorch had no CUDA. We could reuse all four frozen snapshots after verifying their hashes. We checked the Speech-JEPA Python files and the training description. Its training data and target design are documented, although a standalone paper for these exact weights remains unverified. See the [audit](logs/audit.md) and [environment](environment.json).
+## Finding comparable recordings
 
-## 15:51 · Finding comparable recordings
+We found a [manual derivative](../SOURCES.md) with time-aligned perceived phones. There were 3,599 scripted recordings and 99 shared prompt IDs. Reading the texts changed the plan. 12 shared IDs had more than one transcription. Some differences were contractions. One alternated between *quietly* and *quickly*. Accepting these pairs would make apparent content errors ambiguous. We retained 87 exact matches and 2,088 eligible files. [Transcript audit](logs/transcript_audit.csv) · [Sampling frame](dataset_manifest.csv)
 
-We found a public CC BY-NC 4.0 [16 kHz derivative of L2-ARCTIC v5](https://huggingface.co/datasets/chikingsley/l2-arctic-manual-v5.0-16k/tree/b7261545bc4e4a02910e9c85c659eb866e00db7a). It includes manual perceived-phone intervals. This made a frame-level probe possible without estimating alignments from any encoder in the comparison.
+## First real recordings
 
-There were 3,599 scripted rows. Only 99 prompt IDs occurred for every speaker. Reading the texts changed the plan again. Twelve of those IDs had more than one transcription. Some differences were contractions, but one prompt alternated between *quietly* and *quickly*. Accepting these pairs would make some apparent content errors ambiguous. We kept all 87 exact matches, giving 2,088 eligible files. The [manifest](dataset_manifest.csv) is the sampling frame. It lists all eligible rows independently of how many had been processed at any specific milestone.
+We processed the [same sample](logs/benchmark_sample.csv) twice per frontend. The [first benchmark](logs/original/runtime_benchmark.csv) measured neural forwards between 0.61 and 0.81 seconds per file and maximum repeat error 0. We stored mean vectors and retained frames at annotated phone centers for the initial prompt panel. The later [logged repeat](runtime_benchmark.csv) also checked exact agreement against the original cache. Timing varies with machine load. Private archive export overlapped the logged JEPA benchmark.
 
-## 15:54 · First ten real recordings
+## A split can change the story
 
-The [same ten files](logs/benchmark_sample.csv) went through every frontend twice. The maximum absolute repeat difference was zero. Every neural encoder exposed 13 states of width 768, including its transformer input. The slowest neural forward averaged 0.81 seconds and the fastest 0.61 seconds. Peak RSS stayed close to 1 GiB. We committed to sequential, unpadded inference and one atomic cache file per recording and model. Mean vectors use float32. For the first 16 prompts, we also retained float16 frames at annotated phone centers. The [benchmark](runtime_benchmark.csv) separates loading from forward time.
+In the [Speech-JEPA pilot](pilot/jepa_probes.csv), mid-depth L1 accuracy ranged from 46.9% to 96.9% across held-out speaker folds. A single split could have told either a disappointing or a spectacular story.
 
-## 15:57 · The first Speech-JEPA result
+At mid-depth Speech-JEPA scored 78.1% on L1 versus 76.6% for HuBERT. But cross-L1 prompt retrieval reversed the order at 67.2% versus 80.5%. The question mattered. [Pilot comparison](pilot/model_comparison.csv)
 
-On Arabic versus Mandarin, [state 6](pilot/jepa_probes.csv) gave balanced accuracy from 46.9% to 96.9% depending on the held-out speakers. A single split could have told either a disappointing or a spectacular story. Reporting all four splits matters more than choosing one convenient number.
+## Completed 128-recording pilot
 
-## 15:59 · One result changes with the question
+The [pilot](pilot/layerwise_metrics.csv) used 8 speakers and 16 prompts. At state 6 data2vec retrieved the matching prompt in 96.9% of searches. Its phone accuracy was 53.9%, below Speech-JEPA at 66.0%. Matching two readings of a sentence and classifying individual phones measure different properties.
 
-At state 6, Speech-JEPA slightly exceeded HuBERT for L1 classification (78.1% versus 76.6%) but retrieved the same prompt from the other L1 less frequently (67.2% versus 80.5%). That contrast motivated checking whether a method that fools the accent probe can also preserve a prompt match. [Pilot layer table](pilot/layerwise_metrics.csv).
+The strongest warning came from [transport](pilot/transport_comparison.csv). For Speech-JEPA at state 6 the target rates were 100.0% after centroid shift and 100.0% after entropic transport. Recall@1 was 67.2% and 29.7% respectively. Entropic transport reduced paired error while losing many nearest-neighbor matches. A single score would obscure the trade-off.
 
-## 16:02 · Completed 128-recording pilot
+[Fold estimates](pilot/transport_folds.csv) · [Paired effects](pilot/paired_effects.csv) · [Figures](pilot/figures/) · [Original console output](logs/inference_pilot.txt)
 
-All four encoders and a fresh MFCC baseline processed the same 8 × 16 panel. Each reused its ten smoke-test files, leaving 118 new inferences. At state 6, data2vec retrieved the same cross-L1 prompt on 96.9% of queries. Yet its phone probe reached 53.9%, below Speech-JEPA at 66.0%. A match between two readings of a sentence and classification of individual phones probe different properties.
+## Can this be rerun if a host disappears?
 
-The strongest warning came from [the transformation results](pilot/transport_comparison.csv). Speech-JEPA at state 6 reached 100% target predictions after both centroid shift and entropic transport at full strength. Recall@1 was 67.2% after the shift and only 29.7% after entropic transport. The latter reduced the paired error, despite losing many nearest-neighbor matches. We cannot infer conversion quality from any one of these measurements.
+A pinned revision identifies bytes but cannot keep a third-party host online. We added an [offline export](../REPRODUCE.md#private-offline-preservation). The [pilot manifest](logs/pilot.sha256) lists 657 verified files. An initial cross-device hard-link failure led to a copy fallback. Staging should be copied to separate storage for an independent backup.
 
-[Per-fold estimates](pilot/transport_folds.csv) · [Paired effects](pilot/paired_effects.csv) · [Figures](pilot/figures/) · [Run output](logs/inference_pilot.txt)
+## Replaying the analysis
 
-## 16:03 · Expansion started
+We retained the exploratory logs and added per-process commands, source hashes, timestamps, separate stdout and stderr, split indexes and predictions. The [independent check](pilot/verification.csv.gz) performed 6,453 comparisons. Maximum absolute discrepancy was 3.76e-10. The most stringent comparisons use the per-sample predictions, while transport is independently aggregated from the directed-pair evaluations.
 
-We kept the first 16 prompts and expanded from two L1 groups to all six, with all 13 hidden states. This changes both the size of the gallery of speakers and the difficulty of the L1 task. The cross-L1 search still compares one target speaker at a time. The next check is whether the two-group conclusions survive the broader speaker panel.
+## First numerical failure
 
-## 16:05 · Preserving the ability to rerun
+The [original extension run](logs/runs/extended-mappings-jepa/stderr.txt) stopped rather than accepting a Sinkhorn coupling outside tolerance. We preserved the original error and added a log-domain dual Newton fallback that solves the same training-only problem without changing epsilon or the stopping tolerance. The failed attempt contributes no reported metric.
 
-The reproducibility question changed the deliverable. A pinned revision helps identify bytes, but cannot keep a third-party host online. We added an [offline export and verification path](../REPRODUCE.md#private-offline-preservation) and staged the pilot privately. We re-read and hashed all 657 files (640 feature files, three corpus partitions and 14 model files). The [pilot checksums](logs/pilot.sha256) are in Git. The inputs remain outside Git. An initial cross-device hard-link error led to a copy fallback. Hard-linked staging is temporary and must be copied to another disk to be a backup.
+## Extended
+
+Verified analysis — NOT RUN.
+
+## Scale
+
+Verified analysis — NOT RUN.
