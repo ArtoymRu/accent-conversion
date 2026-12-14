@@ -6,9 +6,15 @@
 
 The long-term motivation is controllable speech-to-speech translation: preserve the individual characteristics of a speaker while selectively changing language, accent, prosody or emotion. Accent is the first test case, not the entire research agenda.
 
-[Research journal](results/research_journal.md) · [Latest verified comparison](results/extended/experiment_report.md) · [Paused checkpoint](results/pause.md) · [Resume](RESUME.md) · [Reproduction protocol](REPRODUCE.md) · [Sources and licenses](SOURCES.md)
+[Research journal](results/research_journal.md) · [Earlier five-way comparison](results/extended/experiment_report.md) · [Paused checkpoint](results/pause.md) · [Resume](RESUME.md) · [Reproduction protocol](REPRODUCE.md) · [Sources and licenses](SOURCES.md)
 
 **[Research workflow and diagrams](WORKFLOW.md)** — experimental protocol, decision gates, collaboration and handoff.
+
+## Latest experiment · CLP-01
+
+[Verified pilot report and figures](results/conditional/REPORT.md) · [Literature review](research/LITERATURE_REVIEW.md) · [Method and gate](research/METHOD.md) · [Next test](research/NEXT_STEPS.md) · [Reproduce](REPRODUCE.md#clp-01)
+
+The conditional predictor with text discrimination passed the pilot gate on Speech-JEPA. HuBERT retrieved more sentences in absolute terms. The control rates differ, and neither measurement establishes audible conversion or preserved speaker identity. The next question is whether a linear predictor trained with the same loss can explain the effect. The earlier full-panel encoder sweep remains paused.
 
 ## Research direction
 

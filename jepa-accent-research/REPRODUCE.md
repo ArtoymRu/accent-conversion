@@ -68,3 +68,52 @@ bash analyze.sh pilot
 ```
 
 Run `sha256sum -c /absolute/path/to/results/logs/pilot.sha256` inside the private folder to compare with the archived pilot bytes. Hashes validate identical artifacts. Numerical reruns on different CPUs, libraries or kernel implementations may not reproduce the same byte sequence. The optional --hardlink flag is for temporary staging on small disks. It shares underlying files where possible, so always copy the staged data to separate storage for an independent backup.
+
+## CLP-01
+
+Use a fresh clone of this branch for replay. Run from jepa-accent-research. The commands write derived artifacts in that clone. The [execution ledger](results/conditional/execution.csv) links each original stage to run.json with command, UTC time, wall duration, environment, source hashes, git SHA and checkpoint revisions. Each directory contains raw stdout and stderr. The [report run](results/logs/runs/clp01-report/) follows the ledger. The recorder's config field describes the common corpus pipeline. The experiment parameters are in [clp01.json](configs/clp01.json) and [clp01_gate.json](configs/clp01_gate.json), fingerprinted in the source list for the relevant stages.
+
+### Audit without any model downloads
+
+The independent audit needs only Python 3.12 and the tracked files. It reads the selected predictions, the per-direction grids, split and manifest, probe predictions and fit hashes. It recalculates the summary and gate for comparison. Use normal Python with assertions enabled.
+
+~~~bash
+python -m src.record replay-audit python -m src.clp_verify
+~~~
+
+### Replay heads on CPU
+
+Install the pinned packages at the top of this file. Skip the earlier five-encoder pipeline. Restore the compact private CLP01-state6.npz to cache/clp01/state6.npz. Its audio array contains SHA-256 identifiers only. The other arrays hold pooled float32 features. The [panel digest](results/conditional/inputs.json) and [matrix hashes](results/conditional/cache_audit.csv) travel with the repository. This file remains subject to the [source terms](SOURCES.md). A local workspace copy is temporary. Save it separately to keep a private backup.
+
+~~~bash
+set -e
+mkdir -p cache/clp01
+cp /path/to/CLP01-state6.npz cache/clp01/state6.npz
+python -c 'import hashlib,json,pathlib; p=pathlib.Path; assert hashlib.sha256(p("cache/clp01/state6.npz").read_bytes()).hexdigest()==json.loads(p("results/conditional/inputs.json").read_text())["panel"]'
+~~~
+
+If the compact panel is missing but the original feature directories are available, run only the preparation step below. From scratch, use the complete block after reviewing the pinned custom code and licenses. These extraction commands follow the [original JEPA](results/logs/runs/extract-scale-jepa/run.json) and [HuBERT](results/logs/runs/extract-scale-hubert/run.json) runs. Use an offline mirror through SNAPSHOTS if required.
+
+~~~bash
+set -e
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2 OMP_NUM_THREADS=2
+python -m src.record replay-corpus python -m src.corpus
+python -m src.record replay-jepa python -m src.real scale jepa --trust-jepa
+python -m src.record replay-hubert python -m src.real scale hubert
+python -m src.record replay-prepare python -m src.clp_prepare
+~~~
+
+Then replay the new experiment or start at summary to regenerate the analysis from the published CSVs.
+
+~~~bash
+set -e
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/mpl XDG_CACHE_HOME=/tmp/cache
+python -m src.record replay-validation python -m src.clp validation
+python -m src.record replay-test python -m src.clp test
+python -m src.record replay-summary python -m src.clp_summary
+python -m src.record replay-verify python -m src.clp_verify
+python -m src.record replay-figures python -m src.clp_figures
+python -m src.record replay-report python -m src.clp_report
+~~~
+
+The gate checks the published validation CSV digest before testing. The fit fingerprints must match across phases. Hardware, library or thread changes can prevent byte-identical recovery. Investigate a mismatch in a separate clone and preserve logs. Do not replace the locked selection or original hash catalogs. The narrative generator is specific to the published decisions and cites original CLP-01 timings. New replay times appear under results/logs/runs/replay-*. No inference or private files are needed for the summary, audit or figures.

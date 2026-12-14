@@ -1,5 +1,9 @@
 # Recovering a run
 
+**Current checkpoint.** [CLP-01](results/conditional/REPORT.md) is complete. [Audit or reproduce it](REPRODUCE.md#clp-01) independently. [CLP-02](research/NEXT_STEPS.md) is NOT RUN. The instructions below concern the earlier paused encoder comparison.
+
+## Earlier baseline sweep
+
 Use branch `research/jepa-accent-ot` and this directory. Start with [the last verified six-group comparison](results/extended/experiment_report.md), the [journal](results/research_journal.md), [execution ledger](results/logs/execution.csv) and [scale checkpoints](results/scale/). A completed model has a progress report under results/logs/runs/progress-MODEL with exit code 0. Files from other stages are **not** a full-panel comparison.
 
 1. Check for active jobs before restarting. On the original host inspect /tmp/newrun, /tmp/fullout and /tmp/encoder-backup.log. The traced logs under results/logs/runs are authoritative. A recorded nonzero exit can belong to an earlier failed attempt. Check subsequent runs and their artifacts.

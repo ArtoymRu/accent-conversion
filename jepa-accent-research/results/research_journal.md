@@ -55,3 +55,15 @@ Verified analysis — NOT RUN.
 ## Paused after HuBERT
 
 Speech-JEPA and HuBERT reached the full matched panel and passed their per-encoder checks. WavLM was interrupted at the user’s request. [Pause inventory and numerical outputs](pause.md) · [Resume instructions](../RESUME.md). No automatic restart.
+
+## CLP-01 · Frozen conditional prediction
+
+2026-12-14 UTC · [Run order, commands, Git revisions and wall times](conditional/execution.csv) · [Scope and sources](../research/LITERATURE_REVIEW.md)
+
+We recovered the [paused branch](pause.md) with no active extraction. The two complete caches made a direct experiment possible. We left the incomplete baseline work paused. The [input audit](conditional/cache_audit.csv) verified 4,176 files. The [first preparation](logs/runs/clp01-prepare/stderr.txt) stopped when hashing a configuration path. We normalized the path and [repeated the checks](logs/runs/clp01-prepare-retry/). A compact private panel contains only the needed means and audio hashes. An additional workspace copy shares the same storage lifetime.
+
+We changed the question after reading the competing papers. Can correct prompt supervision add something beyond shifting a group mean? We [separated speakers and texts](conditional/splits.csv), fit residuals and shuffled controls, and recorded [validation choices](conditional/selection.csv) in 33.39 seconds. The [gate and strengths](https://github.com/ArtoymRu/accent-conversion/commit/c27f22506189abc69cf786e529c88eeaca3b3200) were pushed before testing. The [test](logs/runs/clp01-test/) took 45.29 seconds. The learned weights matched the validation fits.
+
+The [first independent audit](logs/runs/clp01-verify/stderr.txt) asked a direction curve for cosine. Cosine exists only in the selected predictions. We checked the curve's recorded metrics and checked cosine in the selected-point tables. The [retry](logs/runs/clp01-verify-retry/) passed. Neither fix changed any fitted head or operating point.
+
+The [paired comparison](conditional/effects.csv) gave a helpful split decision. Relative to centroid the change in recall was +4.11 points for Speech-JEPA and +1.46 for HuBERT. HuBERT had the stronger absolute retrieval. Some speaker folds were poorly matched for control. We will test the role of the objective and evaluator before expanding the architecture. [Full report and plots](conditional/REPORT.md) · [Next steps](../research/NEXT_STEPS.md)
