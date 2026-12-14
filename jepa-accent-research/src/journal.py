@@ -99,7 +99,15 @@ With {records.l1.nunique()} L1s and {records.prompt.nunique()} prompts, Speech-J
 
 At the same JEPA state, recall after centroid shift was {t.loc['Centroid','retrieval']:.1%}, compared with {t.loc['Gaussian OT','retrieval']:.1%} for Gaussian OT and {t.loc['Entropic OT','retrieval']:.1%} for entropic OT. [Model metrics]({stage}/model_comparison.csv) · [Transport]({stage}/transport_comparison.csv) · [Verification]({stage}/verification.csv.gz)
 """
-    (OUT / "research_journal.md").write_text(text)
+    journal = OUT / "research_journal.md"
+    if journal.exists():
+        old = journal.read_text()
+        # Preserve the separately recorded pause and conditional experiments.
+        for marker in ("## Paused after HuBERT", "## CLP-01 · Frozen conditional prediction"):
+            if marker in old:
+                text = text.rstrip() + "\n\n" + old[old.index(marker):]
+                break
+    journal.write_text(text)
 
 
 if __name__ == "__main__":
