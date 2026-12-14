@@ -28,6 +28,9 @@ def main():
     run.mkdir(parents=True)
     paths = [
         "src",
+        "research",
+        "results/scale/jepa_hashes.csv",
+        "results/scale/hubert_hashes.csv",
         "configs",
         "research.txt",
         "analyze.sh",

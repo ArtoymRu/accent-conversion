@@ -8,3 +8,4 @@ __pycache__/
 data/
 !results/environment.json
 !results/logs/runs/*/run.json
+!results/conditional/inputs.json
