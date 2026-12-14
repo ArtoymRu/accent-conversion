@@ -1,3 +1,5 @@
+[Paused checkpoint and recovery](results/pause.md)
+
 ## Real L2-ARCTIC experiments
 
 [Six-group report](results/extended/experiment_report.md) · [Run ledger](results/logs/execution.csv) · [Command logs](results/logs/runs/) · [Independent checks](results/extended/verification.csv.gz)

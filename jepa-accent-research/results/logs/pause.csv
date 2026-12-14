@@ -1,0 +1,6 @@
+model,cached,remaining,full_panel_analysis
+jepa,2088,0,PASS
+hubert,2088,0,PASS
+wavlm,420,1668,NOT RUN
+data2vec,384,1704,NOT RUN
+mfcc,384,1704,NOT RUN

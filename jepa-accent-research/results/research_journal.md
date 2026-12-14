@@ -51,3 +51,7 @@ At the same JEPA state, recall after centroid shift was 66.8%, compared with 62.
 ## Scale
 
 Verified analysis — NOT RUN.
+
+## Paused after HuBERT
+
+Speech-JEPA and HuBERT reached the full matched panel and passed their per-encoder checks. WavLM was interrupted at the user’s request. [Pause inventory and numerical outputs](pause.md) · [Resume instructions](../RESUME.md). No automatic restart.
