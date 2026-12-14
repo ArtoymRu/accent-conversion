@@ -1,3 +1,11 @@
+## Real L2-ARCTIC experiments
+
+[Six-group report](results/extended/experiment_report.md) · [Run ledger](results/logs/execution.csv) · [Command logs](results/logs/runs/) · [Independent checks](results/extended/verification.csv.gz)
+
+The [real-speech workflow](REPRODUCE.md) uses the same annotated speech files for Speech-JEPA, HuBERT, WavLM, data2vec and MFCC. The [journal](results/research_journal.md) follows the experiment from the pilot onward. See [source terms](SOURCES.md) before downloading data or loading model code.
+
+---
+
 [Research journal](results/research_journal.md) · [Real-speech protocol](REPRODUCE.md) · [Pilot results](results/pilot/model_comparison.csv)
 
 # Speech-JEPA и оптимальный транспорт для переноса акцента

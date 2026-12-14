@@ -1,0 +1,10 @@
+# Scope and limitations
+
+- The requested 128-prompt panel is **NOT RUN**. [The transcript audit](../logs/transcript_audit.csv) records which IDs are shared by all speakers and which have more than one text. The manual derivative supports 87 exact matches. We did not silently substitute unaligned speech.
+- The L1 labels are proxies. One speaker per L1 is held out in each fold. Accent, individual identity, recording channel and reading style may covary. Folds overlap in training speakers. Do not treat utterances or ordered group pairs as independent subjects.
+- The default test uses familiar prompts. The separate unseen-text probe refits the entire pipeline. Unseen-text transport and out-of-corpus transfer are **NOT RUN**.
+- Phone results are limited to the 16-prompt annotated panel, also when reported beside larger utterance experiments. Phone supervision uses normalized perceived labels and a nearest frame center. MFCC and neural frame dimensions differ.
+- UMAP and PCA show training speakers from one fold. Intrinsic dimensions are descriptive estimates in a truncated coordinate system. W₂ assumes regularized Gaussian moments. Hyperparameter tuning and multiple-seed sensitivity tests are **NOT RUN**.
+- Content-conditioned transport, waveform synthesis, ASR intelligibility, listening tests and perceptual voice preservation are **NOT RUN**. Source cosine measures similarity to an enrollment vector and can reflect L1. The accent probe supplies a model-specific score that a transformation can exploit.
+- The code and model card verify Speech-JEPA's architecture and training objective. A separate paper establishing provenance for these specific weights is unconfirmed. This comparison cannot isolate the training objective from data, architecture or preprocessing.
+- Earlier exploratory processes recorded combined stdout and stderr. [Provenance notes](../logs/original/README.md) document missing timestamps and dirty working trees. The controlled replay reuses those feature caches. The independent audit recomputes summary metrics, not a second training or a replication with new speakers.
