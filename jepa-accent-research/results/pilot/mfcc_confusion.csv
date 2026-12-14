@@ -1,0 +1,17 @@
+model,layer,fold,true,predicted,n
+mfcc,0,0,Arabic,Arabic,15
+mfcc,0,0,Arabic,Mandarin,1
+mfcc,0,0,Mandarin,Arabic,0
+mfcc,0,0,Mandarin,Mandarin,16
+mfcc,0,1,Arabic,Arabic,15
+mfcc,0,1,Arabic,Mandarin,1
+mfcc,0,1,Mandarin,Arabic,0
+mfcc,0,1,Mandarin,Mandarin,16
+mfcc,0,2,Arabic,Arabic,1
+mfcc,0,2,Arabic,Mandarin,15
+mfcc,0,2,Mandarin,Arabic,7
+mfcc,0,2,Mandarin,Mandarin,9
+mfcc,0,3,Arabic,Arabic,15
+mfcc,0,3,Arabic,Mandarin,1
+mfcc,0,3,Mandarin,Arabic,5
+mfcc,0,3,Mandarin,Mandarin,11
