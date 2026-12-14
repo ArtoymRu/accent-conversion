@@ -1,0 +1,3 @@
+jepa 2088 hash matches
+hubert 2088 hash matches
+{'manifest': '0080cce0beaade44571698a577ab7928160c1e4db5306e43a42250f399b734f0', 'splits': '183c2b2ba86a3591300caac99e1c80fb89375d7e300e654232fc551f465e4cca', 'panel': '1f5b2a413c766d00edc2041ef2246e173e324172834eb8a30a89a9e58cf0b9f4', 'config': 'b65355579049a4c192b200d4c6b691f972d8f4f498426fe9d3dccfb492217263', 'python': '3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]', 'host': 'Linux-6.18.64-x86_64-with-glibc2.41', 'cpus': 3, 'cuda': False, 'cpu_max': '200000 100000', 'memory_max': '8589934592', 'packages': {'numpy': '2.3.5', 'pandas': '2.2.3', 'torch': '2.10.0+cpu', 'scipy': '1.17.0', 'scikit-learn': '1.8.0', 'matplotlib': '3.10.8'}}
