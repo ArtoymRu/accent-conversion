@@ -1,0 +1,1 @@
+{"parent":"configs/clp01.json","gate":"configs/clp01_gate.json","methods":["Affine","AffineContent","AffineShuffle","MLP","Content","PairShuffle","Centroid"],"validate":["Affine","AffineContent","AffineShuffle"],"minimum_probe_accuracy":0.16666666666666666,"budget_s":300}
