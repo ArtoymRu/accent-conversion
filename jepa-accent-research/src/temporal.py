@@ -68,10 +68,12 @@ def extras(net):
 def decode(z, mask, w):
     # One target group with all non-context tokens marked as targets, no pad.
     x = torch.where(mask[..., None], w["mask_token"], z).transpose(1, 2)
-    scale = 7 / F.conv1d(torch.ones_like(x[:, :1]), x.new_ones(1, 1, 7), padding=3)
+    visible = torch.ones_like(mask).unsqueeze(1).type_as(x)
+    counts = F.conv1d(visible, x.new_ones(1, 1, 7), padding=3)
+    scale = torch.where(counts > 0, 7 / (counts + 1e-8), torch.zeros_like(counts))
     for i in range(4):
         k = f"decoder.blocks.{i}.conv.conv."
-        y = F.conv1d(x, w[k + "weight"], w[k + "bias"], padding=3, groups=16) * scale
+        y = F.conv1d(x * visible, w[k + "weight"], w[k + "bias"], padding=3, groups=16) * scale
         y = F.gelu(F.layer_norm(y.transpose(1, 2), (384,))).transpose(1, 2)
         x = y if i == 0 else y + x
     return F.linear(x.transpose(1, 2), w["decoder.proj.weight"], w["decoder.proj.bias"])

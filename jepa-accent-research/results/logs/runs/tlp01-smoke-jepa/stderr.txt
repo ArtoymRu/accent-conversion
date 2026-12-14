@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/accent-conversion/jepa-accent-research/src/temporal.py", line 260, in <module>
+    main(*sys.argv[1:])
+  File "/workspace/accent-conversion/jepa-accent-research/src/temporal.py", line 235, in main
+    audit(net, w)
+  File "/workspace/accent-conversion/jepa-accent-research/src/temporal.py", line 198, in audit
+    torch.testing.assert_close(expected, actual, rtol=1e-5, atol=1e-6)
+  File "/home/agent/.local/lib/python3.12/site-packages/torch/testing/_comparison.py", line 1600, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 5 / 28416 (0.0%)
+Greatest absolute difference: 1.7881393432617188e-06 at index (0, 4, 370) (up to 1e-06 allowed)
+Greatest relative difference: 0.0007436418673023582 at index (0, 4, 370) (up to 1e-05 allowed)
