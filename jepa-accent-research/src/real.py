@@ -39,7 +39,7 @@ def mfcc(wave):
     ].astype("f")[None]
 
 
-def build(key, trust):
+def build(key, trust, *, components=False):
     if key == "mfcc":
         return mfcc, False
     import torch
@@ -80,6 +80,8 @@ def build(key, trust):
                 raise ValueError(path)
     spec["repo"] = str(folder.resolve())
     proc, model = load_encoder(spec, key == "jepa", "cpu")
+    if components:
+        return proc, model
 
     @torch.inference_mode()
     def forward(x):
