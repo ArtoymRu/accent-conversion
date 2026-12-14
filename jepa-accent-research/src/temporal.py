@@ -67,16 +67,8 @@ def extras(net):
 
 def decode(z, mask, w):
     # One target group with all non-context tokens marked as targets, no pad.
-    x = torch.where(mask[..., None], w["mask_token"], z).transpose(1, 2)
-    visible = torch.ones_like(mask).unsqueeze(1).type_as(x)
-    counts = F.conv1d(visible, x.new_ones(1, 1, 7), padding=3)
-    scale = torch.where(counts > 0, 7 / (counts + 1e-8), torch.zeros_like(counts))
-    for i in range(4):
-        k = f"decoder.blocks.{i}.conv.conv."
-        y = F.conv1d(x * visible, w[k + "weight"], w[k + "bias"], padding=3, groups=16) * scale
-        y = F.gelu(F.layer_norm(y.transpose(1, 2), (384,))).transpose(1, 2)
-        x = y if i == 0 else y + x
-    return F.linear(x.transpose(1, 2), w["decoder.proj.weight"], w["decoder.proj.bias"])
+    decoder, token = w
+    return decoder(torch.where(mask[..., None], token, z), torch.ones_like(mask))
 
 
 def features(net, x):
@@ -173,7 +165,7 @@ def one(row, proc, net, teacher, w, check=False):
     )
 
 
-def audit(net, w):
+def load_decoder(w):
     repo = ROOT / "code"
     assert (
         subprocess.check_output(
@@ -190,14 +182,19 @@ def audit(net, w):
     decoder.load_state_dict(
         {k[8:]: v for k, v in w.items() if k.startswith("decoder.")}, strict=True
     )
+    return decoder, w["mask_token"]
+
+
+def audit(net, w):
+    decoder, token = load_decoder(w)
     z = torch.randn(1, 37, 768)
     mask = torch.zeros(1, 37, dtype=torch.bool)
     mask[:, 12:22] = True
     expected = decoder(
         torch.where(mask[..., None], w["mask_token"], z), torch.ones_like(mask)
     )
-    actual = decode(z, mask, w)
-    torch.testing.assert_close(expected, actual, rtol=1e-5, atol=1e-6)
+    actual = decode(z, mask, load_decoder(w))
+    torch.testing.assert_close(expected, actual, rtol=0, atol=0)
     print("author decoder maximum error", float((expected - actual).abs().max()))
     entries = []
     for name, state in [("base", net.state_dict()), ("extras", w)]:
@@ -235,6 +232,8 @@ def main(mode, key):
         teacher, w = extras(net) if key == "jepa" else (net.encoder, None)
         if w and mode == "smoke":
             audit(net, w)
+        if w:
+            w = load_decoder(w)
         records = []
         for idx, row in enumerate(manifest.itertuples()):
             name = root / (row.sha256 + ".npz")
