@@ -185,3 +185,9 @@ python -m src.record replay-note python -m src.continuation
 ~~~
 
 Run python -m src.registry to regenerate the family list and process index after logging. The CLP-01 and continuation generators use section-bounded replacement. The baseline generator preserves the later journal suffix beginning at the pause. The journal regression test exercises replacement followed by an unrelated entry. See the [audit](research/RECOVERY.md) for the limits of the historical capture.
+
+### Clean checkout and optional private export
+
+The [cache-free replay](results/logs/runs/temporal-clean-audit/) ran python -m src.replay_checks through the recorder in a separate detached checkout without cache/. It checks regeneration of both later journal sections and tracked numerical tables. This verifies reductions on the same machine. It is not a fresh model run.
+
+To keep the minimum data for the proposed order test, after JEPA temporal extraction run python -m src.gap_export /private/path/TLP01-gaps.npz with a new output path. The [digest and dimensions](results/tlp01/export.csv) describe an archive with only test audio identifiers (SHA-256), predicted frames and EMA reference frames, in manifest test order. It omits waveforms, weights, training features, HuBERT and full trajectories. It does not replace the full archive. Keep it privately, subject to [source terms](SOURCES.md), and verify its digest after copying to independent storage. An export on the current host alone provides no off-host redundancy.
