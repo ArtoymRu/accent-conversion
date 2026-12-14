@@ -1,0 +1,10 @@
+test jepa 0 18240
+test jepa 1 36480
+test jepa 2 54720
+test jepa 3 72960
+test hubert 0 91200
+test hubert 1 109440
+test hubert 2 127680
+test hubert 3 145920
+CLP-01 decisions and ranks matched 76800
+peak_rss_KiB 580280
