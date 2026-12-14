@@ -7,3 +7,9 @@ Use the [registry](EXPERIMENT_REGISTRY.csv) for recorded outcomes and [decisions
 3. Inspect the exact release and author implementation. Test whether the pretrained head can operate on context with acoustic samples removed before any normalization.
 4. Screen a single masked temporal task. Proceed to requested-attribute prediction only if the screen yields a meaningful task. Stop on leakage, weak supervision or an invalid alignment.
 5. Choose an external falsifier before making publication claims. No synthesis or large downloads in this round.
+
+## External validation candidate
+
+The [Edinburgh VCTK v0.92 record](https://doi.org/10.7488/ds/2645) documents speakers reading both shared material and different newspaper texts. Only metadata was inspected. No corpus download or external test occurred. Reserve a single microphone, check missing passages and duplicate or silent clips, split by speaker and passage, and keep passage duration balanced. Test frozen prediction on speech from another recording setup before introducing any new predictor. VCTK regional labels and L2-ARCTIC first-language groups describe different constructs. A shared passage is useful for content-controlled diagnostics but cannot by itself validate a common accent taxonomy. A stronger design would use within-speaker repeated renderings with randomized requested accent and independent listener judgements.
+
+For missing-context prediction include paired holes of equal duration, balanced position and silence, a swapped-context control, and a reference less dependent on surrounding words. Hold out the entire new corpus until analysis code and margins are locked. Budget by timing a few authorized records first. Keep perceptual validation, waveform generation and translation evaluation out of scope until there is evidence of stable prediction and control.
