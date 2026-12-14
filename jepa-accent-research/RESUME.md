@@ -8,7 +8,7 @@ Use branch `research/jepa-accent-ot` and this directory. Start with [the last ve
 
 ```bash
 bash trace.sh corpus
-key=hubert
+key=wavlm
 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 python -m src.record "extract-scale-$key" python -m src.real scale "$key" --trust-jepa
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=1
 python -m src.record "scale-representation-$key" python -m src.representation scale "$key"
