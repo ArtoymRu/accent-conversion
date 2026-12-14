@@ -42,9 +42,11 @@ We retained the exploratory logs and added per-process commands, source hashes, 
 
 The [original extension run](logs/runs/extended-mappings-jepa/stderr.txt) stopped rather than accepting a Sinkhorn coupling outside tolerance. We preserved the original error and added a log-domain dual Newton fallback that solves the same training-only problem without changing epsilon or the stopping tolerance. The failed attempt contributes no reported metric.
 
-## Extended
+## Extended · 384 recordings
 
-Verified analysis — NOT RUN.
+With 6 L1s and 16 prompts, Speech-JEPA reached 48.2% mid-depth L1 accuracy. The best mid-depth neural cross-L1 retrieval was 94.5% for data2vec. The gallery size varies with the prompt count, so absolute recall is not directly comparable between panels.
+
+At the same JEPA state, recall after centroid shift was 66.8%, compared with 62.6% for Gaussian OT and 35.5% for entropic OT. [Model metrics](extended/model_comparison.csv) · [Transport](extended/transport_comparison.csv) · [Verification](extended/verification.csv.gz)
 
 ## Scale
 
