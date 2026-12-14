@@ -2,6 +2,28 @@
 
 **Current checkpoint.** [CLP-02 and TLP-01](results/TEMPORAL_REPORT.md) passed numerical audits. TLP-02 stopped after its training probe failed. No conditional fit or test. See [replay](REPRODUCE.md#clp-02-and-temporal-work) and [future work](RESEARCH_ROADMAP.md). The instructions below concern the earlier paused encoder comparison.
 
+## Hugging Face storage
+
+The private [Hugging Face Storage Bucket](https://huggingface.co/buckets/ArtemRu/jepa-accent-artifacts) is `ArtemRu/jepa-accent-artifacts`. The snapshot prefix `JEPA-f440cf3/` corresponds to [this research commit](https://github.com/ArtoymRu/accent-conversion/commit/f440cf364a4bb724ef80842c4aab164e9d2748fb).
+
+1. Create one [fine-grained Hugging Face token](https://huggingface.co/settings/tokens) scoped to this bucket where supported. Read access suffices for restoration. For uploading new snapshots, grant the same token write access to this bucket.
+2. Bind it as a protected **runtime** secret named `HF_TOKEN` in the reusable Work environment. Save or publish the configuration and select it for future chats. In Colab use Secrets with the same name and grant access only to trusted notebooks. Never paste the value into chat, code, shell commands, logs or Git.
+3. From `jepa-accent-research/`, use Python 3.12 with `huggingface_hub==1.33.0`. Start with the smallest [restore](restore_jepa.py) that covers your task.
+
+~~~bash
+python restore_jepa.py --mode compact --out cache/JEPA-f440cf3
+~~~
+
+The script checks bucket privacy, pins the manifest digest and verifies each downloaded file by SHA-256. If the secret is missing, check the runtime binding without printing the value. Public [recomputation](REPRODUCE.md#clp-02-and-temporal-work) needs no private access.
+
+| Mode | Contents relative to the snapshot root |
+|---|---|
+| `compact` | `cache/clp01/state6.npz`, `exports/TLP01-gaps.npz`, records and manifests |
+| `cache` | Compact files plus `cache/tlp01/jepa/` and `cache/tlp01/hubert/` |
+| `all` | All of the above plus `snapshots/` and `pretraining/` including the Speech-JEPA predictor and EMA teacher |
+
+For predictor replay in a fresh checkout, copy the restored inner `cache/` contents into the project's ignored `cache/` directory. Keep existing verified files intact. Use a new prefix for each future snapshot and record its path and checksums. Raw audio is excluded. See [source terms](SOURCES.md).
+
 ## Earlier baseline sweep
 
 Use branch `research/jepa-accent-ot` and this directory. Start with [the last verified six-group comparison](results/extended/experiment_report.md), the [journal](results/research_journal.md), [execution ledger](results/logs/execution.csv) and [scale checkpoints](results/scale/). A completed model has a progress report under results/logs/runs/progress-MODEL with exit code 0. Files from other stages are **not** a full-panel comparison.

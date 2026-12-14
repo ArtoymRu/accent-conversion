@@ -9,3 +9,6 @@ data/
 !results/environment.json
 !results/logs/runs/*/run.json
 !results/conditional/inputs.json
+
+# Keep the default Hugging Face restore directory private.
+/JEPA-f440cf3/

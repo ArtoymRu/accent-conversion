@@ -10,6 +10,10 @@ The long-term motivation is controllable speech-to-speech translation: preserve 
 
 **[Research workflow and diagrams](WORKFLOW.md)** — experimental protocol, decision gates, collaboration and handoff.
 
+## Private artifacts on Hugging Face
+
+GitHub holds the code, logs and numerical results. The private Hugging Face Storage Bucket `ArtemRu/jepa-accent-artifacts` holds model weights and cached speech features. Use one runtime secret named **`HF_TOKEN`** for access across Work sessions. [Set up access and restore the snapshot](RESUME.md#hugging-face-storage). Public result checks run without a token.
+
 ## Current checkpoint · Predictive speech modeling
 
 [Scientific report and plots](results/TEMPORAL_REPORT.md) · [Registry](EXPERIMENT_REGISTRY.csv) · [Roadmap](RESEARCH_ROADMAP.md) · [Decisions](DECISIONS.md) · [Architecture audit](research/JEPA_ARCHITECTURE_AUDIT.md) · [Replay](REPRODUCE.md#clp-02-and-temporal-work)
