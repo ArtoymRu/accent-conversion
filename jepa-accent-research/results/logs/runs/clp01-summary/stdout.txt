@@ -1,0 +1,19 @@
+encoder       method  target  recall    mrr  source_cosine
+ hubert     Centroid  0.6104  0.4742 0.6385         0.3792
+ hubert      Content  0.5727  0.4888 0.6523         0.3984
+ hubert  Entropic OT  0.6198  0.3651 0.5436         0.4458
+ hubert  Gaussian OT  0.5927  0.4695 0.6341         0.3723
+ hubert     Identity  0.1057  0.4630 0.6258         0.5533
+ hubert LabelShuffle  0.1952  0.3602 0.5400        -0.1928
+ hubert          MLP  0.5961  0.4539 0.6234         0.4091
+ hubert  PairShuffle  0.6408  0.2841 0.4694         0.4432
+ hubert        Ridge  0.5922  0.4518 0.6218         0.4074
+   jepa     Centroid  0.6065  0.2617 0.4344         0.4113
+   jepa      Content  0.6444  0.3029 0.4750         0.4198
+   jepa  Entropic OT  0.6102  0.2107 0.3828         0.5007
+   jepa  Gaussian OT  0.6089  0.2542 0.4261         0.3853
+   jepa     Identity  0.1138  0.2664 0.4391         0.6350
+   jepa LabelShuffle  0.1802  0.2434 0.4236        -0.1072
+   jepa          MLP  0.6677  0.2740 0.4466         0.4357
+   jepa  PairShuffle  0.6197  0.1845 0.3571         0.4794
+   jepa        Ridge  0.6036  0.2740 0.4453         0.4615 [{'encoder': 'hubert', 'passed': False}, {'encoder': 'jepa', 'passed': True}]
