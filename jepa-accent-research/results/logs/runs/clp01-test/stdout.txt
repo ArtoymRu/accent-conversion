@@ -1,0 +1,9 @@
+test jepa 0 rows 20220 seconds 4.934
+test jepa 1 rows 20220 seconds 5.176
+test jepa 2 rows 20220 seconds 4.894
+test jepa 3 rows 20220 seconds 4.615
+test hubert 0 rows 20220 seconds 4.323
+test hubert 1 rows 20220 seconds 4.161
+test hubert 2 rows 20220 seconds 4.075
+test hubert 3 rows 20220 seconds 4.29
+peak_rss_KiB 666948
