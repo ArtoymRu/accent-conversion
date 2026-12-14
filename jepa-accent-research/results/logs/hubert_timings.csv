@@ -1,0 +1,11 @@
+model,speaker,utterance,forward_s,frames,repeat_max_abs
+hubert,NCC,arctic_a0088,0.6604256459995668,219,0.0
+hubert,ZHAA,arctic_a0088,0.9175894459986011,234,0.0
+hubert,BWC,arctic_a0098,0.2992299659999844,69,0.0
+hubert,LXC,arctic_a0092,0.8350528179998946,236,0.0
+hubert,ABA,arctic_a0092,0.9292123060004087,284,0.0
+hubert,SKA,arctic_a0112,0.24905006099834281,87,0.0
+hubert,SKA,arctic_a0031,0.49177279399918916,108,0.0
+hubert,LXC,arctic_a0090,0.5448083789997327,125,0.0
+hubert,SKA,arctic_a0092,0.9175501219997386,197,0.0
+hubert,ZHAA,arctic_a0103,0.7243011530008516,147,0.0

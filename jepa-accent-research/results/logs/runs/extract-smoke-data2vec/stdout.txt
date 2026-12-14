@@ -1,0 +1,2 @@
+{'model': 'data2vec', 'n': 10, 'load_s': 7.385775697999634, 'forward_s': 0.7856596543000706, 'peak_rss_mib': 1009.9296875, 'states': 13, 'channels': 768, 'sample_rate': 16000, 'normalize': True, 'min_state_sd': np.float32(0.013994291), 'max_repeat_error': np.float32(0.0), 'revision': '1f5a6404ec3d696d09d505c66b828124b70d50c8'}
+done smoke data2vec 10 23.29

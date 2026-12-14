@@ -1,0 +1,2 @@
+{'model': 'wavlm', 'n': 10, 'load_s': 7.830985259999579, 'forward_s': 0.7116241837000417, 'peak_rss_mib': 1036.9609375, 'states': 13, 'channels': 768, 'sample_rate': 16000, 'normalize': False, 'min_state_sd': np.float32(0.02889804), 'max_repeat_error': np.float32(0.0), 'revision': 'efa81aae7ff777e464159e0f877d54eac5b84f81'}
+done smoke wavlm 10 21.91

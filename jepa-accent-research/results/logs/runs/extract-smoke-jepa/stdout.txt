@@ -1,0 +1,2 @@
+{'model': 'jepa', 'n': 10, 'load_s': 7.475282108000101, 'forward_s': 0.954289706999407, 'peak_rss_mib': 975.609375, 'states': 13, 'channels': 768, 'sample_rate': 16000, 'normalize': True, 'min_state_sd': np.float32(0.03183261), 'max_repeat_error': np.float32(0.0), 'revision': '11d06c8e2193c390d4cbef888a56383c12796036'}
+done smoke jepa 10 26.51

@@ -1,2 +1,2 @@
-model,n,load_s,forward_s,peak_rss_mib,states,channels,sample_rate,normalize,min_state_sd,max_repeat_error,estimated_s_3072,revision
-mfcc,10,0.0008506800004397519,0.0016199914000026184,123.96875,1,13,16000,False,1.0761838,0.0,4.976613580808044,mfcc-v1
+model,n,load_s,forward_s,peak_rss_mib,states,channels,sample_rate,normalize,min_state_sd,max_repeat_error,revision
+mfcc,10,0.0009619230004318524,0.001447383899903798,116.6328125,1,13,16000,False,1.0761838,0.0,mfcc-v1

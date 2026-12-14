@@ -1,0 +1,11 @@
+model,speaker,utterance,forward_s,frames,repeat_max_abs
+data2vec,NCC,arctic_a0088,1.2265296599998692,219,0.0
+data2vec,ZHAA,arctic_a0088,1.1756462829998782,234,0.0
+data2vec,BWC,arctic_a0098,0.35006821299975854,69,0.0
+data2vec,LXC,arctic_a0092,1.0660071250003966,236,0.0
+data2vec,ABA,arctic_a0092,1.328167747000407,284,0.0
+data2vec,SKA,arctic_a0112,0.40613518899954215,87,0.0
+data2vec,SKA,arctic_a0031,0.5909955589995661,108,0.0
+data2vec,LXC,arctic_a0090,0.3719010820004769,125,0.0
+data2vec,SKA,arctic_a0092,0.6919585100004042,197,0.0
+data2vec,ZHAA,arctic_a0103,0.6491871750004066,147,0.0

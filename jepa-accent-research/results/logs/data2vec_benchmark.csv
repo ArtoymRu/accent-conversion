@@ -1,2 +1,2 @@
-model,n,load_s,forward_s,peak_rss_mib,states,channels,sample_rate,normalize,min_state_sd,max_repeat_error,estimated_s_3072,revision
-data2vec,10,5.863671293000152,0.8087908649999918,1048.55859375,13,768,16000,True,0.013994291,0.0,2484.6055372799747,1f5a6404ec3d696d09d505c66b828124b70d50c8
+model,n,load_s,forward_s,peak_rss_mib,states,channels,sample_rate,normalize,min_state_sd,max_repeat_error,revision
+data2vec,10,7.385775697999634,0.7856596543000706,1009.9296875,13,768,16000,True,0.013994291,0.0,1f5a6404ec3d696d09d505c66b828124b70d50c8

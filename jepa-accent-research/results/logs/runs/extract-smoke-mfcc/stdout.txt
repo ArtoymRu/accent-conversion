@@ -1,0 +1,2 @@
+{'model': 'mfcc', 'n': 10, 'load_s': 0.0009619230004318524, 'forward_s': 0.001447383899903798, 'peak_rss_mib': 116.6328125, 'states': 1, 'channels': 13, 'sample_rate': 16000, 'normalize': False, 'min_state_sd': np.float32(1.0761838), 'max_repeat_error': np.float32(0.0), 'revision': 'mfcc-v1'}
+done smoke mfcc 10 0.06

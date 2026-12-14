@@ -1,2 +1,2 @@
-model,n,load_s,forward_s,peak_rss_mib,states,channels,sample_rate,normalize,min_state_sd,max_repeat_error,estimated_s_3072,revision
-jepa,10,7.263614032000078,0.6422733928000526,983.08984375,13,768,16000,True,0.03183261,0.0,1973.0638626817613,11d06c8e2193c390d4cbef888a56383c12796036
+model,n,load_s,forward_s,peak_rss_mib,states,channels,sample_rate,normalize,min_state_sd,max_repeat_error,revision
+jepa,10,7.475282108000101,0.954289706999407,975.609375,13,768,16000,True,0.03183261,0.0,11d06c8e2193c390d4cbef888a56383c12796036

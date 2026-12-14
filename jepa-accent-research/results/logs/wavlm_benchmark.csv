@@ -1,2 +1,2 @@
-model,n,load_s,forward_s,peak_rss_mib,states,channels,sample_rate,normalize,min_state_sd,max_repeat_error,estimated_s_3072,revision
-wavlm,10,6.027390295999794,0.6547164868999971,1038.15234375,13,768,16000,False,0.02889804,0.0,2011.2890477567912,efa81aae7ff777e464159e0f877d54eac5b84f81
+model,n,load_s,forward_s,peak_rss_mib,states,channels,sample_rate,normalize,min_state_sd,max_repeat_error,revision
+wavlm,10,7.830985259999579,0.7116241837000417,1036.9609375,13,768,16000,False,0.02889804,0.0,efa81aae7ff777e464159e0f877d54eac5b84f81

@@ -1,0 +1,2 @@
+{'model': 'hubert', 'n': 10, 'load_s': 5.7114719090004655, 'forward_s': 0.656899269099631, 'peak_rss_mib': 1022.2421875, 'states': 13, 'channels': 768, 'sample_rate': 16000, 'normalize': True, 'min_state_sd': np.float32(0.029624276), 'max_repeat_error': np.float32(0.0), 'revision': 'dba3bb02fda4248b6e082697eee756de8fe8aa8a'}
+done smoke hubert 10 19.18

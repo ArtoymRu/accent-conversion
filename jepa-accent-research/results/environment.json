@@ -5,7 +5,7 @@
   "available_cpus": 3,
   "cpu_max": "200000 100000",
   "ram_max": "8589934592",
-  "disk_free_gib": 3.3302345275878906,
+  "disk_free_gib": 1.0619049072265625,
   "device": "cpu",
   "cuda": false,
   "torch_threads": 2,
