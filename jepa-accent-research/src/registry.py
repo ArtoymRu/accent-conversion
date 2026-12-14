@@ -1,0 +1,272 @@
+"""Experiment families with process-level provenance, including interrupted runs."""
+
+import csv, json, re
+from pathlib import Path
+import pandas as pd
+
+R = Path("results")
+
+
+def build():
+    configs = json.load(open("configs/models.json"))
+    source = json.load(open("configs/real.json"))
+    dataset = source["dataset"] + "@" + source["revision"]
+    runs = {}
+    for p in sorted((R / "logs/runs").glob("*/run.json")):
+        r = json.loads(p.read_text())
+        runs[p.parent.name] = dict(
+            run=p.parent.name,
+            **{
+                k: r.get(k)
+                for k in [
+                    "command",
+                    "started",
+                    "finished",
+                    "elapsed_s",
+                    "exit_code",
+                    "git_sha",
+                ]
+            },
+            logs=str(p.parent),
+        )
+    families = []
+    both = ["jepa", "hubert"]
+    all_models = list(configs) + ["mfcc"]
+
+    def add(
+        code,
+        parent,
+        hypothesis,
+        status,
+        keys,
+        config,
+        pattern,
+        path,
+        verification,
+        decision,
+        data=dataset,
+    ):
+        stages = (
+            [v for n, v in runs.items() if re.search(pattern, n)] if pattern else []
+        )
+        timing = sum(v["elapsed_s"] for v in stages if v["elapsed_s"] is not None)
+        commits = sorted({v["git_sha"] for v in stages})
+        pins = [
+            key + "@" + configs[key]["revision"] if key in configs else key
+            for key in keys
+        ]
+        if code.startswith("TLP") or code.startswith("JEPA-"):
+            pins += ["extras@" + json.load(open("configs/tlp01.json"))["extras"]]
+        families.append(
+            dict(
+                id=code,
+                parent=parent,
+                hypothesis=hypothesis,
+                status=status,
+                dataset_revision=data,
+                model_revisions="|".join(pins),
+                configs=config,
+                source_commits="|".join(commits) or "UNRECORDED",
+                runtime_s=(
+                    round(timing, 6)
+                    if stages and all(v["elapsed_s"] is not None for v in stages)
+                    else "UNRECORDED" if status != "NOT RUN" else "NOT RUN"
+                ),
+                runs="|".join(x["run"] for x in stages),
+                results=path,
+                verification=verification,
+                decision=decision,
+            )
+        )
+
+    verified = "VERIFIED BY RECOMPUTATION"
+    add(
+        "SYN-01",
+        "",
+        "Does the synthetic pipeline execute?",
+        "COMPLETED",
+        ["synthetic"],
+        "configs/pilot.json",
+        None,
+        "results/pilot/synthetic",
+        "Legacy smoke",
+        "Engineering only",
+        "Generated seed 17",
+    )
+    add(
+        "MFCC-01",
+        "SYN-01",
+        "Does a shift reduce unpaired distance?",
+        "COMPLETED",
+        ["static-mfcc"],
+        "configs/acoustic.json",
+        None,
+        "results/acoustic/mfcc",
+        "Legacy tables",
+        "Replace unpaired data with matched recordings",
+        pd.read_csv(R / "acoustic/mfcc/run.csv").sha256.iloc[0],
+    )
+    add(
+        "BENCH-01",
+        "MFCC-01",
+        "Is single-record extraction repeatable?",
+        "COMPLETED",
+        all_models,
+        "configs/real.json",
+        r"^extract-smoke-",
+        "results/runtime_benchmark.csv",
+        "Logged repeat",
+        "Retain deterministic caches",
+    )
+    for stage, code, parent, decision in [
+        ("pilot", "MATCH-01", "BENCH-01", "Expand group coverage"),
+        ("extended", "MATCH-02", "MATCH-01", "Check unseen texts and stronger control"),
+    ]:
+        add(
+            code,
+            parent,
+            "Do group signals coexist with same-text retrieval under matched transformations?",
+            "COMPLETED",
+            all_models,
+            "configs/real.json",
+            f"^{stage}-|^(verify|figures)-{stage}$",
+            "results/" + stage,
+            verified,
+            decision,
+        )
+    for e in both:
+        add(
+            "SCALE-" + e.upper(),
+            "MATCH-02",
+            "Do transfer and content move together on the full panel?",
+            "COMPLETED",
+            [e],
+            "configs/real.json",
+            f"^(extract-scale|scale-representation|scale-mappings|progress)-{e}$",
+            "results/scale/" + e + "_pairs.csv.gz",
+            "Per-model progress checks",
+            "Use for stricter tests",
+        )
+    add(
+        "SCALE-ALL",
+        "MATCH-02",
+        "Which baseline generalizes across all matched texts?",
+        "PAUSED",
+        all_models,
+        "configs/real.json",
+        "^extract-scale-wavlm$",
+        "results/pause.md",
+        "Full comparison NOT RUN",
+        "Leave WavLM interrupted",
+    )
+    add(
+        "CLP-01",
+        "SCALE-JEPA|SCALE-HUBERT",
+        "Does conditioned prediction outperform shift and ridge?",
+        "COMPLETED",
+        both,
+        "configs/clp01.json|configs/clp01_gate.json",
+        "^clp01-",
+        "results/conditional/REPORT.md",
+        verified,
+        "Check nonlinearity with identical loss",
+    )
+    add(
+        "RECOVERY-01",
+        "CLP-01",
+        "Are previous runs traceable and reusable?",
+        "COMPLETED",
+        both,
+        "configs/models.json",
+        "^recovery-02$",
+        "results/recovery/inventory.json",
+        "Local inventory and SHA check",
+        "Independent backup unconfirmed",
+    )
+    add(
+        "CLP-02",
+        "CLP-01",
+        "Does nonlinear prediction outperform a loss-matched affine head?",
+        "COMPLETED",
+        both,
+        "configs/clp02.json|configs/clp02.lock|configs/clp01.json|configs/clp01_gate.json",
+        "^clp02-",
+        "results/clp02/effects.csv",
+        verified,
+        "Close pooled architecture search",
+    )
+    add(
+        "JEPA-AUDIT",
+        "RECOVERY-01",
+        "Can the released predictor and EMA run separately?",
+        "COMPLETED",
+        both,
+        "configs/tlp01.json",
+        "^tlp01-smoke-",
+        "results/tlp01/checkpoint.csv",
+        "Strict load and perturbation smoke",
+        "Use upstream decoder directly",
+    )
+    for code, sub, hyp, parent in [
+        (
+            "TLP-01",
+            "tlp01",
+            "Can learned predictions recover structure in an acoustic hole?",
+            "JEPA-AUDIT",
+        ),
+        (
+            "TLP-02",
+            "tlp02",
+            "Can a requested condition steer temporal prediction with content retained?",
+            "TLP-01",
+        ),
+    ]:
+        gate = R / sub / "gate.json"
+        exists = gate.exists()
+        active = any(
+            k.startswith(sub + "-") and "smoke" not in k and v["exit_code"] is None
+            for k, v in runs.items()
+        )
+        decision = "Await evidence"
+        if exists:
+            passed = any(json.loads(gate.read_text()).values())
+            decision = (
+                (
+                    "Advance to conditional feasibility"
+                    if passed
+                    else "Stop at temporal gate"
+                )
+                if code == "TLP-01"
+                else (
+                    "Require external replication"
+                    if passed
+                    else "Withhold conditional claim"
+                )
+            )
+        elif (
+            code == "TLP-02"
+            and (R / "tlp01/gate.json").exists()
+            and not any(json.load(open(R / "tlp01/gate.json")).values())
+        ):
+            decision = "Prerequisite failed"
+        cfg = "configs/" + sub + ".json"
+        add(
+            code,
+            parent,
+            hyp,
+            "COMPLETED" if exists else "RUNNING" if active else "NOT RUN",
+            both,
+            cfg if Path(cfg).exists() else "research/TLP01.md",
+            f"^{sub}-(?!smoke)",
+            str(gate) if exists else "NOT RUN",
+            verified if exists else "PENDING",
+            decision,
+        )
+    assert len(families) == len({v["id"] for v in families})
+    pd.DataFrame(families).to_csv("EXPERIMENT_REGISTRY.csv", index=False)
+    pd.DataFrame(runs.values()).to_csv(R / "recovery/ledger.csv", index=False)
+    print("Families", len(families), "processes", len(runs))
+
+
+if __name__ == "__main__":
+    build()
