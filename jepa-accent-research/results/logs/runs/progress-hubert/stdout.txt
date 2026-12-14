@@ -1,0 +1,12 @@
+encoder hubert n 2088 state 6 verification PASS
+balanced_accuracy    0.505747
+unseen_accuracy      0.480114
+cross_r1             0.282184
+phone_accuracy       0.684133
+eer                  0.188275
+             target_rate  retrieval    energy
+method                                       
+Centroid        0.768870   0.282184  1.210325
+Entropic OT     0.996648   0.064368  1.536662
+Gaussian OT     0.716762   0.264655  1.480264
+Identity        0.098851   0.282184  1.330998
