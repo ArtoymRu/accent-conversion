@@ -1,0 +1,10 @@
+done smoke jepa 10 20.3
+done smoke hubert 10 17.74
+done smoke wavlm 10 18.62
+done smoke data2vec 10 21.71
+done smoke mfcc 10 0.08
+done pilot jepa 118 82.8
+done pilot hubert 118 95.63
+done pilot wavlm 118 101.24
+done pilot data2vec 118 92.27
+done pilot mfcc 118 0.52

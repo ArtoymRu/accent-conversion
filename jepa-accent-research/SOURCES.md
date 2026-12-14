@@ -14,3 +14,9 @@ Speech-JEPA загружает пользовательский код. Пере
 [Zhao et al., L2-ARCTIC, Interspeech 2018](https://www.isca-archive.org/interspeech_2018/zhao18b_interspeech.html). Состав расширенного корпуса, группы L1, пол и [условия доступа CC BY-NC 4.0](https://psi.engr.tamu.edu/l2-arctic-corpus/) взяты со страницы PSI Lab. Акустическая таблица из этого репозитория взята из коммита a3328a8cd099a7878e3d7646a96f87e6b9b2ad1b.
 
 Формула гауссовского транспорта и её вывод приведены в [Peyré & Cuturi, Computational Optimal Transport, §2](https://arxiv.org/abs/1803.00567).
+
+## Real speech extension
+
+- [Corpus derivative, chikingsley, manual v5 16k](https://huggingface.co/datasets/chikingsley/l2-arctic-manual-v5.0-16k/tree/b7261545bc4e4a02910e9c85c659eb866e00db7a). Adapted metadata and text from L2-ARCTIC v5, Zhao et al. (2018), CC BY-NC 4.0. Scripted manual rows only, with 16 kHz FLAC and normalized perceived phone labels. Release, transformations, attribution and restrictions in [REPRODUCE.md](REPRODUCE.md).
+- [Cuturi (2013), Sinkhorn distances](https://arxiv.org/abs/1306.0895), [Pooladian & Niles-Weed, Entropic estimation of optimal transport maps](https://arxiv.org/abs/2109.12004).
+- [Gretton et al., A Kernel Two-Sample Test](https://jmlr.org/papers/v13/gretton12a.html), [Facco et al., TwoNN](https://doi.org/10.1038/s41598-017-11873-y), [McInnes et al., UMAP](https://arxiv.org/abs/1802.03426).
