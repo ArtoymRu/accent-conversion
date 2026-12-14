@@ -47,3 +47,28 @@ Map each source L1 to each other L1 within fold. Training data supply the two ce
 Energy is the empirical 2 E||X−Y|| − E||X−X′|| − E||Y−Y′|| with diagonals included. MMD² uses a Gaussian kernel with squared bandwidth equal to the same median training cross-cost, including diagonals. Both are biased V-statistics. Paired RMSE uses the same target prompt. RMS displacement quantifies movement. Source cosine compares each transformed point to original enrollment from the other half of that speaker's prompts. This proxy also captures L1 and channel characteristics. A fixed training probe supplies target prediction rate. Held-out source labels select the direction. This is an oracle-label study.
 
 Compare methods at λ=1. First average directions within fold, then average four speaker folds equally. Report ranges and paired differences with fold SD. Training sets overlap. Neither folds nor prompt rows are independent replicates. No utterance-level significance tests. Mid-depth (state 6) is fixed for model comparison. Layer maxima are descriptive only.
+
+## Private offline preservation
+
+Once an extraction stage is complete, export only the required artifacts to a private directory **outside** this repository. Keep it alongside a clone of this branch. This does not send files anywhere. Originals remain subject to their distribution terms. Each archive includes the three source Parquet files with audio and interval annotations, model configs, exact weights, Speech-JEPA Python files, the numerical cache, checksums and source notices. It excludes credentials, unrelated Hub cache files and installed dependencies. Preserve the software environment separately if you require a fully disconnected installation.
+
+```bash
+python -m src.archive pilot ../private-run
+python -m src.archive verify ../private-run
+# For the larger run, repeat with extended or scale instead of pilot.
+tar -C ../private-run -cf ../private-run.tar .
+```
+
+From the research directory in a clean checkout, with dependencies already installed, point SNAPSHOTS at the unpacked snapshots directory and copy its cache into the working tree. Use your own trusted copy only, since the model snapshot includes executable Python.
+
+```bash
+python -m src.archive verify ../private-run
+export SNAPSHOTS="$(realpath ../private-run/snapshots)"
+export HF_HUB_OFFLINE=1
+cp -R ../private-run/cache .
+python -m src.corpus
+export RECOMPUTE=1
+bash analyze.sh pilot
+```
+
+Run `sha256sum -c /absolute/path/to/results/logs/pilot.sha256` inside the private folder to compare with the archived pilot bytes. Hashes validate identical artifacts. Numerical reruns on different CPUs, libraries or kernel implementations may not reproduce the same byte sequence. The optional --hardlink flag is for temporary staging on small disks. It shares underlying files where possible, so always copy the staged data to separate storage for an independent backup.

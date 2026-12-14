@@ -39,3 +39,7 @@ The strongest warning came from [the transformation results](pilot/transport_com
 ## 16:03 · Expansion started
 
 We kept the first 16 prompts and expanded from two L1 groups to all six, with all 13 hidden states. This changes both the size of the gallery of speakers and the difficulty of the L1 task. The cross-L1 search still compares one target speaker at a time. The next check is whether the two-group conclusions survive the broader speaker panel.
+
+## 16:05 · Preserving the ability to rerun
+
+The reproducibility question changed the deliverable. A pinned revision helps identify bytes, but cannot keep a third-party host online. We added an [offline export and verification path](../REPRODUCE.md#private-offline-preservation) and staged the pilot privately. We re-read and hashed all 657 files (640 feature files, three corpus partitions and 14 model files). The [pilot checksums](logs/pilot.sha256) are in Git. The inputs remain outside Git. An initial cross-device hard-link error led to a copy fallback. Hard-linked staging is temporary and must be copied to another disk to be a backup.
