@@ -1,0 +1,8 @@
+{
+  "dataset": "chikingsley/l2-arctic-manual-v5.0-16k",
+  "revision": "b7261545bc4e4a02910e9c85c659eb866e00db7a",
+  "seed":17, "dimensions":12, "ridge":0.1, "C":1.0,
+  "epsilon_fraction":0.25, "strengths":[0,0.25,0.5,0.75,1.0,1.25,1.5],
+  "phone_prompts":16, "pilot_layers":[0,6,12],
+  "stages":{"pilot":[2,16],"extended":[6,16],"scale":[6,128]}
+}
