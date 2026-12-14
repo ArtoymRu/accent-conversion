@@ -57,6 +57,7 @@ def main():
             "MKL_NUM_THREADS",
             "OPENBLAS_NUM_THREADS",
             "RECOMPUTE",
+            "JEPA_ROOT",
         ]
         if k in os.environ
     }

@@ -178,7 +178,6 @@ Validation plus test took {total:.2f} s on CPU with peak process RSS {top:.1f} M
     (R / "REPORT.md").write_text(text)
     marker = "## CLP-01 · Frozen conditional prediction"
     journal = R.parent / "research_journal.md"
-    original = journal.read_text().split(marker)[0].rstrip()
     entry = f"""{marker}
 
 {test['started'][:10]} UTC · [Run order, commands, Git revisions and wall times](conditional/execution.csv) · [Scope and sources](../research/LITERATURE_REVIEW.md)
@@ -191,7 +190,9 @@ The [first independent audit](logs/runs/clp01-verify/stderr.txt) asked a directi
 
 The [paired comparison](conditional/effects.csv) gave a helpful split decision. Relative to centroid the change in recall was {100*j.delta_recall:+.2f} points for Speech-JEPA and {100*h.delta_recall:+.2f} for HuBERT. HuBERT had the stronger absolute retrieval. Some speaker folds were poorly matched for control. We will test the role of the objective and evaluator before expanding the architecture. [Full report and plots](conditional/REPORT.md) · [Next steps](../research/NEXT_STEPS.md)
 """
-    journal.write_text(original + "\n\n" + entry)
+    from .entries import update
+
+    update(journal, entry)
     print("Generated report and journal from", len(check), "checks. Stages", len(runs))
 
 
