@@ -1,0 +1,1 @@
+{"encoder":"jepa","representation":"EMA FFN mean","parent":"configs/tlp01.json","bins":24,"folds":[2,3],"probe_C":1.0,"seeds":[17,29,41],"epochs":40,"lr":0.003,"width":64,"budget_s":1800,"screen":{"min_velocity_gap":0,"min_retrieval":0.125,"min_probe":0.16666666666666666},"gate":{"min_control_pp":5,"max_recall_drop_pp":2,"min_velocity":0}}
