@@ -173,3 +173,15 @@ The fixed manifest comes from src.temporal.panel. Source audio and cache bytes a
 ### Records and status
 
 [Registry](EXPERIMENT_REGISTRY.csv) rows are hypotheses. [Process ledger](results/recovery/ledger.csv) rows are recorded invocations, with separate raw streams beside each run.json. Recreate the indexes with python -m src.registry in the source checkout. The recorder's config field is the shared corpus configuration. Experiment configs are separately fingerprinted under source_sha256. Each timing is the sum of observed elapsed times for the listed runs, including any failures. Stages overlap only conceptually. The legacy extraction cannot be timed retrospectively. UNRECORDED means unavailable, distinct from NOT RUN. A paused or failed stage is visible by exit code. A fully verified reduction is distinct from independent reproduction with different hardware or personnel. The generated report cites the original logs, not private replay clocks.
+
+### TLP-02 screen and publication
+
+The screen uses only training rows of the JEPA temporal cache. For an audit from tracked outputs alone skip src.alignment. The failed prerequisite means there is no conditional test run. Generate the report only after all checks succeed. As with CLP-01 the narrative uses the original named runs.
+
+~~~bash
+python -m src.record replay-align python -m src.alignment
+python -m src.record replay-screen python -m src.screen_verify
+python -m src.record replay-note python -m src.continuation
+~~~
+
+Run python -m src.registry to regenerate the family list and process index after logging. The CLP-01 and continuation generators use section-bounded replacement. The baseline generator preserves the later journal suffix beginning at the pause. The journal regression test exercises replacement followed by an unrelated entry. See the [audit](research/RECOVERY.md) for the limits of the historical capture.
