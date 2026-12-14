@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/accent-conversion/jepa-accent-research/src/mappings.py", line 126, in <module>
+    experiment(sys.argv[1], key)
+  File "/workspace/accent-conversion/jepa-accent-research/src/mappings.py", line 87, in experiment
+    methods, w2, eps, err = maps(a, b, u)
+                            ^^^^^^^^^^^^^
+  File "/workspace/accent-conversion/jepa-accent-research/src/mappings.py", line 43, in maps
+    bary, eps, error = entropic(a, b, u)
+                       ^^^^^^^^^^^^^^^^^
+  File "/workspace/accent-conversion/jepa-accent-research/src/mappings.py", line 29, in entropic
+    raise ValueError("Sinkhorn marginal error", err)
+ValueError: ('Sinkhorn marginal error', np.float64(6.417447462325754e-09))

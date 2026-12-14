@@ -25,9 +25,40 @@ def entropic(a, b, u):
         err = np.max(abs(weight * (kernel @ v) - 1 / len(a)))
         if err < 1e-9:
             break
-    if err >= 1e-9:
-        raise ValueError("Sinkhorn marginal error", err)
-    probs = softmax(np.log(v) - cdist(u, b, "sqeuclidean") / eps, axis=1)
+    dual = np.log(v)
+    if not np.isfinite(dual).all():
+        dual = np.zeros(len(b))
+    if not np.isfinite(err) or err >= 1e-9:
+        # Small disconnected-looking clusters can stall scaling. Solve the
+        # same uniform-marginal dual in log coordinates, fixing one gauge.
+        from scipy.special import logsumexp
+
+        log_kernel = -cost / eps
+        dual -= dual[-1]
+        for _ in range(100):
+            logits = log_kernel + dual
+            p = softmax(logits, axis=1)
+            residual = p.mean(0) - 1 / len(b)
+            err = np.abs(residual).max()
+            if err < 1e-9:
+                break
+            hess = np.diag(p.mean(0)) - p.T @ p / len(a)
+            step = np.linalg.lstsq(hess[:-1, :-1], residual[:-1], rcond=1e-13)[0]
+            scale = 1.0
+            obj = logsumexp(logits, axis=1).mean() - dual.mean()
+            while scale > 1e-10:
+                candidate = dual.copy()
+                candidate[:-1] -= scale * step
+                loss = (
+                    logsumexp(log_kernel + candidate, axis=1).mean() - candidate.mean()
+                )
+                if loss <= obj + 1e-14:
+                    break
+                scale *= 0.5
+            dual = candidate
+        if not np.isfinite(err) or err >= 1e-9:
+            raise ValueError("Entropic dual marginal error", err)
+    probs = softmax(dual - cdist(u, b, "sqeuclidean") / eps, axis=1)
     return probs @ b, eps, err
 
 
