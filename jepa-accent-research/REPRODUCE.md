@@ -117,3 +117,59 @@ python -m src.record replay-report python -m src.clp_report
 ~~~
 
 The gate checks the published validation CSV digest before testing. The fit fingerprints must match across phases. Hardware, library or thread changes can prevent byte-identical recovery. Investigate a mismatch in a separate clone and preserve logs. Do not replace the locked selection or original hash catalogs. The narrative generator is specific to the published decisions and cites original CLP-01 timings. New replay times appear under results/logs/runs/replay-*. No inference or private files are needed for the summary, audit or figures.
+
+## CLP-02 and temporal work
+
+Use a separate clone of the research branch, Python and pinned packages from above. Set single-thread CPU execution except where the extraction command overrides it. [Recovered package versions](results/recovery/inventory.json) include the safetensors version. Reference numerical claims only after verification. The tests run without credentials in the Python process when using the local mirror.
+
+~~~bash
+set -e
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/mpl XDG_CACHE_HOME=/tmp/cache
+python -m unittest test_entries
+python -m src.record replay-choices python -m src.check_choices
+python -m src.record replay-clp02 python -m src.clp2_reduce
+python -m src.record replay-temporal python -m src.gap_verify
+python -m src.record replay-plots python -m src.gap_plots
+~~~
+
+These checks need only published data and dependencies. CLP-02 regenerates the plots and primary tables and recounts individual hits. The temporal audit independently uses energies, cross-products and candidate distances. It cannot reconstruct private frame tensors or test the original encoder calls from those statistics.
+
+### Rerun CLP-02 predictors
+
+Restore the CLP-01 private panel exactly as above. Locked selection and fit checks require the published reference artifacts. Output paths are fixed to the experiment in the replay clone. Never change a published lock for a divergent platform.
+
+~~~bash
+python -m src.record replay-c2v python -m src.clp2 validation
+python -m src.record replay-c2t python -m src.clp2 test
+python -m src.record replay-c2check python -m src.clp2_reduce
+python -m src.record replay-c2choices python -m src.check_choices
+~~~
+
+### Temporal source material and extraction
+
+Use the audio reconstructed by src.corpus. The two ordinary checkpoints are pinned in configs/models.json. Set SNAPSHOTS to their parent directory when using offline snapshots, or leave it unset for the Hub. Inspect the pinned JEPA code and [terms](SOURCES.md) before executing. The decoder loader checks the upstream commit and exact module digest before loading just the reviewed decoder definitions. The larger extras file is distinct from the ordinary encoder. No training software from the upstream clone is installed.
+
+~~~bash
+set -e
+export JEPA_ROOT="$PWD/cache/jepa"
+mkdir -p "$JEPA_ROOT"
+git clone https://github.com/labhamlet/SpeechJEPA.git "$JEPA_ROOT/code"
+git -C "$JEPA_ROOT/code" checkout --detach 9e5298f9f48be04ab8aeeed1e578936b758f2acf
+url=https://huggingface.co/labhamlet/speech-jepa-base/resolve/11d06c8e2193c390d4cbef888a56383c12796036
+curl -fsSL "$url/training_config.json" -o "$JEPA_ROOT/train.json"
+curl -fsSL "$url/jepa_pretraining_extras.safetensors" -o "$JEPA_ROOT/extras"
+for key in jepa hubert
+do
+  python -m src.record "replay-smoke-$key" python -m src.temporal smoke "$key"
+  MKL_NUM_THREADS=2 OMP_NUM_THREADS=2 python -m src.record "replay-extract-$key" python -m src.temporal extract "$key"
+done
+python -m src.record replay-gap python -m src.gap
+python -m src.record replay-gap-audit python -m src.gap_verify
+python -m src.record replay-gap-plot python -m src.gap_plots
+~~~
+
+The fixed manifest comes from src.temporal.panel. Source audio and cache bytes are hashed per recording. Interrupted extractions resume from paired NPZ and JSON files under cache/tlp01. Use a fresh cache after code, environment or configuration changes. Temporal arrays contain full clean references, the masked context neighbors and, for Speech-JEPA, the released head prediction. The released decoder executes during extraction. Its entry in fit.csv times stacking cached predictions only. Do not add it as another decoder pass. Sum logged elapsed seconds including smoke failures for the CPU budget. Private files are excluded from version control.
+
+### Records and status
+
+[Registry](EXPERIMENT_REGISTRY.csv) rows are hypotheses. [Process ledger](results/recovery/ledger.csv) rows are recorded invocations, with separate raw streams beside each run.json. Recreate the indexes with python -m src.registry in the source checkout. The recorder's config field is the shared corpus configuration. Experiment configs are separately fingerprinted under source_sha256. Each timing is the sum of observed elapsed times for the listed runs, including any failures. Stages overlap only conceptually. The legacy extraction cannot be timed retrospectively. UNRECORDED means unavailable, distinct from NOT RUN. A paused or failed stage is visible by exit code. A fully verified reduction is distinct from independent reproduction with different hardware or personnel. The generated report cites the original logs, not private replay clocks.
