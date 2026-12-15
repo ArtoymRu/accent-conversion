@@ -1,0 +1,5 @@
+method,trainable_parameters,initial_gradient_norm,identity_or_zero,frozen_gradients_absent
+prior,12288,6.069589775589889,True,True
+shuffled,12288,25.07551217891982,True,True
+correct,12288,25.237734393258986,True,True
+direct,12288,0.03762520672437996,True,True

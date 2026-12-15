@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "failed_checks": 12,
+  "total_checks": 27,
+  "test_evaluation_authorized": false,
+  "selection": "No model/seed/epoch selection; all fixed variants evaluated",
+  "bootstrap": "2000 paired speaker resamples, seed1707"
+}

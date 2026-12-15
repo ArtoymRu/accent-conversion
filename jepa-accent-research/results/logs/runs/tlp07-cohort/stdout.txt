@@ -1,0 +1,5 @@
+            recordings  speakers  prompts
+role                                     
+fit                144        12       12
+test                48         6        8
+validation          36         6        6

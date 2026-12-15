@@ -1,0 +1,32 @@
+URL: https://raw.githubusercontent.com/acl-org/acl-anthology/master/data/xml/2021.acl.xml
+HTTP: 200
+retrieved UTC: 2026-12-15T09:59:34.752894+00:00
+response SHA256: 038a258feb560f51229980b81ad13f52767ca66ca89df2e8928e28c02e3140bf
+<meta>
+      <booktitle>Proceedings of the 59th Annual Meeting of the <fixed-case>A</fixed-case>ssociation for <fixed-case>C</fixed-case>omputational <fixed-case>L</fixed-case>inguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)</booktitle>
+      <editor id="chengqing-zong"><first>Chengqing</first><last>Zong</last></editor>
+      <editor><first>Fei</first><last>Xia</last></editor>
+      <editor><first>Wenjie</first><last>Li</last></editor>
+      <editor><first>Roberto</first><last>Navigli</last></editor>
+      <publisher>Association for Computational Linguistics</publisher>
+      <address>Online</address>
+      <month>August</month>
+      <year>2021</year>
+      <pdf hash="7f2c18b5" />
+      <venue>acl</venue>
+      <venue>ijcnlp</venue>
+    </meta>
+    
+<paper id="353">
+      
+      <title>Prefix-Tuning: Optimizing Continuous Prompts for Generation</title>
+      <author><first>Xiang Lisa</first><last>Li</last></author>
+      <author><first>Percy</first><last>Liang</last></author>
+      <pages>4582–4597</pages>
+      <abstract>Fine-tuning is the de facto way of leveraging large pretrained language models for downstream tasks. However, fine-tuning modifies all the language model parameters and therefore necessitates storing a full copy for each task. In this paper, we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen and instead optimizes a sequence of continuous task-specific vectors, which we call the prefix. Prefix-tuning draws inspiration from prompting for language models, allowing subsequent tokens to attend to this prefix as if it were “virtual tokens”. We apply prefix-tuning to GPT-2 for table-to-text generation and to BART for summarization. We show that by learning only 0.1% of the parameters, prefix-tuning obtains comparable performance in the full data setting, outperforms fine-tuning in low-data settings, and extrapolates better to examples with topics that are unseen during training.</abstract>
+      <pdf hash="005a2ff5" />
+      <doi>10.18653/v1/2021.acl-long.353</doi>
+      <bibkey>li-liang-2021-prefix</bibkey>
+      <video href="2021.acl-long.353.mp4" />
+    </paper>
+    

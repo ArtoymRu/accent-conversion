@@ -1,0 +1,4 @@
+                                                                              check  passed
+                 Original protocol preserved; speaker/text/audio split disjointness    True
+Cache hashes, strict exclusion, mask geometry, deterministic reload and sealed test    True
+              Speaker-and-text changed under fixed nuisance-preserving permutations    True

@@ -1,0 +1,7 @@
+{
+  "bucket": "ArtemRu/jepa-accent-artifacts",
+  "prefix": "CONDITIONAL-final-80861d5973c1-05eede5b2e/",
+  "source_commit": "80861d5973c1001ef56d9f7de90940ead9f996ed",
+  "manifest_sha256": "05eede5b2e65abc2ca7f78618e530e3f47454b25207395d6a52b84fb8891ada9",
+  "stage_directory": "cache/conditional-preservation/CONDITIONAL-final-80861d5973c1-05eede5b2e"
+}

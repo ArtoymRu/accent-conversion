@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-12-15T10:33:14.209806+00:00",
+  "source_commit": "d6776f67548dcd75579366daf89183f412845766",
+  "packages": {
+    "torch": "2.6.0+cpu",
+    "transformers": "5.2.0",
+    "numpy": "2.5.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "huggingface_hub": "1.33.0",
+    "pyarrow": "22.0.0"
+  },
+  "hf_token_bound": true,
+  "disk_free_bytes": 5036367872
+}

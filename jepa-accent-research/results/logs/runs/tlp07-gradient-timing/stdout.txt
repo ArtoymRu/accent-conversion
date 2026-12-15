@@ -1,0 +1,7 @@
+  method  seconds_per_step  last_fit_nmse  residual_rms
+   prior          0.029722       0.710961      0.000856
+shuffled          0.028873       0.807985      0.001879
+ correct          0.029331       0.808671      0.001871
+  direct          0.003521       0.992892      0.000000
+{"mask_rms": 0.06921897828578949, "B_rms": 0.9032580852508545, "visible_rms": 1.6346083879470825, "target_rms": 0.49952128529548645, "peak_rss_KiB": 629640, "pilot_cache_index_sha256": "523d73a295a6df80549cd1d28420afbe486e4c970e2e7f7f38be25d37f4cfac4", "frozen_decoder_sha256": "176a8395457e3c167e5926e4abdc6649c7ca12a907a6c7584a596ec679c3cc01", "estimated_all_fit_s": 1316.8473552002615, "discarded_pilot_steps_per_method": 20}
+Frozen proposed epochs 200

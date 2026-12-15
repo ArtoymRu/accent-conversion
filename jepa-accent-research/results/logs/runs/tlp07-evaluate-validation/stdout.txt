@@ -1,0 +1,33 @@
+validation seed 17 completed 4.0
+validation seed 31 completed 5.56
+validation seed 47 completed 6.88
+ seed                   criterion  passed      mean       low      high
+   17      inner_nmse_vs_Original   False  0.001079  0.000032  0.001997
+   17      inner_nmse_vs_Boundary    True -1.080416 -1.186081 -0.989441
+   17         inner_nmse_vs_prior   False -0.002594 -0.005638  0.000441
+   17      inner_nmse_vs_shuffled   False  0.000656 -0.000268  0.001489
+   17         inner_velocity_gain   False -0.000539 -0.010201  0.006898
+   17   whole_long_guard_Original    True  0.010736  0.006329  0.015603
+   17   whole_long_guard_Boundary    True -1.273383 -1.329783 -1.210625
+   17                 short_guard    True -0.002378 -0.006083  0.000883
+   17 decoder_retention_vs_direct    True -0.028657 -0.037538 -0.022404
+   31      inner_nmse_vs_Original   False -0.000414 -0.003016  0.001997
+   31      inner_nmse_vs_Boundary    True -1.081909 -1.189156 -0.990214
+   31         inner_nmse_vs_prior   False -0.004013 -0.006109 -0.001920
+   31      inner_nmse_vs_shuffled   False -0.000777 -0.002719  0.001400
+   31         inner_velocity_gain   False  0.006070 -0.003135  0.013962
+   31   whole_long_guard_Original    True  0.006737  0.001708  0.012850
+   31   whole_long_guard_Boundary    True -1.277382 -1.335645 -1.216485
+   31                 short_guard    True -0.001643 -0.005054  0.001768
+   31 decoder_retention_vs_direct    True -0.035316 -0.045624 -0.027094
+   47      inner_nmse_vs_Original   False -0.000095 -0.002401  0.001987
+   47      inner_nmse_vs_Boundary    True -1.081591 -1.189099 -0.989811
+   47         inner_nmse_vs_prior   False -0.004075 -0.007120 -0.001045
+   47      inner_nmse_vs_shuffled   False -0.001698 -0.004112  0.000074
+   47         inner_velocity_gain   False  0.000773 -0.003930  0.006018
+   47   whole_long_guard_Original    True  0.013472  0.008531  0.018913
+   47   whole_long_guard_Boundary    True -1.270646 -1.327853 -1.210251
+   47                 short_guard    True -0.002444 -0.006061  0.001304
+   47 decoder_retention_vs_direct    True -0.042259 -0.056093 -0.026961
+{"passed": false, "failed_checks": 12, "total_checks": 27, "test_evaluation_authorized": false, "selection": "No model/seed/epoch selection; all fixed variants evaluated", "bootstrap": "2000 paired speaker resamples, seed1707"}
+evaluation_elapsed_s 9.211538001999543

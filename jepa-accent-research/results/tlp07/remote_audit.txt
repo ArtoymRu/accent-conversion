@@ -1,0 +1,11 @@
+{
+  "bucket_private": true,
+  "files_by_prefix": {
+    "JEPA-f440cf3/": 794,
+    "PREDICTIVE-01ba54851e83/": 96
+  },
+  "older_manifest_sha256": "b7074b8f1b3659663ce2d87248fffc3469a2190b62ece8e86bf8d29bd4364dcb",
+  "older_manifest_verified": true,
+  "writes_performed": false,
+  "new_destinations_requested": false
+}

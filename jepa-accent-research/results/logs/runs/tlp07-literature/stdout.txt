@@ -1,0 +1,8 @@
+2106.09685 200 LoRA: Low-Rank Adaptation of Large Language Models
+2101.00190 200 Prefix-Tuning: Optimizing Continuous Prompts for Generation
+2104.08691 200 The Power of Scale for Parameter-Efficient Prompt Tuning
+2203.16773 404 unavailable
+2203.12119 200 Visual Prompt Tuning
+2204.09224 200 ContentVec: An Improved Self-Supervised Speech Representation by
+  Disentangling Speakers
+2306.15687 200 Voicebox: Text-Guided Multilingual Universal Speech Generation at Scale

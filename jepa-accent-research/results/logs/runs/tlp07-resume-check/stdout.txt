@@ -1,0 +1,1 @@
+{"resume_exact": true, "max_parameter_error": 0.0, "frozen_decoder_unchanged": true, "fit_only_discarded_engineering_steps": 6, "no_validation": true}

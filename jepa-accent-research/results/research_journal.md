@@ -105,3 +105,20 @@ validated attribute control. [Report](PREDICTIVE_MECHANISM_REPORT.md) · [Checks
 · [Actual clocks](predictive_execution.csv) · [Next frozen gate](../research/TLP06_NEXT.md).
 
 **Private off-host backup is incomplete.** Expected payload: 391 files, 184,452,657 bytes; 376 latent-feature NPZs plus source, configs, notices and manifests, no raw audio or weights. The new prefix `PREDICTIVE-01ba54851e83/` has 64 observed files and no completed remote checksum manifest. Hub upload redirected to `s3.us-east-1.amazonaws.com`; automatic approval review rejected allowing that destination because the private payload was not explicitly authorized to S3. The client was stopped (recorded exit−15). All local files still match the staged SHA-256 manifest; no remote roundtrip verification is claimed. [Planned inventory](predictive_backup_files.csv). The older verified HF snapshot is unchanged. Explicit approval for this signed transfer host is required before retrying a new immutable prefix.
+
+## TLP-07 · Calibrated predictive context
+
+The original next-session protocol was preserved and a separate amendment added
+expanded disjoint data, a full-capacity positional-prior control, a direct attention
+head and short-gap guardrails. Frozen manifests contain 144 fit, 36 validation and 48
+sealed test recordings. Existing latents were insufficient as decoder input states;
+strictly excluded student states were cached once per required horizon.
+
+Fit-only preflight passed identity, gradient, frozen-weight, exclusion and crop
+checks. The timing rule fixed 200 epochs without validation selection. Four models
+with 12,288 trainable weights each use three seeds. The calibrated mechanism failed the frozen validation gate (12/27 checks failed). The sealed test and TLP-08 remain NOT RUN. No hyperparameter rescue or second architecture search was conducted.
+
+[Generated report](CONDITIONAL_PREDICTION_REPORT.md) · [Checks](tlp07/verification.csv)
+· [Actual commands and clocks](tlp07/execution.csv) · [Amended protocol](../research/TLP07_AMENDMENT.md).
+
+**Off-host preservation remains blocked pending explicit S3 transfer authorization.** No new upload or endpoint workaround was attempted. The earlier PREDICTIVE prefix has 96 files in the new read-only audit (the earlier report observed 64); it still lacks a completed checksum manifest. The complete prior 390-file payload (plus its checksum manifest) passed local SHA checks. The latest immutable local `final` stage contains 1023 files, 341,832,064 payload bytes at `cache/conditional-preservation/CONDITIONAL-final-80861d5973c1-05eede5b2e`; manifest SHA-256 `05eede5b2e65abc2ca7f78618e530e3f47454b25207395d6a52b84fb8891ada9`. The supported authorization question was issued at session start and remains pending. The final-stage descriptor, when present, includes all new reusable arrays, heads, results and recovery/provenance files; it is not a remote completion marker. All old arrays, weights and new checkpoints remain local. No local evidence was deleted. A remote restoration test cannot be claimed before authorized transfer. The older verified JEPA-f440cf3 snapshot is unchanged.

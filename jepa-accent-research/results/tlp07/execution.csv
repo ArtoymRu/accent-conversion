@@ -1,0 +1,28 @@
+run,command,source_commit,started_utc,elapsed_s,exit_code
+tlp07-artifact-inventory,/workspace/accentflow-venv/bin/python -m src.conditional_inventory,01464755aa2469af11f62602ce838be14080a267,2026-12-15T10:29:09.415602+00:00,5.076380756999242,0.0
+tlp07-cache-verification,/workspace/accentflow-venv/bin/python -m src.conditional_verify,c8b3177eb1b14b4f07eb5c98df2021eb929d6670,2026-12-15T10:04:18.278591+00:00,13.705334111999946,0.0
+tlp07-cohort,/workspace/accentflow-venv/bin/python -m src.conditional_data prepare,0d0ad97805e998025b818584a62863898a9fa7cf,2026-12-15T09:49:08.828351+00:00,9.958957448000092,0.0
+tlp07-control-tests,/workspace/accentflow-venv/bin/python -m unittest test_conditional_controls,b382bc3bbc64d5f439c847a08586d7dbc90d27b0,2026-12-15T09:57:53.144652+00:00,6.89918710100028,0.0
+tlp07-evaluate-validation,/workspace/accentflow-venv/bin/python -m src.conditional_evaluate validation,01464755aa2469af11f62602ce838be14080a267,2026-12-15T10:28:13.491919+00:00,13.846197212999868,0.0
+tlp07-extract-fit,/workspace/accentflow-venv/bin/python -m src.conditional_data fit,bcd0839b90db3347fee6526cf76d4fc2017009be,2026-12-15T09:53:17.886904+00:00,476.945117148,0.0
+tlp07-extract-pilot,/workspace/accentflow-venv/bin/python -m src.conditional_data pilot,1392ea78a156336c9a75326aaa648dddf9e3e523,2026-12-15T09:49:38.986940+00:00,21.396332186999643,0.0
+tlp07-extract-pilot-v2,/workspace/accentflow-venv/bin/python -m src.conditional_data pilot,d22f358a2664814cd4c672ac3987a06d00076db4,2026-12-15T09:51:50.346177+00:00,16.298932266000065,0.0
+tlp07-extract-validation,/workspace/accentflow-venv/bin/python -m src.conditional_data validation,25a2fc3867d99ebee2598919d7e36a6a42c2453d,2026-12-15T10:01:32.700118+00:00,119.87776485500035,0.0
+tlp07-final-tests,/workspace/accentflow-venv/bin/python -m unittest test_entries test_conditional_controls,3380f6f05aeb5a036af7810f9ecf080068eac871,2026-12-15T10:37:42.035896+00:00,3.983186305000345,0.0
+tlp07-final-verification,/workspace/accentflow-venv/bin/python -m src.conditional_verify,01464755aa2469af11f62602ce838be14080a267,2026-12-15T10:28:58.903089+00:00,10.448632726999676,0.0
+tlp07-gradient-timing,/workspace/accentflow-venv/bin/python -m src.conditional_train pilot,775003f10da640268d7ed9a43cb2443c088c4eff,2026-12-15T09:52:40.576113+00:00,8.93964482299998,0.0
+tlp07-literature,/workspace/accentflow-venv/bin/python -m src.conditional_literature,2fc9184def9d6f82e240c7d3d3783d428bc90258,2026-12-15T09:55:28.006368+00:00,1.9987799359996643,0.0
+tlp07-preservation-audit,/workspace/accentflow-venv/bin/python -m src.conditional_preserve audit,44f8836b306154d811e36b7cc36f745098f27b3e,2026-12-15T09:46:45.503135+00:00,2.7263016339998103,0.0
+tlp07-preservation-final-audit,/workspace/accentflow-venv/bin/python -m src.conditional_preserve audit,d6776f67548dcd75579366daf89183f412845766,2026-12-15T10:33:11.212740+00:00,3.211237926000649,0.0
+tlp07-preservation-stage,/workspace/accentflow-venv/bin/python -m src.conditional_preserve stage phase0,20e70e948b239a4ae034885927d4012d81caab10,2026-12-15T09:47:09.371960+00:00,2.048285329999999,0.0
+tlp07-preservation-stage-final,/workspace/accentflow-venv/bin/python -m src.conditional_preserve stage final,80861d5973c1001ef56d9f7de90940ead9f996ed,2026-12-15T10:40:53.289837+00:00,3.4082164799992825,0.0
+tlp07-remote-audit,/workspace/accentflow-venv/bin/python -m src.conditional_remote_audit,847740c20a498dcddaca7b195c997b11346e686f,2026-12-15T10:15:35.183694+00:00,13.158068925999942,0.0
+tlp07-report,/workspace/accentflow-venv/bin/python -m src.conditional_report,f322bcaa89dc41e39f2dd5f230681bf5d7ed7684,2026-12-15T10:32:02.317319+00:00,6.688736061000782,0.0
+tlp07-report-final,/workspace/accentflow-venv/bin/python -m src.conditional_report,b6e774d1eabe99be204effe0039435c2cc2bd4e6,2026-12-15T10:35:43.247605+00:00,4.674969362000411,0.0
+tlp07-report-handoff,/workspace/accentflow-venv/bin/python -m src.conditional_report,80861d5973c1001ef56d9f7de90940ead9f996ed,2026-12-15T14:15:29.822550+00:00,,
+tlp07-report-publish,/workspace/accentflow-venv/bin/python -m src.conditional_report,3380f6f05aeb5a036af7810f9ecf080068eac871,2026-12-15T10:37:46.158620+00:00,3.7362399479998203,0.0
+tlp07-report-stage,/workspace/accentflow-venv/bin/python -m src.conditional_report,80861d5973c1001ef56d9f7de90940ead9f996ed,2026-12-15T10:39:30.611451+00:00,4.785590244000559,0.0
+tlp07-resume-check,/workspace/accentflow-venv/bin/python -m src.conditional_resume_check,ab2de1026f569f0641be477aadddc24895f913d0,2026-12-15T10:14:41.004166+00:00,16.539760217999174,0.0
+tlp07-train,/workspace/accentflow-venv/bin/python -m src.conditional_train train,c8b3177eb1b14b4f07eb5c98df2021eb929d6670,2026-12-15T10:03:44.228478+00:00,1465.114572986,0.0
+tlp07-venue-verification,/workspace/accentflow-venv/bin/python -m src.conditional_literature venues,c36a9b998ff777f710d6d1311b7a5d11450443ab,2026-12-15T09:59:34.060295+00:00,1.0387280129998544,0.0
+tlp07-verification-publish,/workspace/accentflow-venv/bin/python -m src.conditional_verify,3380f6f05aeb5a036af7810f9ecf080068eac871,2026-12-15T10:37:31.498942+00:00,10.468337291000353,0.0

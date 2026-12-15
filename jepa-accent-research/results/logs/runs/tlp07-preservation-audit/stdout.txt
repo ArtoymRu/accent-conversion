@@ -1,0 +1,2 @@
+Verified prior staged files: 390 bytes: 184393620
+Protected token bound: True
