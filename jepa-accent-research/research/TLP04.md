@@ -1,6 +1,6 @@
-# TLP-04 — context availability × horizon (proposed, NOT RUN)
+# TLP-04 — context availability × horizon (frozen before inference)
 
-Gate: TLP-03 negative controls must validate error, velocity and centered cosine.
+Gate passed: TLP-03 corruption controls validated error, velocity and centered cosine. Retrieval reversal exceeded the 5-point margin, rejecting the specified insensitivity criterion.
 Lock exact file list and hashes before inference. Start with the first two test
 prompts per speaker in the existing manifest (24 utterances, 12 speakers); this
 is development evidence on previously inspected speakers. No trained heads.
@@ -32,5 +32,4 @@ left-only minus right-only at each horizon. Outcomes: normalized error, velocity
 and centered sequence cosine, pending TLP-03. Report all paired speaker effects,
 cluster intervals and horizon interactions; no test-driven selection. Pilot two
 recordings, extrapolate actual wall time, stop at 30 minutes and preserve partials.
-No new training, no five-encoder sweep. Exact protocol/config freeze required
-before running; this document is a proposal, not an executed preregistration.
+No new training, no five-encoder sweep. Exact manifest and configuration are now frozen in configs/tlp04.json before inference. Baseline means/normalization are derived from student visible FFNs, matching TLP-01. The all-retained sham checks preprocessing identity; full-context horizon 8 will additionally be compared with the older exported forward within tolerance 1e-4. Hidden-sample substitution is checked for every condition. Stop on any exclusion failure. No decisions are tuned on the upcoming effects.

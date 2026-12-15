@@ -1,0 +1,26 @@
+{
+  "manifest_sha256": "5dcf9d46414037647312c53efac667c4fd7839438c59a77f8007aa4a4c1ce391",
+  "horizons": [
+    4,
+    8,
+    16
+  ],
+  "conditions": [
+    "full",
+    "bilateral",
+    "left",
+    "right"
+  ],
+  "budget_s": 1800,
+  "seeds": [
+    17
+  ],
+  "position": "central",
+  "visible_tokens_nonfull": 32,
+  "primary_metrics": [
+    "nmse",
+    "velocity",
+    "center_cosine"
+  ],
+  "source": "original pretrained predictor and EMA; no fitting"
+}
