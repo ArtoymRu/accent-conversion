@@ -52,7 +52,7 @@ not improve structurally blind interiors under the predefined practical margins.
 The direct head was worse, but the unchanged near-zero original predictor was
 already better than it. Do not call this evidence of a useful retained mechanism.
 
-Stop the present formulation. Keep the48 fresh recordings sealed. Do not run TLP-08,
+Stop the present formulation. Keep the 48 fresh recordings sealed. Do not run TLP-08,
 probe searches or a two-source implementation to manufacture a positive result.
 The [conditional protocol](research/TLP08_CONDITIONAL.md) records the necessary
 readout and matched-context prerequisites; current six-speaker validation cannot

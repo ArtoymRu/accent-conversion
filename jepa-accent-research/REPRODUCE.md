@@ -246,7 +246,7 @@ future proposal, NOT RUN. No source instructions permit waveform claims here.
 
 The original research/TLP06_NEXT.md is preserved; use the separately committed
 research/TLP07_AMENDMENT.md and configs/tlp07{,_training}.json for this session.
-The manifest fixes144 fit,36 validation and48 sealed test recordings. Data/model
+The manifest fixes 144 fit, 36 validation and 48 sealed test recordings. Data/model
 revisions, extraction source/config/preprocessing/package hashes and per-cache
 checksums are recorded in results/tlp07. No previous LibriSpeech external test is
 used for fitting or selection.
@@ -266,7 +266,7 @@ python -m src.conditional_train train
 
 The training command resumes matching atomic heads, optimizer state, RNG and
 completed epochs. It does not refit complete checkpoints. Validation cannot be
-scored unless all12 fits finish the same locked200 epochs. Commands that generate
+scored unless all 12 fits finish the same locked 200 epochs. Commands that generate
 or change experimental outputs must be invoked through src.record in a clean
 committed source tree, with a fresh run name. The exact original commands/source
 revisions and wall times are in results/tlp07/execution.csv and recorder logs.

@@ -309,8 +309,10 @@ def build():
         "configs/tlp07.json", "^tlp07-(cohort|extract|gradient|cache|control)", "results/tlp07/verification.csv", "Deterministic cache and exclusion checks",
         "Reuse cached student states and clean targets; keep test sealed until gate")
     preservation_done = (conditional/"snapshot_verified.txt").exists()
+    if preservation_done and (conditional/"snapshot_final.txt").exists():
+        preservation_done = json.load(open(conditional/"snapshot_verified.txt"))["manifest_sha256"] == json.load(open(conditional/"snapshot_final.txt"))["manifest_sha256"]
     add("PRESERVE-02", "RECOVERY-01", "Can all reusable evidence be restored independently?",
-        "COMPLETED" if preservation_done else "BLOCKED", ["jepa"], "results/tlp07/snapshot_phase0.txt",
+        "COMPLETED" if preservation_done else "BLOCKED", ["jepa"], "results/tlp07/snapshot_phase0.txt|results/tlp07/snapshot_final.txt",
         "^tlp07-preservation", "results/tlp07/snapshot_verified.txt" if preservation_done else "results/tlp07/preservation_inventory.csv",
         "Remote restoration verified" if preservation_done else "Local hashes verified; remote transfer awaiting explicit authorization",
         "Keep immutable old snapshot unchanged")

@@ -104,7 +104,7 @@ def transfer(plan_path):
         api.download_bucket_files(bucket,files=files,raise_on_missing_files=True)
         for row in group:assert digest(restore/row['path'])==row['sha256']
         print('Restored SHA-verified',min(start+16,len(rows)),'/',len(rows),flush=True)
-    complete=dict(bucket=bucket,prefix=prefix,manifest_sha256=plan['manifest_sha256'],files=len(rows),bytes=sum(r['bytes'] for r in rows),roundtrip_verified=True,restoration_test=str(restore),source_commit=plan['source_commit'])
+    complete=dict(bucket=bucket,prefix=prefix,stage_label=prefix.split('-')[1],manifest_sha256=plan['manifest_sha256'],files=len(rows),bytes=sum(r['bytes'] for r in rows),roundtrip_verified=True,restoration_test=str(restore),source_commit=plan['source_commit'])
     atomic_text(directory/'COMPLETE.txt',json.dumps(complete,indent=2)+'\n');api.batch_bucket_files(bucket,add=[(directory/'COMPLETE.txt',prefix+'COMPLETE.txt')])
     atomic_text(R/'snapshot_verified.txt',json.dumps(complete,indent=2)+'\n');print(json.dumps(complete))
 

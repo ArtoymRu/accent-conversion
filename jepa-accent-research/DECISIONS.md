@@ -61,18 +61,18 @@ The original next-session protocol was retained and a separate pre-fit amendment
 added an expanded disjoint cohort, a full-capacity positional prior, a direct-head
 falsifier, short-gap guardrails and sealed new recordings. Fit-only preflight passed
 gradient, identity, exclusion, frozen-weight and crop checks; runtime selected the
-fixed200-epoch schedule. Twelve12,288-parameter fits completed without a rescue.
+fixed 200-epoch schedule. Twelve 12,288-parameter fits completed without a rescue.
 
-Correct conditioning failed12/27 checks. Every seed missed practical inner-error
+Correct conditioning failed 12/27 checks. Every seed missed practical inner-error
 gains over Original/prior/shuffled and the velocity gain. Pooled blind-inner NMSE
-was1.000064 versus0.999873 Original; velocity0.002101; variance ratio0.000131.
+was 1.000064 versus 0.999873 Original; velocity 0.002101; variance ratio 0.000131.
 Beating boundary interpolation and the direct head cannot rescue this failure.
 The unchanged original also beats the direct head and is near the unit NMSE of a
 zero predictor, so this comparison is not useful learned-context evidence.
 
 Short gaps were protected, but the main inaccessible-interior objective failed.
 Independent numerical checks passed; no implementation defect justified another
-optimizer/architecture attempt. Stop this method branch. The48 sealed test clips,
+optimizer/architecture attempt. Stop this method branch. The 48 sealed test clips,
 TLP-08 readouts/interventions and the two-source model are NOT RUN. This rejects
 advancing one fixed formulation, not all predictive conditioning or the long-term
 translation objective. No attribute-control or novelty claim is supported.
