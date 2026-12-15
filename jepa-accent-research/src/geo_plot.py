@@ -93,6 +93,8 @@ def layers(a):
             )
         ax.set(xlim=(-0.2, 12.2), xticks=range(0, 13, 2))
         ax.set_ylim(0, 1.05 if i < 2 else None)
+        if i == 3:
+            ax.set_yticks(np.arange(0, 0.101, 0.02))
         ax.set_title("abcd"[i] + "   " + t, loc="left")
         ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
         if i >= 2:
@@ -144,9 +146,9 @@ def spectra(a):
             b.text(k, t.hi + 1.4, f"{t.value:.0f}", ha="center", fontsize=8)
         ax.set(
             xlabel="Eigenvalue index",
-            ylim=(1e-5, 1),
-            xticks=[1, 4, 16, 64, 128],
-            xticklabels=["1", "4", "16", "64", "128"],
+            ylim=(1e-6, 1),
+            xticks=[1, 4, 16, 128],
+            xticklabels=["1", "4", "16", "128"],
         )
         b.set(
             ylim=(
@@ -267,7 +269,7 @@ def info():
             ax.text(
                 0.43,
                 -4,
-                "Same width in A–D",
+                "A–D each use 768",
                 ha="center",
                 va="center",
                 fontsize=7.6,
