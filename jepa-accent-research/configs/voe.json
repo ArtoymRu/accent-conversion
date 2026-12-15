@@ -1,0 +1,10 @@
+{
+  "seed": 2719, "bootstrap": 5000,
+  "pilot": [["ABA","YBAA"],["LXC","NCC"],["BWC","ASI"],["SKA","SVBI"]],
+  "held": [["HKK","YKWK"],["HJK","YDCK"],["EBVS","ERMS"],["MBMPS","NJS"],["TXHC","HQTV"],["RRBI","TLV"],["ZHAA","PNV"],["TNI","THV"]],
+  "texts": {"pilot":3, "held":6},
+  "length":8, "per_side":16, "guard":3, "near":4, "canvas":74,
+  "max_duration_ratio":1.30, "max_triphone_ratio":1.4, "max_phase_gap":0.08,
+  "min_phone_matches":7, "min_delta":0.03, "min_accuracy":0.65, "max_matched":0.98,
+  "min_advantage":0.05, "min_guard_delta":0.015
+}
