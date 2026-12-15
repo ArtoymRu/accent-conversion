@@ -40,6 +40,8 @@ def verify():
                 with torch.no_grad():
                     base=torch.from_numpy(a['base'])[None];pred=decoder(base,torch.ones(base.shape[:2],dtype=torch.bool))[0,12:12+int(length)].numpy()
                 np.testing.assert_allclose(pred,a['original'],atol=1e-5,rtol=0)
+    for identifier in set(h for h,length in lookup if length==8):
+        if (identifier,32) in lookup:np.testing.assert_array_equal(lookup[(identifier,8)]['target'],lookup[(identifier,32)]['target'][12:20])
     gate=json.load(open(R/'validation_gate.txt')) if (R/'validation_gate.txt').exists() else None
     if not gate or not gate['passed']:
         assert not (R/'cache_test.csv').exists() and not (R/'test_individual.csv.gz').exists()
@@ -81,7 +83,23 @@ def verify():
             q=raw[(raw.seed==row.seed)&(raw.horizon==row.horizon)&(raw.region==row.region)];a=q[q.method=='correct'].set_index(['speaker','sha256']);b=q[q.method==row.baseline].set_index(['speaker','sha256'])
             values=(a[row.metric]-b[row.metric]).groupby('speaker').mean().to_numpy();rng=np.random.default_rng(1707);boot=values[rng.integers(0,len(values),size=(2000,len(values)))].mean(1)
             lo,hi=np.quantile(boot,[.025,.975]);np.testing.assert_allclose([values.mean(),lo,hi],[row.mean,row.low,row.high],atol=1e-12)
-        gatechecks=pd.read_csv(R/(role+'_gate_checks.csv'));info=json.load(open(R/(role+'_gate.txt')));assert bool(gatechecks.passed.all())==info['passed']
+        gatechecks=pd.read_csv(R/(role+'_gate_checks.csv'));info=json.load(open(R/(role+'_gate.txt')))
+        for row in gatechecks.itertuples():
+            criterion=row.criterion;q=effects[effects.seed==row.seed]
+            if criterion.startswith('inner_nmse_vs_'):
+                baseline=criterion[len('inner_nmse_vs_'):];v=q[(q.horizon==32)&(q.region=='inner')&(q.baseline==baseline)&(q.metric=='nmse')].iloc[0];expected=v['mean']<-.05 and v.high<0
+            elif criterion=='inner_velocity_gain':
+                v=q[(q.horizon==32)&(q.region=='inner')&(q.baseline=='Original')&(q.metric=='velocity')].iloc[0];expected=v['mean']>.05
+            elif criterion.startswith('whole_long_guard_'):
+                baseline=criterion[len('whole_long_guard_'):];v=q[(q.horizon==32)&(q.region=='whole')&(q.baseline==baseline)&(q.metric=='nmse')].iloc[0];expected=v['mean']<=.02
+            elif criterion=='short_guard':
+                v=q[(q.horizon==8)&(q.region=='whole')&(q.baseline=='Original')&(q.metric=='nmse')].iloc[0];expected=v['mean']<=.02 and v.high<=.02
+            elif criterion=='decoder_retention_vs_direct':
+                v=q[(q.horizon==32)&(q.region=='inner')&(q.baseline=='direct')&(q.metric=='nmse')].iloc[0];expected=v['mean']<-.02 and v.high<0
+            else:raise AssertionError('Unknown gate criterion')
+            assert bool(expected)==row.passed
+            np.testing.assert_allclose([v['mean'],v.low,v.high],[row.mean,row.low,row.high],atol=1e-12)
+        assert bool(gatechecks.passed.all())==info['passed']
         checks.append(dict(check=role+' raw tensor errors/velocities and all paired speaker-bootstrap effects recomputed independently',passed=True))
     pd.DataFrame(checks).to_csv(R/'verification.csv',index=False);print(pd.DataFrame(checks).to_string(index=False))
 
