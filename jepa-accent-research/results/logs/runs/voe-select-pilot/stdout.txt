@@ -1,0 +1,15 @@
+complete texts 4 of 69
+pair  text    utterance  phones  agreement  phase_gap  duration_ratio  tri_ratio
+  p1     0 arctic_a0003  T AY M          8      0.070           1.217      1.026
+  p1     1 arctic_a0063  IH T W          7      0.022           1.234      1.174
+  p1     2 arctic_a0010  N W AH          8      0.034           1.227      1.381
+  p2     0 arctic_a0003  T AY M          8      0.028           1.129      1.024
+  p2     1 arctic_a0063  S AH M          8      0.039           1.077      1.036
+  p2     2 arctic_a0010 NG AH S          7      0.026           1.105      1.086
+  p3     0 arctic_a0003  T AY M          8      0.042           1.246      1.179
+  p3     1 arctic_a0063  M AE N          7      0.027           1.137      1.000
+  p3     2 arctic_a0010  N W AH          7      0.041           1.234      1.125
+  p4     0 arctic_a0003 EH N SH          8      0.007           1.070      1.083
+  p4     1 arctic_a0063  Z AH M          8      0.011           1.179      1.182
+  p4     2 arctic_a0010  IH N W          8      0.077           1.185      1.222
+verified files 24

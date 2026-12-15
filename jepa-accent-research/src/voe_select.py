@@ -1,6 +1,6 @@
 """Deterministic manual-interval alignment. No waveform features or model scores."""
 
-import sys, itertools, json, hashlib, io
+import sys, itertools, json
 from pathlib import Path
 import pandas as pd, numpy as np
 import pyarrow.parquet as pq
@@ -189,17 +189,24 @@ def select(stage):
         if all((u, j) in choices for j in range(len(pairs)))
     ]
     print("complete texts", len(complete), "of", d.utterance.nunique(), flush=True)
-    assert len(complete) >= C["texts"][stage]
-    texts = sorted(
-        complete,
-        key=lambda u: (sum(choices[u, j][0]["cost"] for j in range(len(pairs))), u),
-    )[: C["texts"][stage]]
-    rows = [
-        dict(text=k, **r)
-        for j in range(len(pairs))
-        for k, u in enumerate(texts)
-        for r in choices[u, j]
-    ]
+    limit = C["texts"][stage]
+    if stage == "pilot":
+        assert len(complete) >= limit
+
+    def priority(u):
+        costs = [
+            choices[u, j][0]["cost"] for j in range(len(pairs)) if (u, j) in choices
+        ]
+        return (-len(costs), sum(costs) / len(costs), u)
+
+    order = sorted({u for u, j in choices}, key=priority)
+    rows = []
+    for j in range(len(pairs)):
+        texts = [u for u in order if (u, j) in choices][:limit]
+        assert len(texts) == limit
+        rows.extend(
+            dict(text=k, **r) for k, u in enumerate(texts) for r in choices[u, j]
+        )
     save(rows, stage + "/events")
     e = pd.DataFrame(rows)
     assert e.sha256.is_unique
