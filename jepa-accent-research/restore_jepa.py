@@ -75,6 +75,7 @@ def restore(api, output, mode):
         for k, v in index.items()
         if mode == "all"
         or k in COMPACT
+        or (mode == "predictor" and (k.startswith("snapshots/jepa/") or k.startswith("pretraining/")))
         or k.startswith("records/")
         or (mode == "cache" and k.startswith("cache/"))
     }
@@ -85,7 +86,7 @@ def restore(api, output, mode):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--mode", choices=["compact", "cache", "all"], default="compact"
+        "--mode", choices=["compact", "cache", "predictor", "all"], default="compact"
     )
     parser.add_argument("--out", default="JEPA-f440cf3")
     args = parser.parse_args()
