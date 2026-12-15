@@ -83,7 +83,10 @@ The [original extension run](logs/runs/extended-mappings-jepa/stderr.txt) stoppe
     for stage in ["extended", "scale"]:
         d = OUT / stage
         if not (d / "verification.csv.gz").exists():
-            text += f"\n## {stage.title()}\n\nVerified analysis — NOT RUN.\n"
+            if stage == "scale":
+                text += "\n## Scale\n\nFull-panel per-encoder JEPA and HuBERT experiments completed; see [per-model records](pause.md). The five-encoder comparative analysis is incomplete and paused.\n"
+            else:
+                text += f"\n## {stage.title()}\n\nVerified comparative analysis — NOT RUN.\n"
             continue
         m = pd.read_csv(d / "model_comparison.csv").set_index("model")
         t = (
