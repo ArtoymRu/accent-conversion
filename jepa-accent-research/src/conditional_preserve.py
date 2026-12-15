@@ -1,5 +1,5 @@
 """Audit local evidence and stage/transfer immutable private snapshots safely."""
-import argparse,datetime,hashlib,importlib.metadata,json,os,subprocess,tempfile,time
+import argparse,datetime,hashlib,importlib.metadata,json,os,subprocess,tempfile,time,shutil
 from pathlib import Path
 import pandas as pd
 
@@ -49,6 +49,11 @@ def stage(label):
     text=''.join(row['sha256']+'  '+row['path']+'\n' for row in rows)
     pin=hashlib.sha256(text.encode()).hexdigest();prefix='CONDITIONAL-'+label+'-'+source[:12]+'-'+pin[:10]+'/'
     directory=Path('cache/conditional-preservation')/prefix.rstrip('/');directory.mkdir(parents=True,exist_ok=True)
+    for row in rows:
+        dest=directory/'payload'/row['path'];dest.parent.mkdir(parents=True,exist_ok=True)
+        if dest.exists():assert digest(dest)==row['sha256']
+        else:
+            temp=dest.with_name(dest.name+'.part');shutil.copyfile(row['path'],temp);assert digest(temp)==row['sha256'];temp.replace(dest)
     plan=dict(bucket=BUCKET,prefix=prefix,source_commit=source,manifest_sha256=pin,files=rows,stage_directory=str(directory))
     atomic_text(directory/'SHA256SUMS',text);atomic_text(directory/'plan.json',json.dumps(plan,indent=2)+'\n')
     pd.DataFrame(rows).to_csv(R/('snapshot_'+label+'_files.csv'),index=False)
@@ -61,15 +66,16 @@ def transfer(plan_path):
     plan=json.loads(Path(plan_path).read_text());api=HfApi(token=os.environ['HF_TOKEN']);bucket=plan['bucket'];prefix=plan['prefix']
     assert api.bucket_info(bucket).private
     rows=plan['files']
-    for row in rows:assert digest(row['path'])==row['sha256']
-    directory=Path(plan['stage_directory']);manifest=directory/'SHA256SUMS';assert digest(manifest)==plan['manifest_sha256']
+    directory=Path(plan['stage_directory'])
+    for row in rows:assert digest(directory/'payload'/row['path'])==row['sha256']
+    manifest=directory/'SHA256SUMS';assert digest(manifest)==plan['manifest_sha256']
     rows=rows+[dict(path='SHA256SUMS',bytes=manifest.stat().st_size,sha256=digest(manifest))]
     remote={x.path:x for x in api.list_bucket_tree(bucket,prefix=prefix,recursive=True) if x.type=='file'}
     for start in range(0,len(rows),16):
         group=rows[start:start+16];missing=[]
         with tempfile.TemporaryDirectory(dir='/workspace/scratch') as tmp:
             for i,row in enumerate(group):
-                name=prefix+row['path'];local=manifest if row['path']=='SHA256SUMS' else Path(row['path'])
+                name=prefix+row['path'];local=manifest if row['path']=='SHA256SUMS' else directory/'payload'/row['path']
                 if name in remote:
                     assert remote[name].size==row['bytes']
                     dest=Path(tmp)/str(i);api.download_bucket_files(bucket,files=[(name,dest)],raise_on_missing_files=True);assert digest(dest)==row['sha256']
