@@ -1,0 +1,8 @@
+{
+  "shard_bytes": 350452636,
+  "shard_sha256": "7113aa4c3cf963fb54697145719a7725f984c8836d1c494a554cbb9f1a017df0",
+  "selected": 64,
+  "speakers": 8,
+  "license": "CC BY 4.0",
+  "revision": "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1"
+}
