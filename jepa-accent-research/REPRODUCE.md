@@ -241,3 +241,74 @@ The verifier reads private tensors plus public tables; it is not new inference.
 The external test and parameter-free seeding both failed their locked gates. Do
 not change locks or tune a second external condition during replay. TLP-07 is a
 future proposal, NOT RUN. No source instructions permit waveform claims here.
+
+## TLP-07 calibrated conditioning
+
+The original research/TLP06_NEXT.md is preserved; use the separately committed
+research/TLP07_AMENDMENT.md and configs/tlp07{,_training}.json for this session.
+The manifest fixes144 fit,36 validation and48 sealed test recordings. Data/model
+revisions, extraction source/config/preprocessing/package hashes and per-cache
+checksums are recorded in results/tlp07. No previous LibriSpeech external test is
+used for fitting or selection.
+
+First inspect running processes and checkpoint files; never launch a duplicate
+training process. The matching Python environment is recorded in
+results/tlp07/dependency_versions.txt. Preserve existing files before any replay.
+Do not alter package/config/source hashes to force an old cache to match.
+
+```bash
+export HF_HOME=/workspace/hf-cache HF_XET_CACHE=/workspace/hf-cache/xet
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 MPLCONFIGDIR=/tmp/jepa-mpl
+python -m src.conditional_preserve audit
+python -m src.conditional_verify
+python -m src.conditional_train train
+```
+
+The training command resumes matching atomic heads, optimizer state, RNG and
+completed epochs. It does not refit complete checkpoints. Validation cannot be
+scored unless all12 fits finish the same locked200 epochs. Commands that generate
+or change experimental outputs must be invoked through src.record in a clean
+committed source tree, with a fresh run name. The exact original commands/source
+revisions and wall times are in results/tlp07/execution.csv and recorder logs.
+
+```bash
+python -m src.record tlp07-replay-validation python -m src.conditional_evaluate validation
+python -m src.record tlp07-replay-check python -m src.conditional_verify
+python -m src.conditional_inventory
+python -m src.conditional_report
+python -m src.registry
+```
+
+Use these only in a replay checkout, preserving original numerical tables. Cached
+predictions avoid repeated decoder inference. The evaluator applies the fixed
+per-seed practical margins and speaker intervals; it never selects a best seed,
+epoch or threshold. Test extraction/evaluation refuses a failed validation gate.
+TLP-08 and the two-source hypothesis are conditional on the gate and valid readouts.
+
+If latent caches are missing, use existing authorized raw Parquet partitions and
+the JEPA-only snapshot restoration/pinned upstream decoder arrangement documented
+above. Run conditional_data fit/validation through src.record; never run prepare
+again over a different manifest without a new experiment/protocol. Test caches are
+not necessary when the validation gate fails. New feature inputs use strictly
+erased audio and original positions, with crop/full and hidden-sample checks.
+
+### Conditional artifact preservation
+
+The phase0 staging descriptor and file list are in results/tlp07/snapshot_phase0.txt
+and snapshot_phase0_files.csv. Staged payloads are immutable copies, independent of
+subsequent source/checkpoint changes. Old verified and partial remote prefixes are
+never overwritten. The signed S3 transfer destination requires explicit user
+approval; do not retry, use another endpoint or change bucket privacy without it.
+
+After authorization and an applied network grant, the supported helper is
+`python -m src.conditional_preserve transfer /path/to/immutable/plan.json`.
+It checks pre-existing remote bytes before skipping them, uploads missing files,
+verifies remote sizes, restores every file into a separate directory and verifies
+SHA-256 before publishing COMPLETE. Failed/incomplete stages remain resumable.
+The final stage also includes new latent arrays, all lightweight head/optimizer
+checkpoints, splits, configs, dependency records, raw results and run provenance.
+
+Only a descriptor at results/tlp07/snapshot_verified.txt authorizes restoration:
+`python restore_conditional.py --out cache/restored-conditional`.
+The helper refuses absent/unverified snapshots; local staging is not off-host
+preservation. Never delete the source cache before verified remote preservation.
