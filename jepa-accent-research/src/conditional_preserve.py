@@ -40,6 +40,8 @@ def stage(label):
         paths.update(p for p in Path(folder).glob('*') if p.is_file() and p.suffix in ['.py','.json','.lock','.md'])
     for folder in ['cache/tlp07','results/tlp07']:
         paths.update(p for p in Path(folder).rglob('*') if p.is_file() and p.suffix in ['.npz','.pt','.csv','.txt','.json','.gz'])
+    for run in Path('results/logs/runs').glob('tlp07-*'):
+        paths.update(p for p in run.glob('*') if p.is_file() and p.suffix in ['.json','.txt'])
     paths.update(Path(p) for p in ['requirements.txt','speech.txt','research.txt','EXPERIMENT_REGISTRY.csv','REPRODUCE.md','RESUME.md','SOURCES.md'])
     paths=sorted(paths);rows=[]
     for p in paths:
