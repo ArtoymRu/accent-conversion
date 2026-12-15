@@ -1,0 +1,63 @@
+jepa 0
+jepa 1
+jepa 2
+jepa 3
+jepa 4
+jepa 5
+jepa 6
+jepa 7
+jepa 8
+jepa 9
+jepa 10
+jepa 11
+jepa 12
+hubert 0
+hubert 1
+hubert 2
+hubert 3
+hubert 4
+hubert 5
+hubert 6
+hubert 7
+hubert 8
+hubert 9
+hubert 10
+hubert 11
+hubert 12
+wavlm 0
+wavlm 1
+wavlm 2
+wavlm 3
+wavlm 4
+wavlm 5
+wavlm 6
+wavlm 7
+wavlm 8
+wavlm 9
+wavlm 10
+wavlm 11
+wavlm 12
+data2vec 0
+data2vec 1
+data2vec 2
+data2vec 3
+data2vec 4
+data2vec 5
+data2vec 6
+data2vec 7
+data2vec 8
+data2vec 9
+data2vec 10
+data2vec 11
+data2vec 12
+metric    mode     value        lo        hi
+excess   drop1 -0.018122 -0.021906 -0.013203
+excess   drop5 -0.019445 -0.023084 -0.015031
+excess    full -0.020028 -0.023859 -0.016141
+excess      l2 -0.019278 -0.023143 -0.015208
+excess      pc -0.019755 -0.023228 -0.016022
+excess     pre -0.012819 -0.017828 -0.007510
+excess project -0.018596 -0.022337 -0.013832
+excess     s16 -0.026356 -0.031895 -0.020771
+excess     s64 -0.020361 -0.023829 -0.017425
+excess   white -0.022346 -0.029104 -0.015117

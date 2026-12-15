@@ -1,0 +1,27 @@
+jepa 6 full
+jepa 6 pre
+jepa 12 full
+jepa 12 pre
+hubert 6 full
+hubert 6 pre
+hubert 12 full
+hubert 12 pre
+wavlm 6 full
+wavlm 6 pre
+wavlm 12 full
+wavlm 12 pre
+data2vec 6 full
+data2vec 6 pre
+data2vec 12 full
+data2vec 12 pre
+metric    task  layer mode     value        lo       hi local
+excess      l1     12 full  0.066667 -0.208333 0.358542     D
+excess      l1     12  pre  0.066667 -0.208333 0.358542     D
+excess      l1     12 full  0.133333 -0.175000 0.433333   MAD
+excess      l1     12  pre  0.133333 -0.175000 0.433333   MAD
+excess   phone     12 full  0.051329  0.018701 0.083573     D
+excess   phone     12  pre  0.051329  0.018701 0.083573     D
+excess speaker     12 full -0.033333 -0.238912 0.153750     D
+excess speaker     12  pre -0.033333 -0.238912 0.153750     D
+excess speaker     12 full  0.059259 -0.119444 0.235185   MAD
+excess speaker     12  pre  0.059259 -0.119444 0.235185   MAD

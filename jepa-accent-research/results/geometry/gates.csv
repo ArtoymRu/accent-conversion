@@ -1,0 +1,4 @@
+task,excess,lo,hi,size,ci,peers,controls,passed,floor
+geometry,-0.0200275674949519,-0.0238589799824227,-0.0161414347303487,False,False,False,False,False,
+phone,0.0513293760989419,0.018700833084537,0.0835734195261155,False,True,False,False,False,True
+speaker,-0.0333333333333333,-0.2389120370370371,0.1537499999999993,False,False,False,False,False,True

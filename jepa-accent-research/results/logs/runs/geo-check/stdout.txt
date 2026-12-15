@@ -1,0 +1,5 @@
+Verified grid, labels/counts, pair aggregation, L1 predictions, energy identities and ranks
+    task    excess        lo        hi  size    ci  peers  controls  passed floor
+geometry -0.020028 -0.023859 -0.016141 False False  False     False   False   NaN
+   phone  0.051329  0.018701  0.083573 False  True  False     False   False  True
+ speaker -0.033333 -0.238912  0.153750 False False  False     False   False  True
