@@ -77,7 +77,11 @@ def verify():
             if row.region=='boundary' and row.horizon>22:keep[11:-11]=False
             nmse=np.linalg.norm(h[keep]-t[keep])**2/np.linalg.norm(t[keep])**2
             adjacent=keep[1:]&keep[:-1];a=np.diff(h,axis=0)[adjacent].ravel();b=np.diff(t,axis=0)[adjacent].ravel();den=np.linalg.norm(a)*np.linalg.norm(b);velocity=np.dot(a,b)/den if den>1e-12 else 0.
-            np.testing.assert_allclose([nmse,velocity],[row.nmse,row.velocity],atol=1e-10,rtol=1e-10)
+            hc=h[keep]-h[keep].mean(0);tc=t[keep]-t[keep].mean(0)
+            centered_den=np.linalg.norm(hc)*np.linalg.norm(tc)
+            centered=float(np.vdot(hc,tc)/centered_den) if centered_den>1e-12 else 0.
+            variance=np.linalg.norm(hc)**2/np.linalg.norm(tc)**2
+            np.testing.assert_allclose([nmse,velocity,centered,variance],[row.nmse,row.velocity,row.center_cosine,row.variance],atol=1e-10,rtol=1e-10)
         effects=pd.read_csv(R/(role+'_effects.csv'))
         for row in effects.itertuples():
             q=raw[(raw.seed==row.seed)&(raw.horizon==row.horizon)&(raw.region==row.region)];a=q[q.method=='correct'].set_index(['speaker','sha256']);b=q[q.method==row.baseline].set_index(['speaker','sha256'])
@@ -100,7 +104,7 @@ def verify():
             assert bool(expected)==row.passed
             np.testing.assert_allclose([v['mean'],v.low,v.high],[row.mean,row.low,row.high],atol=1e-12)
         assert bool(gatechecks.passed.all())==info['passed']
-        checks.append(dict(check=role+' raw tensor errors/velocities and all paired speaker-bootstrap effects recomputed independently',passed=True))
+        checks.append(dict(check=role+' raw tensor errors/velocity/centered-cosine/variance and all paired speaker-bootstrap effects recomputed independently',passed=True))
     pd.DataFrame(checks).to_csv(R/'verification.csv',index=False);print(pd.DataFrame(checks).to_string(index=False))
 
 
