@@ -105,6 +105,7 @@ New experimental computation: zero completed data evaluations or model forwards.
 Dependency installation and development are infrastructure time, not experiment
 time. Recovery failures and engineering checks have separate recorder logs; do not
 infer an exact total session duration from the earlier historical experiment ledger.
+Recorded recovery retry: 0.52 s (failed); synthetic implementation checks: 7.28 s (passed); bounded journal regeneration: 0.05 s (passed). The journal preservation regression test passed. These are engineering checks, not speech experiments.
 No scientific figures were generated because no new numerical results exist.
 No private features were created or uploaded. The historical snapshot is unchanged.
 
