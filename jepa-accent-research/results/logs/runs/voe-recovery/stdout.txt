@@ -1,0 +1,11 @@
+INV verified 414 bytes 2471083781
+Earlier private objects missing at original paths 776 of 776
+Missing including recovered copies 680
+jepa 48 sparse ['rows', 'frames']
+hubert 48 sparse ['rows', 'frames']
+data2vec 48 sparse ['rows', 'frames']
+wavlm 48 sparse ['rows', 'frames']
+private remote inventory Counter({'JEPA-f440cf3': 794, 'PREDICTIVE-01ba54851e83': 96, 'HF-START.md': 1, 'restore_jepa.py': 1})
+completion objects ['JEPA-f440cf3/SHA256SUMS']
+partial entries matching names/sizes 96
+JEPA remote manifest verified b7074b8f1b3659663ce2d87248fffc3469a2190b62ece8e86bf8d29bd4364dcb
