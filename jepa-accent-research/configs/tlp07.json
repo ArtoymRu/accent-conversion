@@ -1,0 +1,32 @@
+{
+  "dataset_revision": "b7261545bc4e4a02910e9c85c659eb866e00db7a",
+  "manifest_sha256": "a2ac2525da6c14bc80bd2e238f255312be09d336d3e640fbad7b3fa2979a5a5d",
+  "horizons": [
+    8,
+    32
+  ],
+  "rank": 8,
+  "width": 768,
+  "seeds": [
+    17,
+    31,
+    47
+  ],
+  "lr": 0.0001,
+  "weight_decay": 0.001,
+  "query_penalty": 0.001,
+  "batch": 12,
+  "proposed_epochs": 200,
+  "fit_budget_s": 3600,
+  "pilot_only_fit": true,
+  "bootstrap_seed": 1707,
+  "bootstrap_draws": 2000,
+  "preprocessing": "raw exclusion before all normalization, RF400 stride320, overlap neighbor exclusion, full original indices, crop L+24",
+  "checkpoint": {
+    "repo": "labhamlet/speech-jepa-base",
+    "revision": "11d06c8e2193c390d4cbef888a56383c12796036",
+    "license": "BSD-3-Clause",
+    "sha256": "6d9b5b745b2b8fca42ee16d9993facad89be9baf784224671b0839638ae4a4aa"
+  },
+  "extras": "c190d248e768bbaee4a53fb61bfffcbc86af49ba6ed7ca911c178a8b4d377309"
+}
