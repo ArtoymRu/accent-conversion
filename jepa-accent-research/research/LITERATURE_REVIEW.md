@@ -45,3 +45,41 @@ Primary texts checked alongside the [source audit](JEPA_ARCHITECTURE_AUDIT.md). 
 | [Le et al., Voicebox](https://arxiv.org/abs/2306.15687), NeurIPS 2023 | Large multilingual conditional flow matching for text-guided speech infilling, tested on synthesis and editing. | Contextual speech infilling and cross-lingual conditioning are established. Our no-text latent diagnostic cannot claim synthesis or translation. |
 
 The strongest opening in this bounded set is an evaluation of the released predictor's sensitivity to unavailable acoustics, target contextualization and content-matched controls. The task itself and the component architectures have direct precedents. A claim of priority or a causal JEPA effect remains unsupported.
+
+## Predictive mechanism continuation — verified metadata and boundaries
+
+[Capture records](../results/literature/paper_metadata.txt) contain identifiers,
+authors, arXiv submission dates and abstracts retrieved through Hugging Face's
+paper index. Author repository READMEs and PMLR source records are preserved
+beside them, with URLs and Git commits. An arXiv submission date is not a venue
+publication date. A failed lookup is retained, never treated as a missing paper.
+
+| Work and verified identifier | Bibliography/status checked this round | Relevance and novelty threat |
+|---|---|---|
+| Baevski, Hsu, Xu, Babu, Gu & Auli, *data2vec: A General Framework for Self-supervised Learning in Speech, Vision and Language*, arXiv:2202.03555 | Submitted 2022-02-07; ICML 2022, PMLR 162, source record baevski22a and author list checked | Contextual teacher prediction is established. Our target's dependence on the full recording is a measurement confound, not a new learning principle. |
+| Baevski, Babu, Hsu & Auli, *Efficient Self-supervised Learning with Contextualized Target Representations for Vision, Speech and Language*, arXiv:2212.07525 | Submitted 2022-12-14; ICML 2023, PMLR 202:1416–1429, source record baevski23a and official fairseq README checked | Closest architectural precedent: visible tokens, convolutional decoder and contextual targets. No novelty in reusing that mechanism. |
+| Qian, Zhang, Gao, Ni, Lai, Cox, Hasegawa-Johnson & Chang, *ContentVec: An Improved Self-Supervised Speech Representation by Disentangling Speakers*, arXiv:2204.09224 | Submitted 2022-04-20; ICML 2022, PMLR 162:18003–18017, qian22b and official repository checked | Speaker disentanglement trades against content and already enters predictive learning. Attribute conditioning alone cannot establish a new method. |
+| Le et al., *Voicebox: Text-Guided Multilingual Universal Speech Generation at Scale*, arXiv:2306.15687 | Submitted 2023-06-23; title, authors and abstract rechecked. NeurIPS 2023 status is in the earlier review; proceedings were not independently rechecked this round | Abstract explicitly describes audio-context/text-conditioned flow-matching infilling. Audio context selection and infilling are established; our latent-only diagnostics lack waveform evidence. |
+| Hsu et al., *HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units*, arXiv:2106.07447 | Submitted 2021-06-14; title, authors and masked-prediction abstract rechecked. Earlier TASLP status not independently rechecked | Masked classification and continuous EMA regression differ; separate pretrained models cannot identify an objective-level causal effect. |
+| Chen et al., *WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing*, arXiv:2110.13900 | Submitted 2021-10-26; abstract and official Microsoft repository checked. Source README cites the 2021 preprint, so no newly verified journal venue is asserted | Masked prediction plus denoising addresses both content and speaker tasks. Mixed-context methods face prior art in speech SSL augmentation, not just voice conversion. |
+| van den Oord, Li & Vinyals, *Representation Learning with Contrastive Predictive Coding*, arXiv:1807.03748 | Submitted 2018-07-10; metadata and abstract checked; cited here as preprint | Future latent prediction and information-sensitive representations predate this project. Bidirectional infilling is a different information-access task. |
+| Baevski, Zhou, Mohamed & Auli, *wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations*, arXiv:2006.11477 | Submitted 2020-06-20; metadata/abstract checked; no fresh venue assertion | Masked contextual prediction and quantized contrastive targets precede our intervention design. |
+
+The APC arXiv:1904.03240 lookup returned 404 in this particular index; this does
+not invalidate the existing APC citation. Initial incorrect repository paths also
+returned 404; corrected primary records were captured separately. No exhaustive
+2026 literature or priority search was completed. Temporal metric priority remains
+unresolved. The exact squared-distance mean/residual decomposition and permutation
+invariances are elementary identities, not paper contributions. Dynamic-time
+warping would allow time distortion and cannot replace a fixed-alignment endpoint
+without a separate question; this round retains centered fixed-order similarity.
+
+Publication gate: a robust corruption counterexample may motivate evaluation
+practice, but does not by itself support a new predictive-control method. Context
+availability effects are expected in masked predictors. A method paper needs a
+falsifiable context-composition mechanism, matched information budgets, independent
+content/speaker readouts and a clear comparison against conditional infilling and
+speaker-conditioned SSL. An INTERSPEECH/ICASSP study is plausible only if those
+checks reveal a useful controllable interaction; current evidence does not justify
+claiming an original architecture, accent conversion or translation. A journal
+submission would need broader models, tasks and perceptual validation.
