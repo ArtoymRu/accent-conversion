@@ -50,6 +50,21 @@ def main():
         assert constant.velocity.eq(0).all() and constant['variance'].eq(0).all()
         meta=pd.read_csv('results/tlp05/checks.csv');assert len(meta)==64 and meta.exclusion_error.eq(0).all()
         checks.append(dict(check='TLP05 64 exclusion checks and constant dynamics',passed=True))
+    if Path('results/tlp06/individual.csv').exists():
+        raw=pd.read_csv('results/tlp06/individual.csv')
+        assert len(raw)==24*4*2
+        meta=pd.read_csv('results/tlp06/checks.csv');assert len(meta)==24 and meta.exclusion_error.eq(0).all()
+        for row in meta.itertuples():
+            p=Path('cache/tlp06')/(row.sha256+'.npz');assert sha(p)==row.cache_sha256
+            with np.load(p) as z:
+                for method in ['Boundary','gamma0.0','gamma0.25','gamma1.0']:
+                    for region,sl in [('whole',slice(None)),('inner',slice(11,21))]:
+                        h=z[method][sl];t=z['reference'][sl]
+                        err=np.linalg.norm(h-t)**2/np.linalg.norm(t)**2
+                        q=raw[(raw.sha256==row.sha256)&(raw.method==method)&(raw.region==region)].iloc[0]
+                        np.testing.assert_allclose(err,q.nmse,atol=1e-12)
+                np.testing.assert_allclose(np.diff(z['gamma0.0'][11:21],axis=0),0,atol=0)
+        checks.append(dict(check='TLP06 24 cache hashes and raw exclusion, independent errors, constant unseeded interior',passed=True))
     pd.DataFrame(checks).to_csv('results/predictive_verification.csv',index=False)
     print(pd.DataFrame(checks).to_string(index=False))
 
