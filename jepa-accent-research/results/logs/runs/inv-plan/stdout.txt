@@ -1,0 +1,6 @@
+   model    pilot_s  seconds_per_clip  project_40_more_s
+    jepa 111.708336         12.605961         515.099096
+  hubert  92.292722         10.383455         424.563275
+   wavlm  79.063538          8.832620         361.707366
+data2vec  78.360093          8.839731         361.231486
+expansion 1662.601222855999

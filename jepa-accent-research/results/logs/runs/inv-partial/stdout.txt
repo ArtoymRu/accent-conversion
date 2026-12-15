@@ -1,0 +1,13 @@
+verified through 8
+verified through 16
+verified through 24
+verified through 32
+verified through 40
+verified through 48
+verified through 56
+verified through 64
+verified through 72
+verified through 80
+verified through 88
+verified through 96
+verified 96 payload expected 390 plus checksum manifest
