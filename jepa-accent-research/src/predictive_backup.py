@@ -17,10 +17,10 @@ def main():
     source=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     prefix='PREDICTIVE-'+source[:12]+'/'
     assert not list(api.list_bucket_tree(BUCKET,prefix=prefix,recursive=True)), 'Use a fresh committed version; never overwrite'
-    paths=sorted(Path('cache/tlp04').glob('*.npz'))+sorted(Path('cache/tlp05').glob('*.npz'))
-    assert len(paths)==352
-    paths+= [Path(p) for p in ['configs/tlp04.json','configs/tlp05.lock','research/TLP03.md','research/TLP04.md','research/TLP05.md','results/tlp04/manifest.csv','results/tlp05/manifest.csv','SOURCES.md']]
-    paths+=sorted(Path('src').glob('*intervention.py'))+[Path('src/external_validation.py')]
+    paths=sorted(Path('cache/tlp04').glob('*.npz'))+sorted(Path('cache/tlp05').glob('*.npz'))+sorted(Path('cache/tlp06').glob('*.npz'))
+    assert len(paths)==376
+    paths+= [Path(p) for p in ['configs/tlp04.json','configs/tlp05.lock','research/TLP03.md','research/TLP04.md','research/TLP05.md','research/TLP06.md','research/TLP04_RADIUS.md','results/tlp04/manifest.csv','results/tlp05/manifest.csv','SOURCES.md']]
+    paths+=sorted(Path('src').glob('*intervention.py'))+[Path('src/external_validation.py'),Path('src/mask_seeding.py'),Path('src/decoder_radius.py')]
     root=Path('cache/predictive-backup');root.mkdir(exist_ok=True)
     rows=[dict(path=str(p),bytes=p.stat().st_size,sha256=digest(p)) for p in paths]
     manifest=root/'SHA256SUMS';manifest.write_text(''.join(r['sha256']+'  '+r['path']+'\n' for r in rows))
