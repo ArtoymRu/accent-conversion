@@ -202,13 +202,13 @@ Initial U gradients were nonzero, V's initial gradient was zero as expected when
 U=0, frozen gradients were absent and frozen decoder hashes stayed identical.
 [Preflight](tlp07/preflight.csv) · [Timing](tlp07/pilot_timing.csv)
 · [Geometry](tlp07/pilot_geometry.txt). Extrapolated fitting cost was
-{geometry['estimated_all_fit_s']:.2f}s. Pilot peak RSS was {geometry['peak_rss_KiB']/1024:.1f} MiB.
+{geometry['estimated_all_fit_s']:.2f} s. Pilot peak RSS was {geometry['peak_rss_KiB']/1024:.1f} MiB.
 
 {fit_text}
 
 Recorded scientific extraction/pilot/fitting/evaluation invocations sum to
-{scientific.elapsed_s.sum():.2f}s at generation time. Recorded preservation/check/
-literature/report infrastructure sums to{infrastructure.elapsed_s.sum():.2f}s.
+{scientific.elapsed_s.sum():.2f} s at generation time. Recorded preservation/check/
+literature/report infrastructure sums to {infrastructure.elapsed_s.sum():.2f} s.
 An active invocation is not counted until it records a completed elapsed time.
 These are per-process wall times, not measured CPU core-seconds or the full session
 clock. Dependency/source editing and approval waiting are not fabricated timings.

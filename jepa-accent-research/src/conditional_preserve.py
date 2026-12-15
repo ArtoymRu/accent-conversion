@@ -48,8 +48,9 @@ def stage(label):
     for folder in ['src','configs','research']:
         paths.update(p for p in Path(folder).glob('*') if p.is_file() and p.suffix in ['.py','.json','.lock','.md'])
     for folder in ['cache/tlp07','results/tlp07']:
-        paths.update(p for p in Path(folder).rglob('*') if p.is_file() and p.suffix in ['.npz','.pt','.csv','.txt','.json','.gz'])
+        paths.update(p for p in Path(folder).rglob('*') if p.is_file() and p.suffix in ['.npz','.pt','.csv','.txt','.json','.gz','.md','.png','.pdf'])
     for run in Path('results/logs/runs').glob('tlp07-*'):
+        if (run/'run.json').exists() and json.load(open(run/'run.json')).get('exit_code') is None:continue
         paths.update(p for p in run.glob('*') if p.is_file() and p.suffix in ['.json','.txt'])
     paths.update(Path(p) for p in ['requirements.txt','speech.txt','research.txt','EXPERIMENT_REGISTRY.csv','REPRODUCE.md','RESUME.md','SOURCES.md'])
     paths.update(Path(p) for p in ['restore_jepa.py','restore_predictive.py','restore_conditional.py','README.md','WORKFLOW.md','DECISIONS.md','RESEARCH_ROADMAP.md','results/CONDITIONAL_PREDICTION_REPORT.md','results/PREDICTIVE_MECHANISM_REPORT.md','results/research_journal.md'] if Path(p).exists())
