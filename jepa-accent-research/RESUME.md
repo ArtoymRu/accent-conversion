@@ -1,6 +1,8 @@
 # Recovering a run
 
-**Current checkpoint.** [CLP-02 and TLP-01](results/TEMPORAL_REPORT.md) passed numerical audits. TLP-02 stopped after its training probe failed. No conditional fit or test. See [replay](REPRODUCE.md#clp-02-and-temporal-work) and [future work](RESEARCH_ROADMAP.md). The instructions below concern the earlier paused encoder comparison.
+**Current checkpoint.** [TLP-03–06](results/PREDICTIVE_MECHANISM_REPORT.md) completed with numerical verification. The external narrow transfer gate and direct mask-seeding pilot failed. [TLP-07](research/TLP06_NEXT.md) is frozen but NOT RUN. No new model was trained. The earlier five-encoder comparison stays paused.
+
+New private features use a separate immutable prefix recorded in `results/predictive_backup.txt`. Restore with `restore_predictive.py --out cache/recovered-predictive`, using a writable HF_HOME/HF_XET_CACHE and protected HF_TOKEN. Check the pinned manifest and every file. The previous snapshot below is unchanged. `restore_jepa.py --mode predictor` restores compact files plus only JEPA weights/EMA; it omits other encoder weights/caches. Read access and network grants for huggingface.co and its transfer hosts are required.
 
 ## Hugging Face storage
 

@@ -32,3 +32,13 @@ For missing-context prediction include paired holes of equal duration, balanced 
 [Current consolidated status](results/PREDICTIVE_MECHANISM_REPORT.md). This supersedes
 the prior preference for a metric-only paper; the broader predictive-control
 objective remains open. No new experimental phase has completed.
+
+## Executed continuation — supersedes blocked recovery handoff
+
+TLP-03, TLP-04, the support audit, the single-use external test and direct mask
+seeding completed. Numerical checks passed; the external statistical gate and
+seeding mechanism did not. Do not tune on external LibriSpeech. New private arrays
+are versioned separately; see the [report](results/PREDICTIVE_MECHANISM_REPORT.md)
+and RESUME.md. [TLP-07](research/TLP06_NEXT.md) is NOT RUN and defines a training-only
+calibration gate before any further test inference. No validated original method
+or independent attribute-control result exists yet; no synthesis is scheduled.

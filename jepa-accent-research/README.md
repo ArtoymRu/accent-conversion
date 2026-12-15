@@ -14,11 +14,11 @@ The long-term motivation is controllable speech-to-speech translation: preserve 
 
 GitHub holds the code, logs and numerical results. The private Hugging Face Storage Bucket `ArtemRu/jepa-accent-artifacts` holds model weights and cached speech features. Use one runtime secret named **`HF_TOKEN`** for access across Work sessions. [Set up access and restore the snapshot](RESUME.md#hugging-face-storage). Public result checks run without a token.
 
-## Current checkpoint · Predictive speech modeling
+## Current checkpoint · Predictive speech mechanisms
 
-[Scientific report and plots](results/TEMPORAL_REPORT.md) · [Registry](EXPERIMENT_REGISTRY.csv) · [Roadmap](RESEARCH_ROADMAP.md) · [Decisions](DECISIONS.md) · [Architecture audit](research/JEPA_ARCHITECTURE_AUDIT.md) · [Replay](REPRODUCE.md#clp-02-and-temporal-work)
+[Consolidated report](results/PREDICTIVE_MECHANISM_REPORT.md) · [Registry](EXPERIMENT_REGISTRY.csv) · [Frozen next gate](research/TLP06_NEXT.md)
 
-CLP-02 closed the pooled architecture search. The released Speech-JEPA predictor recovered temporal structure across acoustic gaps, yet text retrieval tied trivial edge baselines. The training-only TLP-02 L1 screen scored at chance. Conditional training and evaluation are NOT RUN. No evidence of waveform conversion or a causal advantage of JEPA pretraining. The next proposed study tests sensitivity to temporal order.
+TLP-03 completed on96 saved gaps. Reversal reduced gap retrieval98.96%→85.42%; constant predictions retained97.92% with zero dynamics. TLP-04 completed288 context/horizon interventions on24 recordings: bilateral benefit depends on horizon at matched visible-token count. The narrow external transfer criterion failed on64 LibriSpeech clips. Direct mask seeding also failed. No validated control mechanism, waveform conversion or translation claim. The paused five-encoder comparison remains paused.
 
 ## Earlier experiment · CLP-01
 

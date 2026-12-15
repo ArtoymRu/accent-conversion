@@ -203,8 +203,38 @@ python -m src.record predictive-restore python restore_jepa.py --mode compact --
 python -m src.record tlp03-corrupt python -m src.temporal_corruption cache/JEPA-f440cf3/exports/TLP01-gaps.npz
 ```
 
-The second command has NOT RUN. Protocol: research/TLP03.md. Outputs are separate
+Both commands completed after network access was applied. Protocol: research/TLP03.md. Outputs are separate
 from TLP-01. To regenerate only the corrected scale status and this continuation's
 journal entry without unavailable raw corpus partitions, use
-`python -m src.predictive_status`. Do not run that blocked-status generator after
-real experiments without updating it to consume the new verified artifacts.
+`python -m src.predictive_status`. It now consumes verified TLP-03–06 outputs and
+leaves historical logs intact.
+
+
+### Predictive context and control continuation
+
+All protocols were committed before their respective inference/evaluation runs.
+For exact invocation environments, use results/predictive_execution.csv and the
+linked run.json records. Inference requires raw selected audio, original JEPA
+weights/EMA and pinned upstream source; no paused encoder sweep is necessary.
+Use `restore_jepa.py --mode predictor` for the smallest model restore, then the
+same pinned upstream checkout and extras arrangement as TLP-01. Reuse cached
+predictions for numerical replay instead of rerunning models.
+
+New private arrays: `HF_HOME=/workspace/hf-cache HF_XET_CACHE=/workspace/hf-cache/xet
+python restore_predictive.py --out cache/recovered-predictive`. The immutable prefix
+and manifest digest are pinned by results/predictive_backup.txt. The downloaded
+inner cache/tlp04, cache/tlp05 and cache/tlp06 folders may be copied into the
+project ignored cache only after ensuring existing files agree; never overwrite
+differing caches. Original TLP-03 inputs remain in the earlier compact snapshot.
+
+```bash
+OPENBLAS_NUM_THREADS=1 MPLCONFIGDIR=/tmp/jepa-mpl python -m src.predictive_verify
+OPENBLAS_NUM_THREADS=1 MPLCONFIGDIR=/tmp/jepa-mpl python -m src.predictive_reduce
+OPENBLAS_NUM_THREADS=1 MPLCONFIGDIR=/tmp/jepa-mpl python -m src.predictive_reduce results/tlp04
+OPENBLAS_NUM_THREADS=1 MPLCONFIGDIR=/tmp/jepa-mpl python -m src.predictive_report
+```
+
+The verifier reads private tensors plus public tables; it is not new inference.
+The external test and parameter-free seeding both failed their locked gates. Do
+not change locks or tune a second external condition during replay. TLP-07 is a
+future proposal, NOT RUN. No source instructions permit waveform claims here.

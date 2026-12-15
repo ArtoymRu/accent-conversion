@@ -281,14 +281,18 @@ def build():
             verified if exists else "NOT RUN" if not active else "PENDING",
             decision,
         )
-    for code, parent, hypothesis, protocol, decision in [
-        ("TLP-03", "TLP-01", "Do gap metrics detect temporal corruption?", "research/TLP03.md", "Restore SHA-pinned export before evaluation"),
-        ("TLP-04", "TLP-03", "How do context availability and horizon affect prediction?", "research/TLP04.md", "Proposed factorial; freeze exact config after metric gate"),
-        ("TLP-05", "TLP-04", "Does a nontrivial predictive effect transfer externally?", "RESEARCH_ROADMAP.md", "Conditional; no qualifying new finding"),
-        ("TLP-06", "TLP-04", "Can context-dependent prediction support control?", "results/PREDICTIVE_MECHANISM_REPORT.md", "No mechanism selected without evidence"),
+    for code, parent, hypothesis, protocol, pattern, evidence, decision in [
+        ("TLP-03", "TLP-01", "Do gap metrics detect temporal corruption?", "research/TLP03.md", "^tlp03-", "results/tlp03/verification.csv", "Reversal insensitivity rejected; constant retrieval remains high"),
+        ("TLP-04", "TLP-03", "How do context availability and horizon affect prediction?", "configs/tlp04.json|research/TLP04.md", "^tlp04-(?!radius)", "results/tlp04/effects.csv", "Bilateral benefit depends on horizon; no independent attribute control"),
+        ("TLP-04-RADIUS", "TLP-04", "Does the decoder obey its finite context support?", "research/TLP04_RADIUS.md", "^tlp04-radius", "results/tlp04_radius/influence.csv", "Confirmed known support limit; not architectural novelty"),
+        ("TLP-05", "TLP-03", "Does retrieval saturation transfer externally?", "research/TLP05.md|configs/tlp05.lock", "^tlp05-", "results/tlp05/gate.txt", "Frozen transfer criterion not passed; no external tuning"),
+        ("TLP-06", "TLP-04", "Can boundary-seeded mask queries improve long-gap prediction?", "research/TLP06.md", "^tlp06-", "results/tlp06/gate.txt", "Both fixed strengths failed; stop direct mask seeding"),
+        ("TLP-07", "TLP-06", "Does calibrated conditioning need correct context?", "research/TLP06_NEXT.md", None, "NOT RUN", "Proposed only; training-only validation gate before any test"),
     ]:
-        add(code, parent, hypothesis, "NOT RUN", ["jepa"], protocol, None,
-            "results/PREDICTIVE_MECHANISM_REPORT.md", "NOT RUN", decision)
+        done = evidence != "NOT RUN" and Path(evidence).exists()
+        add(code, parent, hypothesis, "COMPLETED" if done else "NOT RUN", ["jepa"], protocol, pattern,
+            evidence, "VERIFIED BY NUMERICAL RECOMPUTATION" if done else "NOT RUN", decision,
+            data="Synthetic visible latent contexts; seeds17|31" if code == "TLP-04-RADIUS" else "openslr/librispeech_asr@71cacbfb7e2354c4226d01e70d77d5fca3d04ba1; test.clean 64 clips" if code == "TLP-05" else dataset)
     assert len(families) == len({v["id"] for v in families})
     pd.DataFrame(families).to_csv("EXPERIMENT_REGISTRY.csv", index=False)
     pd.DataFrame(runs.values()).to_csv(R / "recovery/ledger.csv", index=False)

@@ -38,3 +38,19 @@ Do not substitute old scalar moments for the missing frame tensors. TLP-04's
 availability × horizon factorial is proposed; TLP-05 and TLP-06 remain conditional.
 No new scientific result or method novelty is established. See
 [consolidated report](results/PREDICTIVE_MECHANISM_REPORT.md).
+
+## Executed continuation — recovery resolved, gates retained
+
+The user applied the missing network grants; private restoration and SHA checks
+succeeded with a workspace Xet cache. This supersedes the earlier blocked status.
+TLP-03 rejected the frozen reversal-insensitivity criterion, but constant outputs
+still retrieved97.92%. TLP-04 showed horizon-dependent bilateral benefits at equal
+key count; this does not identify speaker or linguistic control. The decoder-radius
+check verified a known support limit, not novelty. TLP-05's external5-point transfer
+gate failed despite high constant retrieval. TLP-06's direct mask seeding worsened
+error at both fixed strengths. Stop that mechanism; no test-driven tuning.
+
+Do not claim a validated original method or successful translation. Preserve the
+broader predictive-control question and use the [TLP-07 gate](research/TLP06_NEXT.md)
+only as a proposed next decision, not automatic authorization to train this round.
+[Full evidence and costs](results/PREDICTIVE_MECHANISM_REPORT.md).
