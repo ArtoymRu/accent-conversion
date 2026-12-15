@@ -1,0 +1,26 @@
+ geometry  length  view metric  against  closest  mismatch    mean     low    high
+bilateral       8 noise      S   target target13    0.4364  0.3497  0.2472  0.4601
+bilateral       8 noise      S      ema target13    0.4364  0.3389  0.2367  0.4494
+bilateral       8 noise      S  student target13    0.4364  0.2805  0.1700  0.3930
+bilateral       8 noise      S  visible target13    0.4364 -0.1088 -0.1898 -0.0422
+bilateral       8 noise      S constant target13    0.4364  0.3609  0.2541  0.4744
+bilateral       8 noise      S target13 target13    0.4364  0.3458  0.2404  0.4599
+     full       4 noise      S   target target13    0.1668 -0.0078 -0.0427  0.0271
+     full       4 noise      S      ema target13    0.1668 -0.0161 -0.0424  0.0104
+     full       4 noise      S  student target13    0.1668 -0.0758 -0.1035 -0.0498
+     full       4 noise      S  visible target13    0.1668 -0.1647 -0.3297 -0.0837
+     full       4 noise      S constant target13    0.1668  0.0035 -0.0256  0.0360
+     full       4 noise      S target13 target13    0.1668 -0.0119 -0.0453  0.0224
+     full       8 noise      S   target  target7    0.1020  0.0503 -0.0070  0.1238
+     full       8 noise      S      ema  target7    0.1020  0.0396 -0.0177  0.1136
+     full       8 noise      S  student  target7    0.1020 -0.0189 -0.0831  0.0585
+     full       8 noise      S  visible  target7    0.1020 -0.0468 -0.0735 -0.0152
+     full       8 noise      S constant  target7    0.1020  0.0615  0.0023  0.1357
+     full       8 noise      S  target7  target7    0.1020  0.0592 -0.0000  0.1331
+geometry  length  view     space     metric   mean    low   high
+    full       4 clean predictor     A_nmse 0.6781 0.6080 0.7464
+    full       4 clean predictor A_velocity 0.5112 0.4543 0.5637
+    full       4 clean predictor A_variance 0.3969 0.3373 0.4574
+    full       8 clean predictor     A_nmse 0.3114 0.2340 0.3919
+    full       8 clean predictor A_velocity 0.6640 0.5744 0.7360
+    full       8 clean predictor A_variance 0.6583 0.5647 0.7318
