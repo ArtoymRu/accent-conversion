@@ -32,7 +32,7 @@ def main():
         plan=json.load(open(R/'snapshot_phase0.txt'));staged=pd.read_csv(R/'snapshot_phase0_files.csv')
         backup=f"**Off-host preservation remains blocked pending explicit S3 transfer authorization.** No new upload or endpoint workaround was attempted. The earlier PREDICTIVE prefix has {remote_count} files in the new read-only audit (the earlier report observed 64); it still lacks a completed checksum manifest. The complete prior 390-file payload (plus its checksum manifest) passed local SHA checks. A separate immutable local phase 0 stage contains {len(staged)+1} files, {staged.bytes.sum():,} payload bytes at `{plan['stage_directory']}`; manifest SHA-256 `{plan['manifest_sha256']}`. The supported approval question was issued at session start and remains pending. All old arrays, weights and new checkpoints remain local. No local evidence was deleted. A remote restoration test cannot be claimed before authorized transfer. The older verified JEPA-f440cf3 snapshot is unchanged."
     result='Main fits are still running; validation and test are NOT EVALUATED.' if gate is None else ('All predefined validation checks passed. Independent test and readout gates are still separate requirements.' if gate['passed'] else f"The calibrated mechanism failed the frozen validation gate ({gate['failed_checks']}/{gate['total_checks']} checks failed). The sealed test and TLP-08 remain NOT RUN. No hyperparameter rescue or second architecture search was conducted.")
-    summaries='Validation results are not available yet.';contrasts='';failures='';direct='No validation comparison is available.'
+    summaries='Validation results are not available yet.';contrasts='';failures='';direct='No validation comparison is available.';interpretation=''
     if gate is not None:
         s=pd.read_csv(R/'validation_summary.csv');e=pd.read_csv(R/'validation_effects.csv');g=pd.read_csv(R/'validation_gate_checks.csv')
         pooled=s[(s.seed==-1)&(((s.horizon==8)&(s.region=='whole'))|((s.horizon==32)&(s.region.isin(['whole','inner']))))]
@@ -43,6 +43,9 @@ def main():
         failures=table(g.groupby('criterion').agg(passed_seeds=('passed','sum'),required_seeds=('passed','size')).reset_index())
         d=e.query("horizon==32 and region=='inner' and baseline=='direct' and metric=='nmse'")
         direct='Correct-minus-direct inner NMSE by seed (negative favors retained decoder): '+', '.join(f"{int(r.seed)}: {r['mean']:+.4f} [{r.low:+.4f}, {r.high:+.4f}]" for _,r in d.iterrows())+'. No formal equivalence is inferred from a failed superiority gate.'
+        inner=s.query("seed==-1 and horizon==32 and region=='inner'").set_index(['method','metric'])
+        interpretation=(f"Correct-context blind-interior NMSE was {inner.loc[('correct','nmse'),'mean']:.6f}, versus {inner.loc[('Original','nmse'),'mean']:.6f} for the original predictor. Its velocity cosine was {inner.loc[('correct','velocity'),'mean']:.6f}, and temporal variance ratio {inner.loc[('correct','variance'),'mean']:.6f}. A zero predictor has NMSE=1 by definition; this is an analytical reference, not a newly selected comparator. In this run the conditioned interior remained at that unit-error scale with negligible dynamics. The unchanged original predictor also outperformed the direct head, so the passed direct-head comparison does not establish useful learned conditioning or an objective-level JEPA advantage. Small gains over a learned positional prior fell far short of the frozen practical margin; no equivalence or universal impossibility claim is made.") if not gate['passed'] else ''
+
     checks_text=table(verified) if len(verified) else 'Checks pending.'
     fit_text=table(fits[['method','seed','epochs','parameters','elapsed_s']]) if len(fits) else 'No main fits completed yet.'
     test_text='No test features, predictions or scores were computed; the 48 recordings are preserved for a later independently frozen decision.'
@@ -53,6 +56,8 @@ def main():
 ## Strongest supported conclusion
 
 {result}
+
+{interpretation}
 
 This is a bounded test of calibrated acoustic queries in one released Speech-JEPA
 model. It is not evidence of accent conversion, speaker preservation, intelligible
@@ -184,7 +189,9 @@ and 200 epochs, with both horizons equally represented. This is 4,800 updates pe
 fit. All use the same primary per-example normalized squared error. Query-based
 models add .001 mean(residual²)/RMS(m)²; the direct target predictor has no query
 penalty. The regularizer controls query distribution shift, not target leakage.
-There was no validation-based epoch, strength or architecture selection.
+There was no validation-based epoch, strength or architecture selection. A fixed
+update budget does not establish optimizer convergence or equal functional capacity;
+no slow-learning direct head was retuned or given an extra outcome-driven budget.
 
 FIT-only preflight mask RMS={geometry['mask_rms']:.6f}, B RMS={geometry['B_rms']:.6f},
 visible-state RMS={geometry['visible_rms']:.6f}, teacher RMS={geometry['target_rms']:.6f}.
@@ -249,6 +256,15 @@ These margins were fixed before validation outputs.
 {failures}
 
 {test_text}
+
+```mermaid
+flowchart TD
+ F[144 fit clips and 12 fixed fits] --> V[36 validation clips]
+ V --> G[27 fixed per-seed checks]
+ G -->|Any failure| S[Stop: test and control study remain sealed]
+ G -->|All pass| T[48 untouched-recording test clips]
+ T --> R[Independent readout gate before selective intervention]
+```
 
 A failed gate rejects advancing this specific conditioner under the stated margins;
 it does not establish that all context conditioning lacks information. Conversely,
