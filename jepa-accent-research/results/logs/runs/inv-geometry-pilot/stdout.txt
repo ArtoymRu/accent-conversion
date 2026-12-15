@@ -1,0 +1,13 @@
+model  layer           metric   mean    low   high
+ jepa      6              raw 0.9965 0.9945 0.9978
+ jepa      6         centered 0.9994 0.9985 0.9997
+ jepa      6 gallery_centered 0.9988 0.9975 0.9993
+ jepa      6    mean_fraction 0.2135 0.1981 0.2308
+ jepa      6          offdiag 0.1648 0.1504 0.1806
+ jepa      6             gain 0.0023 0.0015 0.0032
+ jepa     12              raw 0.4751 0.4602 0.4951
+ jepa     12         centered 0.9675 0.9665 0.9681
+ jepa     12 gallery_centered 0.9663 0.9650 0.9671
+ jepa     12    mean_fraction 0.8196 0.8100 0.8284
+ jepa     12          offdiag 0.8106 0.8018 0.8172
+ jepa     12             gain 0.4913 0.4714 0.5068
