@@ -68,10 +68,12 @@ def load_data(role):
         tensors={k:torch.from_numpy(np.stack([x[k] for x in payload])).float() if k!='visible' else torch.from_numpy(np.stack([x[k] for x in payload])).bool() for k in payload[0]}
         labels=g.reset_index(drop=True);tensors['labels']=labels
         r=np.random.default_rng(1707)
-        for attempt in range(100000):
-            order=r.permutation(len(labels))
-            if np.all(labels.speaker.to_numpy()!=labels.speaker.to_numpy()[order]) and np.all(labels.utterance.to_numpy()!=labels.utterance.to_numpy()[order]):break
-        else:raise RuntimeError('No valid fixed shuffle')
+        for shift in r.permutation(np.arange(1,len(labels))):
+            order=np.roll(np.arange(len(labels)),int(shift))
+            speaker_changed=np.all(labels.speaker.to_numpy()!=labels.speaker.to_numpy()[order])
+            text_changed=np.all(labels.utterance.to_numpy()!=labels.utterance.to_numpy()[order])
+            if speaker_changed and (text_changed or role=='pilot'):break
+        else:raise RuntimeError('No valid fixed nuisance-preserving shuffle')
         tensors['shuffle']=torch.from_numpy(order);out[int(length)]=tensors
     return out,sha(R/('cache_'+role+'.csv'))
 
