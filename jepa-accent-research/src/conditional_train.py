@@ -59,7 +59,7 @@ def head_create(method,seed):
 
 
 def load_data(role):
-    idx=load_index(role);out={}
+    idx=load_index(role);out={};mapping_rows=[]
     for length,g in idx.groupby('horizon'):
         payload=[]
         for row in g.itertuples():
@@ -74,7 +74,11 @@ def load_data(role):
             text_changed=np.all(labels.utterance.to_numpy()!=labels.utterance.to_numpy()[order])
             if speaker_changed and (text_changed or role=='pilot'):break
         else:raise RuntimeError('No valid fixed nuisance-preserving shuffle')
+        for i,j in enumerate(order):
+            left=labels.iloc[i];right=labels.iloc[int(j)]
+            mapping_rows.append(dict(role=role,horizon=int(length),target_sha256=left.sha256,conditioning_sha256=right.sha256,target_speaker=left.speaker,conditioning_speaker=right.speaker,target_utterance=left.utterance,conditioning_utterance=right.utterance))
         tensors['shuffle']=torch.from_numpy(order);out[int(length)]=tensors
+    temp=R/('shuffle_'+role+'.part.csv');pd.DataFrame(mapping_rows).to_csv(temp,index=False);temp.replace(R/('shuffle_'+role+'.csv'))
     return out,sha(R/('cache_'+role+'.csv'))
 
 
