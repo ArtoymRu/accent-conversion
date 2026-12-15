@@ -52,6 +52,7 @@ def stage(label):
     for run in Path('results/logs/runs').glob('tlp07-*'):
         paths.update(p for p in run.glob('*') if p.is_file() and p.suffix in ['.json','.txt'])
     paths.update(Path(p) for p in ['requirements.txt','speech.txt','research.txt','EXPERIMENT_REGISTRY.csv','REPRODUCE.md','RESUME.md','SOURCES.md'])
+    paths.update(Path(p) for p in ['restore_jepa.py','restore_predictive.py','restore_conditional.py','README.md','WORKFLOW.md','DECISIONS.md','RESEARCH_ROADMAP.md','results/CONDITIONAL_PREDICTION_REPORT.md','results/PREDICTIVE_MECHANISM_REPORT.md','results/research_journal.md'] if Path(p).exists())
     paths=sorted(paths);rows=[]
     for p in paths:
         assert not p.is_symlink() and p.resolve().is_relative_to(Path('.').resolve())
