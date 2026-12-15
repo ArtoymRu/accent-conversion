@@ -30,7 +30,7 @@ def main():
         backup=f"Remote snapshot `{snapshot['prefix']}` is complete: {snapshot['files']} files and {snapshot['bytes']:,} bytes, all roundtrip SHA-256 verified and restored into a separate directory. See [verification descriptor](tlp07/snapshot_verified.txt). The old JEPA-f440cf3 prefix is unchanged."
     else:
         plan=json.load(open(R/'snapshot_phase0.txt'));staged=pd.read_csv(R/'snapshot_phase0_files.csv')
-        backup=f"**Off-host preservation remains blocked pending explicit S3 transfer authorization.** No new upload or endpoint workaround was attempted. The earlier PREDICTIVE prefix has {remote_count} files in the new read-only audit (the earlier report observed64); it still lacks a completed checksum manifest. The complete prior390-file payload (plus its checksum manifest) passed local SHA checks. A separate immutable local phase0 stage contains {len(staged)+1} files, {staged.bytes.sum():,} payload bytes at `{plan['stage_directory']}`; manifest SHA-256 `{plan['manifest_sha256']}`. The supported approval question was issued at session start and remains pending. All old arrays, weights and new checkpoints remain local. No local evidence was deleted. A remote restoration test cannot be claimed before authorized transfer. The older verified JEPA-f440cf3 snapshot is unchanged."
+        backup=f"**Off-host preservation remains blocked pending explicit S3 transfer authorization.** No new upload or endpoint workaround was attempted. The earlier PREDICTIVE prefix has {remote_count} files in the new read-only audit (the earlier report observed 64); it still lacks a completed checksum manifest. The complete prior 390-file payload (plus its checksum manifest) passed local SHA checks. A separate immutable local phase 0 stage contains {len(staged)+1} files, {staged.bytes.sum():,} payload bytes at `{plan['stage_directory']}`; manifest SHA-256 `{plan['manifest_sha256']}`. The supported approval question was issued at session start and remains pending. All old arrays, weights and new checkpoints remain local. No local evidence was deleted. A remote restoration test cannot be claimed before authorized transfer. The older verified JEPA-f440cf3 snapshot is unchanged."
     result='Main fits are still running; validation and test are NOT EVALUATED.' if gate is None else ('All predefined validation checks passed. Independent test and readout gates are still separate requirements.' if gate['passed'] else f"The calibrated mechanism failed the frozen validation gate ({gate['failed_checks']}/{gate['total_checks']} checks failed). The sealed test and TLP-08 remain NOT RUN. No hyperparameter rescue or second architecture search was conducted.")
     summaries='Validation results are not available yet.';contrasts='';failures='';direct='No validation comparison is available.'
     if gate is not None:
@@ -45,7 +45,7 @@ def main():
         direct='Correct-minus-direct inner NMSE by seed (negative favors retained decoder): '+', '.join(f"{int(r.seed)}: {r['mean']:+.4f} [{r.low:+.4f}, {r.high:+.4f}]" for _,r in d.iterrows())+'. No formal equivalence is inferred from a failed superiority gate.'
     checks_text=table(verified) if len(verified) else 'Checks pending.'
     fit_text=table(fits[['method','seed','epochs','parameters','elapsed_s']]) if len(fits) else 'No main fits completed yet.'
-    test_text='No test features, predictions or scores were computed; the48 recordings are preserved for a later independently frozen decision.'
+    test_text='No test features, predictions or scores were computed; the 48 recordings are preserved for a later independently frozen decision.'
     if (R/'test_summary.csv').exists():
         ts=pd.read_csv(R/'test_summary.csv');test_text=table(ts.query("seed==-1 and region=='inner' and horizon==32")[['method','metric','mean','low','high']])
     text=f'''# Support-aware conditional predictive speech representations
@@ -77,19 +77,19 @@ capabilities; the remote steps are not executed without destination authorizatio
 
 ## 2. What ran and what remains conditional
 
-* Phase0 audited390 prior staged artifacts and the pinned older manifest, checked
+* Phase 0 audited390 prior staged artifacts and the pinned older manifest, checked
   local storage, credentials binding, process state and remote Git head. New immutable
   local staging preserves the older evidence independently of later code changes.
-* Metadata-only selection locked144 fit,36 validation and48 test recordings.
-* Extraction produced strictly excluded8-frame and32-frame contexts for all fit
+* Metadata-only selection locked 144 fit, 36 validation and 48 test recordings.
+* Extraction produced strictly excluded 8-frame and 32-frame contexts for all fit
   and validation recordings. One clean EMA pass per clip was reused across horizons.
   The old cached FFN proxies were insufficient as student decoder inputs; they were
   not silently substituted. Pilot versions are retained, not overwritten/deleted.
 * A FIT-only pilot verified gradients, identity initialization and frozen weights,
-  measured timing/geometry and fixed the common200-epoch schedule without consulting
-  validation. Its20 optimizer steps per model were discarded.
-* Four models ×3 fixed seeds form12 main fits. Completed fits at generation: {len(fits)}.
-* Validation is scored only after all12 fits complete. There is no epoch selection.
+  measured timing/geometry and fixed the common 200-epoch schedule without consulting
+  validation. Its 20 optimizer steps per model were discarded.
+* Four models ×3 fixed seeds form 12 main fits. Completed fits at generation: {len(fits)}.
+* Validation is scored only after all 12 fits complete. There is no epoch selection.
 * Test inference, readout fitting and TLP-08 require the frozen validation gate.
   A selective two-source mechanism is a conditional protocol, not an implemented result.
 
@@ -105,25 +105,25 @@ in [engineering notes](tlp07/engineering_notes.md), not presented as scientific 
 {table(cohort)}
 
 Dataset: authorized L2-ARCTIC manual derivative at
-`b7261545bc4e4a02910e9c85c659eb866e00db7a`, CC BY-NC4.0. No new corpus download.
-Fit uses folds2,3; validation fold1; sealed test fold0. Speakers, utterance IDs,
+`b7261545bc4e4a02910e9c85c659eb866e00db7a`, CC BY-NC 4.0. No new corpus download.
+Fit uses folds 2,3; validation fold 1; sealed test fold 0. Speakers, utterance IDs,
 normalized transcripts and audio hashes are disjoint across roles. The new test
-clips are absent from the old2088-recording manifest and recorded temporal inputs.
+clips are absent from the old 2,088-recording manifest and recorded temporal inputs.
 Their headers/hashes were inspected for eligibility; no model outputs were used.
 The older pooled panel makes the fit/validation cohort development material.
 The previous LibriSpeech external test is never a training/tuning input.
 
 The inherited folds make fit sex-balanced, validation female-only and test male-only;
 this limits population inference. Common prompts create dependencies beyond the
-speaker bootstrap. Duration was restricted to1.8–8s before outcomes. Availability
+speaker bootstrap. Duration was restricted to 1.8–8 s before outcomes. Availability
 and preprocessing are identical within each paired method contrast. Targets remain
 contextual and time-normalized teacher FFNs, not phonetic truth or clean waveforms.
 
 For both horizons, unavailable raw samples are erased before processor/group
 normalization and convolution. Overlapping convolution keys are excluded. Cached
 student states retain original positions. Every extraction checks exact hidden-
-sample substitution and crop/full decoder agreement within1e-4. A window of L+24
-positions preserves the radius12 decoder's complete dependency support. Targets
+sample substitution and crop/full decoder agreement within 1e-4. A window of L+24
+positions preserves the radius 12 decoder's complete dependency support. Targets
 and model inputs come from separate clean/deleted passes. Cache contracts include
 audio, model/extras/source/config/preprocessing hashes and package versions.
 
@@ -132,7 +132,7 @@ audio, model/extras/source/config/preprocessing hashes and package versions.
 `q_i=m+UVB_i`, U∈R^(768×8), V∈R^(8×768), B_i=(1-u_i)z_left+u_i z_right,
 u_i=(i+2)/(L+3). U starts at zero and V at seeded fan-scaled Gaussian values.
 The initial adapter is exactly the original predictor while U has nonzero gradients.
-The encoder, EMA and619,776-parameter original decoder remain frozen.
+The encoder, EMA and 619,776-parameter original decoder remain frozen.
 
 ```mermaid
 flowchart LR
@@ -157,17 +157,17 @@ flowchart LR
 | --- | --- | --- |
 | Original |0| Released decoder on deleted context |
 | Boundary |0| Interpolated visible-only student FFN proxy |
-| Query prior |12,288|16 independent768-dimensional time knots, no acoustic conditioner |
+| Query prior |12,288|16 independent 768-dimensional time knots, no acoustic conditioner |
 | Shuffled UV |12,288| Same adapter; both donor speaker and text changed within role/horizon |
 | Correct UV |12,288| Correct boundary context, original frozen decoder |
-| Direct head |12,288| Four rank4 Q/K/V/output matrices, same visible states and B, no decoder |
+| Direct head |12,288| Four rank 4 Q/K/V/output matrices, same visible states and B, no decoder |
 
 The query-prior control replaces a factorized constant-input model whose effective
 capacity would be below its nominal parameter count. It can learn a full positional
 template. The direct head is essential to testing retention of the pretrained
 mechanism. Equal trainable counts do not equalize pretrained capacity, functional
 rank, optimizer geometry or inference FLOPs. In particular, the direct head's
-output projection has rank4 while the adapter's query residual has rank8 followed
+output projection has rank 4 while the adapter's query residual has rank 8 followed
 by a pretrained nonlinear decoder. No causal JEPA-objective superiority follows.
 
 Fixed within-role cyclic derangements change speaker AND text and preserve exact
@@ -180,7 +180,7 @@ its discarded outputs never train the main models or enter validation.
 ## 5. Optimization, geometry and costs
 
 Every trained variant uses AdamW lr1e-4, weight_decay.001, batch12, seeds17/31/47,
-and200 epochs, with both horizons equally represented. This is4,800 updates per
+and 200 epochs, with both horizons equally represented. This is 4,800 updates per
 fit. All use the same primary per-example normalized squared error. Query-based
 models add .001 mean(residual²)/RMS(m)²; the direct target predictor has no query
 penalty. The regularizer controls query distribution shift, not target leakage.
@@ -192,7 +192,7 @@ Initial U gradients were nonzero, V's initial gradient was zero as expected when
 U=0, frozen gradients were absent and frozen decoder hashes stayed identical.
 [Preflight](tlp07/preflight.csv) · [Timing](tlp07/pilot_timing.csv)
 · [Geometry](tlp07/pilot_geometry.txt). Extrapolated fitting cost was
-{geometry['estimated_all_fit_s']:.2f}s. Pilot peak RSS was{geometry['peak_rss_KiB']/1024:.1f}MiB.
+{geometry['estimated_all_fit_s']:.2f}s. Pilot peak RSS was {geometry['peak_rss_KiB']/1024:.1f} MiB.
 
 {fit_text}
 
@@ -204,7 +204,7 @@ These are per-process wall times, not measured CPU core-seconds or the full sess
 clock. Dependency/source editing and approval waiting are not fabricated timings.
 No foundation-model training, synthesis, paid resources or broad baseline sweep ran.
 
-Every25 epochs and at budget exits, atomic checkpoints store head, optimizer,
+Every 25 epochs and at budget exits, atomic checkpoints store head, optimizer,
 Torch RNG, full curves and config/cache/frozen-model fingerprints. A discarded FIT-only
 serialized-resume test matched uninterrupted updates exactly (zero parameter error);
 [resume check](tlp07/resume_check.txt). Resume restores
@@ -214,15 +214,15 @@ frozen foundation-model weights. [Head hashes and provenance](tlp07/fits.csv).
 
 ## 6. Regional validation and paired comparisons
 
-Short gaps have8 frames (~160ms stride;165ms raw exclusion) and no blind interior.
-Long gaps have32 frames (~640ms;645ms raw exclusion), with10 blind inner frames
-at offsets11:21 and22 boundary frames. Boundary velocity excludes the artificial
+Short gaps have 8 frames (~160 ms stride;165 ms raw exclusion) and no blind interior.
+Long gaps have 32 frames (~640 ms;645 ms raw exclusion), with 10 blind inner frames
+at offsets 11:21 and 22 boundary frames. Boundary velocity excludes the artificial
 jump between disconnected boundary segments. Metrics are normalized error,
 first-difference cosine, centered cosine and temporal variance; constants receive
 zero cosine by convention. Retrieval is not treated as evidence of intelligibility.
 
 Pooled values below average seeds and prompts within speaker. Intervals in the
-linked tables are2,000 paired speaker-bootstrap draws, seed1707; only6 validation
+linked tables are 2,000 paired speaker-bootstrap draws, seed 1707; only 6 validation
 speakers and shared prompts limit uncertainty claims. Seed-specific results and
 all individual observations remain available; no best seed was selected.
 
@@ -239,11 +239,11 @@ Correct-minus-baseline blind-interior effects (negative NMSE favors conditioning
 
 ## 7. Frozen stopping gate and test status
 
-Every seed must improve long-inner NMSE by>.05 versus original, boundary, prior
-and shuffled, with upper95% paired CI<0; improve inner velocity by>.05 over original;
-protect whole-long NMSE within.02 of both original/boundary and short NMSE within.02
+Every seed must improve long-inner NMSE by >.05 versus original, boundary, prior
+and shuffled, with upper 95% paired CI<0; improve inner velocity by >.05 over original;
+protect whole-long NMSE within .02 of both original/boundary and short NMSE within .02
 of original including its upper CI. The decoder-retention attribution gate additionally
-requires>.02 inner NMSE improvement over the direct head, upper CI<0, every seed.
+requires >.02 inner NMSE improvement over the direct head, upper CI<0, every seed.
 These margins were fixed before validation outputs.
 
 {failures}
@@ -272,6 +272,8 @@ reported above and never inferred from local copies.
 [Conditional TLP-08 and two-source falsifier](../research/TLP08_CONDITIONAL.md)
 requires passing TLP-07, then independently validating exactly one phone readout
 and one enrollment verification readout before any selectivity interpretation.
+The current six-speaker validation cohort cannot validate identity against
+same-L1, same-sex impostors; that readout needs an additional held-out cohort.
 Matched-text cross-speaker and same-speaker wrong-text donors would be separately
 encoded with strict deletion and alignment/sham controls. No L1 classifier replaces
 speaker verification. If the prerequisite fails, these are NOT RUN, not missing
@@ -279,10 +281,10 @@ positive results. No speculative two-source implementation is executed to fill
 out the roadmap.
 
 [Focused literature](../research/LITERATURE_REVIEW.md): Prefix-Tuning (Li & Liang,
-ACL2021), prompt tuning (Lester et al.,EMNLP2021), LoRA (Hu et al.,ICLR2022), and
-SpeechPrompt (Chang et al.,INTERSPEECH2022, DOI10.21437/Interspeech.2022-10610)
+ACL 2021), prompt tuning (Lester et al., EMNLP 2021), LoRA (Hu et al., ICLR 2022), and
+SpeechPrompt (Chang et al., INTERSPEECH 2022, DOI10.21437/Interspeech.2022-10610)
 are close frozen-model conditioning precedents. Official anthology/author-source
-records and arXiv metadata were checked; the initial404 lookups remain documented.
+records and arXiv metadata were checked; the initial 404 lookups remain documented.
 ContentVec and Voicebox further constrain broad conditioning/infilling novelty.
 A low-rank map or extended effective support is not an original contribution by
 itself. A useful contribution would need a reproducible context-specific advantage
@@ -290,7 +292,7 @@ beyond a direct predictor and validated selective interventions.
 
 The cheapest next decisive experiment must target the actual failed contrast, on
 new recordings under a new frozen protocol, not tune these validation results.
-A single same-head true-B versus fixed speaker/text-permuted-B comparison on12 new
+A single same-head true-B versus fixed speaker/text-permuted-B comparison on 12 new
 recordings would directly falsify reliance on B without training another architecture.
 It would diagnose context use, not rescue a failed gate or certify speaker/content
 control. Do not execute it automatically after failure. If only the short-gap guard
@@ -306,13 +308,13 @@ measures predictive latent behavior only.
 
 The original next-session protocol was preserved and a separate amendment added
 expanded disjoint data, a full-capacity positional-prior control, a direct attention
-head and short-gap guardrails. Frozen manifests contain144 fit,36 validation and48
+head and short-gap guardrails. Frozen manifests contain 144 fit, 36 validation and 48
 sealed test recordings. Existing latents were insufficient as decoder input states;
 strictly excluded student states were cached once per required horizon.
 
 Fit-only preflight passed identity, gradient, frozen-weight, exclusion and crop
-checks. The timing rule fixed200 epochs without validation selection. Four models
-with12,288 trainable weights each use three seeds. {result}
+checks. The timing rule fixed 200 epochs without validation selection. Four models
+with 12,288 trainable weights each use three seeds. {result}
 
 [Generated report](CONDITIONAL_PREDICTION_REPORT.md) · [Checks](tlp07/verification.csv)
 · [Actual commands and clocks](tlp07/execution.csv) · [Amended protocol](../research/TLP07_AMENDMENT.md).

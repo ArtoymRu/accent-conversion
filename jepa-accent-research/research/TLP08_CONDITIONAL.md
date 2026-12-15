@@ -18,9 +18,12 @@ for speaker identity. Keep readout development off the sealed test cohort.
    95% speaker-bootstrap bound above label-uniform chance+.10. Report exclusions,
    unseen phones and majority baseline. If it fails, no alternative probe search.
 2. Speaker: enrollment cosine verification using clean teacher gap statistics,
-   with three enrollment prompts and three disjoint probe prompts per validation
-   speaker. Any channel scaling is FIT-only. Require AUC>.75, lower95% speaker
-   bootstrap bound>.5 and EER<.25. No enrollment/probe duplicate or shared audio.
+   with three enrollment prompts and three disjoint probe prompts per held-out
+   speaker. Include same-L1, same-sex impostors so the readout cannot pass merely
+   by identifying L1 or sex. The current six validation speakers (one per L1, all
+   female) cannot alone provide this control; an additional independently held-out
+   matched-speaker cohort is a prerequisite, not permission to reinterpret L1. Any channel scaling is FIT-only. Require AUC>.75, lower95% speaker
+   bootstrap bound>.5 and EER<.25 for both unrestricted and matched impostors. No enrollment/probe duplicate or shared audio.
    If it fails, report that these targets cannot support this speaker readout.
 
 Fix actual readout manifests/hashes before fitting these readouts. Their apparent
