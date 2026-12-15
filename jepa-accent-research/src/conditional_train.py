@@ -90,7 +90,7 @@ def select(data,indices,method):
 
 
 def loss_fn(pred,target,residual,mask):
-    nmse=((pred-target).square().sum((1,2))/target.square().sum((1,2)).mean()
+    nmse=((pred-target).square().sum((1,2))/target.square().sum((1,2))).mean()
     penalty=pred.new_zeros(()) if residual is None else .001*(residual.square().mean()/mask.square().mean().clamp_min(1e-8))
     return nmse+penalty,nmse,penalty
 

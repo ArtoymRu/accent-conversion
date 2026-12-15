@@ -80,7 +80,7 @@ def load_index(role):
 @torch.inference_mode()
 def extract(role):
     c,contract=cache_contract();torch.set_num_threads(2);torch.manual_seed(17);torch.use_deterministic_algorithms(True)
-    d=pd.read_csv(R/'manifest.csv');d=d[d.role=='fit'].head(2) if role=='pilot' else d[d.role==role]
+    d=pd.read_csv(R/'manifest.csv');d=d[d.role=='fit'].groupby('speaker',sort=False).head(1).head(2) if role=='pilot' else d[d.role==role]
     assert role in ['pilot','fit','validation','test']
     if role=='test':assert json.load(open(R/'validation_gate.txt'))['passed']
     proc,net=build('jepa',True,components=True);teacher,w=extras(net);w=load_decoder(w);rows=[];start=time.perf_counter()
