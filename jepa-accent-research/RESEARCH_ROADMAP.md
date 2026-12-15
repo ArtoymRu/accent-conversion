@@ -38,7 +38,8 @@ objective remains open. No new experimental phase has completed.
 TLP-03, TLP-04, the support audit, the single-use external test and direct mask
 seeding completed. Numerical checks passed; the external statistical gate and
 seeding mechanism did not. Do not tune on external LibriSpeech. New private arrays
-are versioned separately; see the [report](results/PREDICTIVE_MECHANISM_REPORT.md)
+are preserved locally; their off-host backup is partial pending explicit approval
+for the signed S3 transfer host; see the [report](results/PREDICTIVE_MECHANISM_REPORT.md)
 and RESUME.md. [TLP-07](research/TLP06_NEXT.md) is NOT RUN and defines a training-only
 calibration gate before any further test inference. No validated original method
 or independent attribute-control result exists yet; no synthesis is scheduled.

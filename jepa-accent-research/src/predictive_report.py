@@ -310,15 +310,15 @@ research direction remains predictive control, not an assumed metric-only paper.
 
 ## 8. Costs, preservation and remaining limitations
 
-Timed scientific extraction/evaluation/audit invocations total **{experiments.seconds.sum():.2f}s**
-({experiments.seconds.sum()/60:.2f}min), including the separate smoke run and synthetic
+Timed scientific extraction/evaluation/audit invocations total **{experiments.seconds.sum():.2f} s**
+({experiments.seconds.sum()/60:.2f} min), including the separate smoke run and synthetic
 decoder audit. All recorded continuation invocations, including recovery failures,
 preparation, checks, figures and available backup/report stages, total
-{timing.seconds.sum():.2f}s at generation time. [Per-process timings](predictive_execution.csv).
+{timing.seconds.sum():.2f} s at generation time. [Per-process timings](predictive_execution.csv).
 Development and direct downloads were not separately timed; never treat the ledger
 as the entire session duration. The L2 test partition (64,688,921 bytes) was downloaded
 before checking source_split and was not needed; it is not counted as an experimental
-cohort. Only the train/validation partitions supplied the24 selected clips. No paid
+cohort. Only the train/validation partitions supplied the 24 selected clips. No paid
 compute, foundation training, waveform synthesis or baseline sweep ran.
 
 {backuptext}
@@ -331,9 +331,10 @@ no raw audio, private NPZ tensors, weights or credentials. The older snapshot is
 unchanged. New arrays are private, with dataset notices and locked source material.
 
 Limitations: one pretrained release; tiny repeatedly inspected developmental cohort;
-only2 development prompts; shared-prompt dependencies beyond speaker bootstrap;
+only 2 development prompts; shared-prompt dependencies beyond speaker bootstrap;
 context-dependent, time-normalized teacher targets; token-count rather than exact
-raw-sample-count matching; no isolated normalization ablation; a small external
+raw-sample-count matching; no isolated normalization ablation; no phonetic alignment or center-silence exclusion
+beyond paired gaps and recorded RMS; a small external
 cohort with a failed narrow transfer gate; no verified attribute evaluator;
 synthetic decoder influence checks are not speech-quality evidence. All negative
 and ambiguous outcomes are retained.
