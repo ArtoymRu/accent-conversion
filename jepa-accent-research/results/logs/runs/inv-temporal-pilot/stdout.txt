@@ -1,0 +1,9 @@
+1 ERMS arctic_a0011 reused False s 25.361 RSS KiB 1746628
+2 ERMS arctic_a0097 reused False s 25.345 RSS KiB 1771692
+3 NCC arctic_a0011 reused False s 24.919 RSS KiB 1771692
+4 NCC arctic_a0097 reused False s 25.625 RSS KiB 1771692
+5 RRBI arctic_a0011 reused False s 22.622 RSS KiB 1771692
+6 RRBI arctic_a0097 reused False s 25.944 RSS KiB 1771692
+7 THV arctic_a0011 reused False s 23.998 RSS KiB 1771692
+8 THV arctic_a0097 reused False s 28.351 RSS KiB 1771692
+wall 207.57992109899988 cpu 370.565562219 peak_kib 1771692

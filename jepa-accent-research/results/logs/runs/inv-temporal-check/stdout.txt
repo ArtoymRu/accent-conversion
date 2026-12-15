@@ -1,0 +1,13 @@
+      space family    mean      low    high
+        ema     AM 0.02950  0.01427 0.04636
+        ema     FM 0.06236  0.03321 0.10391
+  predictor     AM 0.04102  0.01594 0.09930
+  predictor     FM 0.14344  0.03485 0.32652
+    student     AM 0.03323  0.01930 0.04865
+    student     FM 0.06898  0.04703 0.09680
+student_gap     AM 0.02825 -0.01373 0.07415
+student_gap     FM 0.06913 -0.01892 0.11695
+     target     AM 0.05069  0.03117 0.07308
+     target     FM 0.07615  0.04935 0.11739
+ target_gap     AM 0.04956  0.00953 0.09522
+ target_gap     FM 0.04889  0.00050 0.10168
