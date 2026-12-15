@@ -27,3 +27,14 @@ The [training-only screen](results/tlp02/screen.csv) supports coarse text alignm
 | E · abandon | No original architecture claim remains | Abandon this metric hypothesis if retrieval tracks temporal corruption consistently or fails to transfer | Prevents expensive synthesis on weak proxies | Explicit stopping option |
 
 [Original literature](research/LITERATURE_REVIEW.md) · [Report and next falsifier](results/TEMPORAL_REPORT.md). None of these decisions authorizes a larger download or synthesis.
+
+## Predictive control continuation — recovery blocked
+
+The current authorized direction is predictive mechanism understanding and control;
+metric validity is a prerequisite, not a commitment to a metric-only paper.
+TLP-03 is preregistered and its implementation prepared, but NOT RUN because the
+Cloud proxy denied Hugging Face and the published policy rejected the grant.
+Do not substitute old scalar moments for the missing frame tensors. TLP-04's
+availability × horizon factorial is proposed; TLP-05 and TLP-06 remain conditional.
+No new scientific result or method novelty is established. See
+[consolidated report](results/PREDICTIVE_MECHANISM_REPORT.md).

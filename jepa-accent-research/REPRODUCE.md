@@ -191,3 +191,20 @@ Run python -m src.registry to regenerate the family list and process index after
 The [cache-free replay](results/logs/runs/temporal-clean-audit/) ran python -m src.replay_checks through the recorder in a separate detached checkout without cache/. It checks regeneration of both later journal sections and tracked numerical tables. This verifies reductions on the same machine. It is not a fresh model run.
 
 To keep the minimum data for the proposed order test, after JEPA temporal extraction run python -m src.gap_export /private/path/TLP01-gaps.npz with a new output path. The [digest and dimensions](results/tlp01/export.csv) describe an archive with only test audio identifiers (SHA-256), predicted frames and EMA reference frames, in manifest test order. It omits waveforms, weights, training features, HuBERT and full trajectories. It does not replace the full archive. Keep it privately, subject to [source terms](SOURCES.md), and verify its digest after copying to independent storage. An export on the current host alone provides no off-host redundancy.
+
+## TLP-03 continuation
+
+Use huggingface_hub 1.33.0 and the protected HF_TOKEN binding. The Cloud policy
+must allow Hugging Face before restoration; a proxy 403 is not evidence of a bad
+token. No token values belong in commands or logs.
+
+```bash
+python -m src.record predictive-restore python restore_jepa.py --mode compact --out cache/JEPA-f440cf3
+python -m src.record tlp03-corrupt python -m src.temporal_corruption cache/JEPA-f440cf3/exports/TLP01-gaps.npz
+```
+
+The second command has NOT RUN. Protocol: research/TLP03.md. Outputs are separate
+from TLP-01. To regenerate only the corrected scale status and this continuation's
+journal entry without unavailable raw corpus partitions, use
+`python -m src.predictive_status`. Do not run that blocked-status generator after
+real experiments without updating it to consume the new verified artifacts.

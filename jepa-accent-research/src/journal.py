@@ -2,13 +2,20 @@
 
 import json
 from pathlib import Path
-import pandas as pd
-import pyarrow.parquet as pq
-from .corpus import CHECKS
-from .real import OUT, LOG, panel
+from .entries import update
+
+SCALE_STATUS = "Full-panel per-encoder JEPA and HuBERT experiments completed; see [per-model records](pause.md). The five-encoder comparative analysis is incomplete and paused."
+
+
+def refresh_scale_status():
+    update(Path("results/research_journal.md"), "## Scale\n\n" + SCALE_STATUS + "\n")
 
 
 def run():
+    import pandas as pd
+    import pyarrow.parquet as pq
+    from .corpus import CHECKS
+    from .real import OUT, LOG, panel
     corpus = pd.concat(
         [
             pq.read_table(
@@ -84,7 +91,7 @@ The [original extension run](logs/runs/extended-mappings-jepa/stderr.txt) stoppe
         d = OUT / stage
         if not (d / "verification.csv.gz").exists():
             if stage == "scale":
-                text += "\n## Scale\n\nFull-panel per-encoder JEPA and HuBERT experiments completed; see [per-model records](pause.md). The five-encoder comparative analysis is incomplete and paused.\n"
+                text += "\n## Scale\n\n" + SCALE_STATUS + "\n"
             else:
                 text += f"\n## {stage.title()}\n\nVerified comparative analysis — NOT RUN.\n"
             continue
@@ -114,4 +121,5 @@ At the same JEPA state, recall after centroid shift was {t.loc['Centroid','retri
 
 
 if __name__ == "__main__":
-    run()
+    import sys
+    refresh_scale_status() if "--status-only" in sys.argv else run()

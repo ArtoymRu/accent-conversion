@@ -17,3 +17,18 @@ For missing-context prediction include paired holes of equal duration, balanced 
 ## Current handoff
 
 [CLP-02 and TLP-01](results/TEMPORAL_REPORT.md) are verified by recomputation. The TLP-02 training-only screen is complete. Conditional fits are NOT RUN. Select direction D in the [decision matrix](DECISIONS.md). Before further inference, preregister a paired temporal reversal of the stored decoder output and a rule for rejecting the shortcut explanation. If warranted, use a fresh cohort and a matched local reference. One pilot on a repeatedly inspected corpus is insufficient for a paper. A release-specific metric study needs evidence that the effect persists with other representations.
+
+## Latest continuation
+
+1. Unblock the published Cloud network policy for the authorized private Hugging
+   Face bucket, then restore compact mode and verify every selected SHA-256.
+2. Execute committed [TLP-03](research/TLP03.md) without changing its endpoints
+   after inspecting results. The current implementation has no data-derived outputs.
+3. If metric controls pass, freeze and run the bounded
+   [TLP-04 context factorial](research/TLP04.md), preserving acoustic exclusion.
+4. Only a nontrivial result justifies external replication and mechanism selection.
+   Continue targeted primary-source literature verification before novelty claims.
+
+[Current consolidated status](results/PREDICTIVE_MECHANISM_REPORT.md). This supersedes
+the prior preference for a metric-only paper; the broader predictive-control
+objective remains open. No new experimental phase has completed.

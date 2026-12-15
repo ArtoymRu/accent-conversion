@@ -281,6 +281,14 @@ def build():
             verified if exists else "NOT RUN" if not active else "PENDING",
             decision,
         )
+    for code, parent, hypothesis, protocol, decision in [
+        ("TLP-03", "TLP-01", "Do gap metrics detect temporal corruption?", "research/TLP03.md", "Restore SHA-pinned export before evaluation"),
+        ("TLP-04", "TLP-03", "How do context availability and horizon affect prediction?", "research/TLP04.md", "Proposed factorial; freeze exact config after metric gate"),
+        ("TLP-05", "TLP-04", "Does a nontrivial predictive effect transfer externally?", "RESEARCH_ROADMAP.md", "Conditional; no qualifying new finding"),
+        ("TLP-06", "TLP-04", "Can context-dependent prediction support control?", "results/PREDICTIVE_MECHANISM_REPORT.md", "No mechanism selected without evidence"),
+    ]:
+        add(code, parent, hypothesis, "NOT RUN", ["jepa"], protocol, None,
+            "results/PREDICTIVE_MECHANISM_REPORT.md", "NOT RUN", decision)
     assert len(families) == len({v["id"] for v in families})
     pd.DataFrame(families).to_csv("EXPERIMENT_REGISTRY.csv", index=False)
     pd.DataFrame(runs.values()).to_csv(R / "recovery/ledger.csv", index=False)
