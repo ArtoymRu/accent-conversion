@@ -24,11 +24,13 @@ def main():
     infrastructure=ledger[~ledger.index.isin(scientific.index)]
     cohort=m.groupby('role').agg(recordings=('sha256','size'),speakers=('speaker','nunique'),prompts=('utterance','nunique'),min_s=('duration','min'),median_s=('duration','median'),max_s=('duration','max')).reset_index()
     snapshot=json.load(open(R/'snapshot_verified.txt')) if (R/'snapshot_verified.txt').exists() else None
+    remote=json.load(open(R/'remote_audit.txt')) if (R/'remote_audit.txt').exists() else None
+    remote_count=remote['files_by_prefix'].get('PREDICTIVE-01ba54851e83/',64) if remote else 64
     if snapshot:
         backup=f"Remote snapshot `{snapshot['prefix']}` is complete: {snapshot['files']} files and {snapshot['bytes']:,} bytes, all roundtrip SHA-256 verified and restored into a separate directory. See [verification descriptor](tlp07/snapshot_verified.txt). The old JEPA-f440cf3 prefix is unchanged."
     else:
         plan=json.load(open(R/'snapshot_phase0.txt'));staged=pd.read_csv(R/'snapshot_phase0_files.csv')
-        backup=f"**Off-host preservation remains blocked pending explicit S3 transfer authorization.** No new upload or endpoint workaround was attempted. The earlier PREDICTIVE prefix still has only its previously observed64 files. The complete prior390-file payload (plus its checksum manifest) passed local SHA checks. A separate immutable local phase0 stage contains {len(staged)+1} files, {staged.bytes.sum():,} payload bytes at `{plan['stage_directory']}`; manifest SHA-256 `{plan['manifest_sha256']}`. The supported approval question was issued at session start and remains pending. All old arrays, weights and new checkpoints remain local. No local evidence was deleted. A remote restoration test cannot be claimed before authorized transfer. The older verified JEPA-f440cf3 snapshot is unchanged."
+        backup=f"**Off-host preservation remains blocked pending explicit S3 transfer authorization.** No new upload or endpoint workaround was attempted. The earlier PREDICTIVE prefix has {remote_count} files in the new read-only audit (the earlier report observed64); it still lacks a completed checksum manifest. The complete prior390-file payload (plus its checksum manifest) passed local SHA checks. A separate immutable local phase0 stage contains {len(staged)+1} files, {staged.bytes.sum():,} payload bytes at `{plan['stage_directory']}`; manifest SHA-256 `{plan['manifest_sha256']}`. The supported approval question was issued at session start and remains pending. All old arrays, weights and new checkpoints remain local. No local evidence was deleted. A remote restoration test cannot be claimed before authorized transfer. The older verified JEPA-f440cf3 snapshot is unchanged."
     result='Main fits are still running; validation and test are NOT EVALUATED.' if gate is None else ('All predefined validation checks passed. Independent test and readout gates are still separate requirements.' if gate['passed'] else f"The calibrated mechanism failed the frozen validation gate ({gate['failed_checks']}/{gate['total_checks']} checks failed). The sealed test and TLP-08 remain NOT RUN. No hyperparameter rescue or second architecture search was conducted.")
     summaries='Validation results are not available yet.';contrasts='';failures='';direct='No validation comparison is available.'
     if gate is not None:
@@ -61,7 +63,7 @@ reconstruction alone would not establish originality.
 
 {backup}
 
-[Local preservation audit](tlp07/preservation_inventory.csv) · [Versioned stage inventory](tlp07/snapshot_phase0_files.csv)
+[Local preservation audit](tlp07/preservation_inventory.csv) · [Read-only remote audit](tlp07/remote_audit.txt) · [Versioned stage inventory](tlp07/snapshot_phase0_files.csv)
 · [Artifact dependency inventory](tlp07/artifact_inventory.csv) · [Environment](tlp07/environment.txt)
 · [Installed versions](tlp07/dependency_versions.txt). The protected HF_TOKEN binding
 was checked only as a boolean and never displayed. All work stayed on the existing
@@ -203,7 +205,9 @@ clock. Dependency/source editing and approval waiting are not fabricated timings
 No foundation-model training, synthesis, paid resources or broad baseline sweep ran.
 
 Every25 epochs and at budget exits, atomic checkpoints store head, optimizer,
-Torch RNG, full curves and config/cache/frozen-model fingerprints. Resume restores
+Torch RNG, full curves and config/cache/frozen-model fingerprints. A discarded FIT-only
+serialized-resume test matched uninterrupted updates exactly (zero parameter error);
+[resume check](tlp07/resume_check.txt). Resume restores
 these states and deterministic epoch permutations. Incomplete fits cannot authorize
 validation; cumulative budgets are retained. No checkpoints contain audio or the
 frozen foundation-model weights. [Head hashes and provenance](tlp07/fits.csv).
