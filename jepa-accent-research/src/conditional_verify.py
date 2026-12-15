@@ -65,6 +65,9 @@ def verify():
         path=R/(role+'_individual.csv.gz')
         if not path.exists():continue
         raw=pd.read_csv(path);assert np.isfinite(raw[['nmse','velocity','center_cosine','variance']]).all().all()
+        expected_cases=int(m.role.eq(role).sum());assert len(raw)==expected_cases*5*6*3
+        assert not raw.duplicated(['method','seed','horizon','region','sha256']).any()
+        assert raw.groupby(['method','seed','horizon','region']).size().eq(expected_cases).all()
         predictions={}
         for p in (K/'predictions').glob(role+'-*.npz'):
             parts=p.stem.split('-');_,method,seed,length=parts;seed=int(seed);length=int(length)

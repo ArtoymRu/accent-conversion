@@ -6,6 +6,15 @@ from src.conditional_train import Direct
 
 
 class ConditionalControls(unittest.TestCase):
+    def test_restore_refuses_unverified_snapshot_without_writing(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from restore_conditional import main
+        with TemporaryDirectory() as temporary:
+            root=Path(temporary);output=root/'restored'
+            with self.assertRaises(SystemExit):main(root/'missing.txt',output)
+            self.assertFalse(output.exists())
+
     def test_boundary_velocity_excludes_removed_interval(self):
         x=np.zeros((32,4));x[21:]=1
         q=regional_quality(x,x,'boundary')

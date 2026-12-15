@@ -71,7 +71,7 @@ reconstruction alone would not establish originality.
 
 {backup}
 
-[Local preservation audit](tlp07/preservation_inventory.csv) · [Read-only remote audit](tlp07/remote_audit.txt) · [Versioned stage inventory](tlp07/snapshot_phase0_files.csv)
+[Local preservation audit](tlp07/preservation_inventory.csv) · [Read-only remote audit](tlp07/remote_audit.txt) · [Versioned stage inventory](tlp07/snapshot_{stage_label}_files.csv)
 · [Artifact dependency inventory](tlp07/artifact_inventory.csv) · [Environment](tlp07/environment.txt)
 · [Installed versions](tlp07/dependency_versions.txt). The protected HF_TOKEN binding
 was checked only as a boolean and never displayed. All work stayed on the existing
@@ -85,7 +85,7 @@ capabilities; the remote steps are not executed without destination authorizatio
 
 ## 2. What ran and what remains conditional
 
-* Phase 0 audited390 prior staged artifacts and the pinned older manifest, checked
+* Phase 0 audited 390 prior staged artifacts and the pinned older manifest, checked
   local storage, credentials binding, process state and remote Git head. New immutable
   local staging preserves the older evidence independently of later code changes.
 * Metadata-only selection locked 144 fit, 36 validation and 48 test recordings.
