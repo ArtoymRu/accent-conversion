@@ -372,3 +372,69 @@ sha256sum -c results/invariance/SHA256SUMS
 Use the last command on the distributed checkout before rerunning. New clocks and machine metadata will change hashes. The historical private-file check reflects the state of this workspace. A different recovery environment may have different prior files. Retain those differences.
 
 The INV result tables intentionally keep every layer, raw and normalized loss, and individual clip. For example, static_dev_jepa.csv contains all states and conditions, gaps_dev.csv excludes unsupported fidelity values, effects_dev.csv contains paired predictor-minus-reference contrasts, and profiles_pilot.csv is based on eight clips. Temporal extraction marks harmonic=0 as an unused placeholder for isolated short gaps. The reduction excludes those entries. The matched smoothing diagnostic fits its interpolation on clean inputs only. No post-hoc diagnostic changes the original pass criterion.
+
+## GEO replay
+
+Use the research branch from this directory. Verify the distributed checkout before replay. Runs replace derived tables and update machine-dependent timings. To verify the older INV manifest after the evolving registry and handoff documents changed, use their original Git versions. The second command checks the old tree entirely in memory, with no checkout changes.
+
+~~~bash
+sha256sum -c results/geometry/SHA256SUMS
+python - <<'PY'
+import hashlib, subprocess
+base = '6d0fc00ec923ad02e81d7a8ea7e90576b11e7c0d'
+def blob(path):
+    return subprocess.check_output(['git', 'show', base + ':jepa-accent-research/' + path])
+for row in blob('results/invariance/SHA256SUMS').decode().splitlines():
+    h, name = row.split(maxsplit=1)
+    assert hashlib.sha256(blob(name)).hexdigest() == h, name
+PY
+~~~
+
+Use the [INV environment](results/invariance/environment.txt) on x86 Linux, Python 3.12 and a two-core CPU. Allow ~6 GiB free for fresh public data and local caches. Read [terms and pinned custom encoder source](SOURCES.md) before enabling the Speech-JEPA loader. The recorded run used verified, already-present weights and corpus shards. The public preparation script rechecks these hashes and can fetch missing pinned inputs. The network download path was not exercised in GEO. No private bucket is needed for the numerical replay.
+
+~~~bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt transformers==5.2.0 huggingface_hub==1.33.0 soundfile==0.14.0 pyarrow==22.0.0 praat-parselmouth==0.4.7 safetensors==0.8.0 tokenizers==0.22.2
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+export SNAPSHOTS="$PWD/cache/invariance/snapshots" HF_HOME="$PWD/cache/hf"
+export HF_HUB_DISABLE_PROGRESS_BARS=1 MPLCONFIGDIR=/tmp/geo-mpl
+python -m src.geo_public
+~~~
+
+GEO consumes the 192 earlier sparse reference NPZs indexed by results/invariance/static_dev_*_inventory.csv. Skip the following block when they are present and verified. On a fresh host only, rebuild the original INV static archives first. They bundle the clean references with previous static reductions. This extra reconstruction cost is outside the recorded GEO runtime. Use a disposable copy for this step so the immutable old Git tables remain available. Save the original inventory bytes in memory and restore the tracked static tables after rebuilding. Exact NPZ hashes and paths are enforced by GEO, so differences in library versions or numerical kernels may block strict replay.
+
+~~~bash
+python - <<'PY'
+import subprocess
+from pathlib import Path
+for m in ('jepa', 'hubert', 'wavlm', 'data2vec'):
+    paths = list(Path('results/invariance').glob('static_dev_'+m+'*.csv'))
+    original = {p:p.read_bytes() for p in paths}
+    try:
+        subprocess.run(['python','-m','src.inv_run','static','dev',m],check=True)
+    finally:
+        for p, data in original.items():
+            if p.read_bytes() != data:
+                p.write_bytes(data)
+PY
+~~~
+
+Run the clean GEO stages. The extraction contract includes source, software, processor, model, panel and audio hashes. Completed trajectories are reused only with matching sidecars and sampled states. The original public-check process ran after analysis to validate the preparation utility. See [exact chronology](results/geometry/execution.csv) and [per-run metadata](results/logs/runs/geo-geometry/run.json). The optional read-only geo_recovery audit separately requires the historical private inputs and an authorized HF_TOKEN binding. It is not a reconstruction prerequisite.
+
+~~~bash
+set -e
+export HF_HUB_OFFLINE=1
+for model in jepa hubert wavlm data2vec
+do
+  python -m src.record geo-extract-$model python -m src.geo_extract "$model"
+done
+python -m src.record geo-geometry python -m src.geo_geometry
+python -m src.record geo-information python -m src.geo_info
+python -m src.record geo-affine python -m src.geo_affine
+python -m src.record geo-check python -m src.geo_check
+python -m src.record geo-plot-final python -m src.geo_plot
+~~~
+
+For a figures-only rebuild, run just python -m src.geo_plot after installing requirements.txt. It reads the tracked CSV and gzip tables. Compare [replay errors](results/geometry/replay.csv), [paired contrasts](results/geometry/information_contrasts.csv) and [gates](results/geometry/gates.csv). The historical artifact inventory and frozen registry are maintained by src.geo_inventory on the original host. The command verifies local caches, includes literature scratch hashes, and assumes the 12 original run names. It is unnecessary for replay. The [inventory](results/geometry/artifact_inventory.csv) and companion SHA256SUMS distinguish ignored local data from tracked evidence. A local checksum is insufficient evidence of a remote backup.

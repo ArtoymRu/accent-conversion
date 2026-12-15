@@ -75,7 +75,7 @@ Verification averages genuine-over-impostor cosine wins over three disjoint enro
 
 | Layer 12, raw task units | A/B | C mean | D residual | E mixed |
 |---|---:|---:|---:|---:|
-| Phone · Speech-JEPA | .553 | .060 | .542 | — |
+| Phone · Speech-JEPA | .552 | .060 | .542 | — |
 | Phone · HuBERT | .566 | .072 | .563 | — |
 | Phone · WavLM | .567 | .075 | .566 | — |
 | Phone · data2vec | .396 | .081 | .397 | — |

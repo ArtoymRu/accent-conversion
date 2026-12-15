@@ -1,6 +1,14 @@
+# Global and local speech information
+
+[Development report](results/GEOMETRY_REPORT.md) · [Protocol](research/GEOMETRY_PROTOCOL.md) · [Literature screen](research/GEOMETRY_LITERATURE_REVIEW.md) · [Four figures](results/geometry/figures/) · [Replay](REPRODUCE.md#geo-replay)
+
+**NO-GO.** Speech-JEPA Base has a large shared offset. Corpus centering recovers the clean cosine score while the allocation of phone and speaker readouts misses the prespecified thresholds. GEO-03 was not triggered. This closes the direction.
+
+---
+
 # Acoustic invariance and temporal selectivity of Speech-JEPA
 
-[Current report](results/INVARIANCE_REPORT.md) · [Protocol](research/INVARIANCE_PROTOCOL.md) · [InsideSSL review](research/INVARIANCE_LITERATURE_REVIEW.md) · [Reproduce](REPRODUCE.md#invariance--frozen-development-runs)
+[Earlier report](results/INVARIANCE_REPORT.md) · [Protocol](research/INVARIANCE_PROTOCOL.md) · [InsideSSL review](research/INVARIANCE_LITERATURE_REVIEW.md) · [Reproduce](REPRODUCE.md#invariance--frozen-development-runs)
 
 The 48-recording development study failed its predictive invariance gate. Mask geometry affects fidelity, and clean frame discrimination changes sharply with layer. No external confirmation, new training or TLP-07 test access. [Recovery status](RESUME.md) supersedes previous local availability claims for this checkout.
 

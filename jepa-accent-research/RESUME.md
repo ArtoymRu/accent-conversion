@@ -1,6 +1,16 @@
+# Global and local speech information
+
+[Development report](results/GEOMETRY_REPORT.md) · [Protocol](research/GEOMETRY_PROTOCOL.md) · [Literature screen](research/GEOMETRY_LITERATURE_REVIEW.md) · [Four figures](results/geometry/figures/) · [Replay](REPRODUCE.md#geo-replay)
+
+**NO-GO.** Speech-JEPA Base has a large shared offset. Corpus centering recovers the clean cosine score while the allocation of phone and speaker readouts misses the prespecified thresholds. GEO-03 was not triggered. This closes the direction.
+
+---
+
+The [GEO inventory](results/geometry/artifact_inventory.csv) supersedes host availability notes below for this run. All 192 full trajectories and sidecars are local only under ignored cache/geo. The old [private bucket check](results/logs/runs/geo-recovery/stdout.txt) verifies a manifest and partial listing. Historical originals remain unavailable, including all 400 TLP-07 entries. No remote GEO copy was attempted. Preserve local caches. The previous INV and earlier handoffs below are historical.
+
 # Invariance handoff
 
-Start at [the current report](results/INVARIANCE_REPORT.md), [execution table](results/invariance/execution.csv) and [reproduction instructions](REPRODUCE.md). The active hypothesis failed its development gate. No new training, external confirmation or unsealing. The four-versus-eight gap difference and clean mean-direction diagnostic are exploratory. Keep all previous negative findings.
+Start at [the INV report](results/INVARIANCE_REPORT.md), [execution table](results/invariance/execution.csv) and [reproduction instructions](REPRODUCE.md). The active hypothesis failed its development gate. No new training, external confirmation or unsealing. The four-versus-eight gap difference and clean mean-direction diagnostic are exploratory. Keep all previous negative findings.
 
 This Cloud checkout was recovered from eb414d8. Before restoration it contained **no prior ignored research cache**. Earlier descriptions of locally staged complete snapshots apply to another host. Read-only inspection confirmed the older JEPA manifest digest. We restored its encoder/decoder inputs and independently matched 96 partial predictive objects against the prior Git inventory in a separate ignored directory. No conditional prefix appeared. [Availability by file](results/invariance/historical_availability.csv) · [private inventory and hashes](results/invariance/private_files.csv) · [bucket audit](results/invariance/remote.txt).
 

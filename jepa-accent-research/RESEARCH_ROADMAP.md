@@ -68,3 +68,7 @@ all current artifacts are retained locally and old remote snapshots are unchange
 Use the [InsideSSL review](research/INVARIANCE_LITERATURE_REVIEW.md), [frozen design](research/INVARIANCE_PROTOCOL.md) and [development report](results/INVARIANCE_REPORT.md). Stop the predictive-invariance claim at the development gate. Preserve the layer geometry, target-switch and short-gap results. No adapter rescue, TLP-08, sealed-test use or large benchmark.
 
 A future hypothesis could ask whether prediction error is minimized near the training recipe's ten mask tokens, controlling for overlapping convolution windows, the scored target positions, decoder reach and retained speech dynamics. The four/eight comparison motivated this hypothesis. It cannot confirm it. A new protocol must separate acoustic support from decoder token count and fix prompt and speaker splits before extraction. Only independently stable, nontrivial effects justify external confirmation.
+
+## GEO closeout · 2026-12-15
+
+The [development study](results/GEOMETRY_REPORT.md) reproduced the 6d0fc00 geometry and completed the controlled information tests. GEO-00, GEO-01 and GEO-02 are complete. GEO-03 was conditional and remains unrun. The direction is closed with NO-GO. Earlier suggestions are historical and have no active follow-up in this iteration.

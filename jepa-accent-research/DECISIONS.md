@@ -86,3 +86,7 @@ old evidence was deleted. [Full report](results/CONDITIONAL_PREDICTION_REPORT.md
 InsideSSL covers layer-wise acoustic robustness. Our 48-clip paired development study found no reliable reduction of noise sensitivity from EMA target to masked prediction. The primary contrast changed sign by horizon, the eight-frame interval spanned zero, and the nearest prespecified smoother missed the fidelity tolerance. Constant-output retrieval remained saturated. Reject advancement, preserve exploratory rate profiles, and keep the TLP-07 test sealed. Clean vector geometry and differing mask lengths deserve controls in any redesign. No objective-level or linguistic abstraction claim follows. [Evidence](results/INVARIANCE_REPORT.md)
 
 The original complete staging directories are absent from the current checkout. A read-only partial restore matched 96/390 predictive payload entries. No remote completion marker or conditional snapshot was found. No signed S3 grant was assumed.
+
+## GEO-00 to GEO-03 · 2026-12-15
+
+**NO-GO.** At the final layer a shared offset accounts for the large clean soft-score change. The residual covariance concentrates, while the post-translation temporal share actually falls. The paired excess in phone skill gap (+.051) falls short of .10 and differs in sign against individual peers. Verification excess (−.033) is uncertain. L1 transfer is descriptive. [Evidence](results/GEOMETRY_REPORT.md) · [Decision table](results/geometry/gates.csv). Close this direction. No independent run or submission.
