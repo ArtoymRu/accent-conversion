@@ -120,6 +120,11 @@ aligned; no learned alignment or DTW parameter was selected.
 
 ![All controlled strength curves](tlp03/corruption_curves.png)
 
+Velocity cosine and centered cosine are invariant to positive rescaling of the
+centered trajectory: mean shrinkage preserves their values until the constant
+endpoint. They cannot detect amplitude collapse by themselves. Pair them with
+normalized error and variance; this invariance is also mathematical, not novel.
+
 The curves include disjoint local swaps, progressive shrinkage toward the gap mean,
 RMS-controlled noise and edge-replicated displacement. Smoothing variance follows
 (1−a)² by construction. Seeds are averaged within speaker before descriptive2,000
