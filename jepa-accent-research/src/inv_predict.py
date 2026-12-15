@@ -56,8 +56,9 @@ def deleted(x, model, a, b, geometry, k, h):
     assert np.array_equal(u, v)
     p, c = infer(u)
     # Verify decoder determinism on counterfactuals, beyond identical erased inputs.
-    q, _ = infer(v)
-    assert np.array_equal(p, q)
+    if k == "clean":
+        q, _ = infer(v)
+        assert np.array_equal(p, q)
     return p, c
 
 

@@ -1,0 +1,10 @@
+normalize True
+1 ERMS arctic_a0011 reused False s 11.645 RSS KiB 1078596
+2 ERMS arctic_a0097 reused False s 12.749 RSS KiB 1110684
+3 NCC arctic_a0011 reused False s 12.486 RSS KiB 1110684
+4 NCC arctic_a0097 reused False s 13.129 RSS KiB 1111072
+5 RRBI arctic_a0011 reused False s 11.701 RSS KiB 1114996
+6 RRBI arctic_a0097 reused False s 13.061 RSS KiB 1155332
+7 THV arctic_a0011 reused False s 11.806 RSS KiB 1155332
+8 THV arctic_a0097 reused False s 14.27 RSS KiB 1170284
+wall 105.9824443120001 cpu 132.032297231 peak_kib 1170284

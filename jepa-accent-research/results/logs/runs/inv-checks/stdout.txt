@@ -1,0 +1,7 @@
+official {'raw': [3.862090927440242], 'mi-lower-bound': [-0.00310204360084243]} local {'ce': np.float64(3.862090922929874), 'loss_norm': np.float64(1.0031020424293633), 'score': np.float64(-0.0031020424293632942), 'printed': np.float64(3.8392370366673734)}
+{'ce': np.float64(0.0022297129612102243), 'loss_norm': np.float64(0.000579124021172562), 'score': np.float64(0.9994208759788274), 'printed': np.float64(-6.106591699139123)}
+{'ce': np.float64(10.056584421508314), 'loss_norm': np.float64(2.6119997106193127), 'score': np.float64(-1.6119997106193127), 'printed': np.float64(10.056539047166691)}
+{'ce': np.float64(3.8501476017100593), 'loss_norm': np.float64(1.0000000000000002), 'score': np.float64(-2.220446049250313e-16), 'printed': np.float64(3.828641396489097)}
+data2vec 4fd2317db95a7d67d3e328647a06f3f90c1b30e2044024a56ccec18827841225 230 keys ['encoder', 'feature_extractor', 'feature_projection', 'masked_spec_embed']
+prediction keys []
+[{'family': 'AM', 'passed': True, 'min_amp': np.float64(0.19999999984165115), 'max_amp': np.float64(0.2000000010411532), 'max_freq_err': 1.7763568394002505e-15, 'min_retained': np.float64(0.9914879018704847), 'rms_ratio': np.float64(1.0064054400724298)}, {'family': 'FM', 'passed': True, 'min_amp': np.float64(1.8721316563684933), 'max_amp': np.float64(1.9955389056867614), 'max_freq_err': 1.7763568394002505e-15, 'min_retained': np.float64(0.9769314570851075), 'rms_ratio': np.float64(1.0646622371264556)}]
