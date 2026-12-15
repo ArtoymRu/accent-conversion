@@ -1,0 +1,6 @@
+{
+ "seed": 2718, "std": 0.005, "pitch": 2, "gain": 6, "temperature": 0.1,
+ "rates": [0.5,1,2,4,8], "phase": 0, "am": 0.2, "lengths": [4,8],
+ "bootstrap": 2000, "smooth": [3,7,13], "floor": 65, "ceiling": 450,
+ "source": "results/tlp07/manifest.csv", "models": ["jepa","hubert","wavlm","data2vec"]
+}

@@ -1,0 +1,6 @@
+2026-12-15 15:25:24.142170+00:00
+Bucket private verified
+Counter({'JEPA-f440cf3': 794, 'PREDICTIVE-01ba54851e83': 96, 'HF-START.md': 1, 'restore_jepa.py': 1})
+JEPA-f440cf3/SHA256SUMS 120219
+Pinned JEPA manifest matched b7074b8f1b3659663ce2d87248fffc3469a2190b62ece8e86bf8d29bd4364dcb
+elapsed_s 2.353907649000007
