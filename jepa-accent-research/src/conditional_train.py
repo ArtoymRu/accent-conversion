@@ -137,12 +137,13 @@ def pilot():
 def train():
     torch.set_num_threads(2);torch.use_deterministic_algorithms(True);c=json.load(open('configs/tlp07_training.json'));config_sha=sha('configs/tlp07_training.json')
     decoder,mask=decoder_load();decoder_sha=frozen_hash(decoder);data,index_sha=load_data('fit');allstart=time.perf_counter();fits=[]
+    spent_on_entry=sum(float(torch.load(p,weights_only=True)['elapsed_s']) for p in (K/'heads').glob('*.pt')) if (K/'heads').exists() else 0.
     for seed in c['seeds']:
         for method in c['methods']:
             path=K/'heads'/f'{method}-{seed}.pt';head=head_create(method,seed);opt=torch.optim.AdamW(head.parameters(),lr=c['lr'],weight_decay=c['weight_decay']);completed=0;elapsed_prior=0;curves=[]
             if path.exists():
                 old=torch.load(path,weights_only=True);assert old['config_sha256']==config_sha and old['fit_cache_index_sha256']==index_sha
-                head.load_state_dict(old['head']);opt.load_state_dict(old['optimizer']);completed=old['epoch'];elapsed_prior=old['elapsed_s'];curves=old['curves']
+                head.load_state_dict(old['head']);opt.load_state_dict(old['optimizer']);torch.set_rng_state(old['torch_rng_state']);completed=old['epoch'];elapsed_prior=old['elapsed_s'];curves=old['curves']
             start=time.perf_counter()
             for epoch in range(completed,c['epochs']):
                 sums=[]
@@ -156,7 +157,7 @@ def train():
                         opt.zero_grad(set_to_none=True);loss.backward();opt.step();sums.append((len(batch['B']),float(nmse.detach()),float(penalty.detach())))
                 count=sum(x[0] for x in sums);curves.append(dict(epoch=epoch+1,nmse=sum(n*v for n,v,p in sums)/count,penalty=sum(n*p for n,v,p in sums)/count))
                 elapsed=elapsed_prior+time.perf_counter()-start
-                budget=elapsed>c['per_fit_budget_s'] or time.perf_counter()-allstart>c['total_budget_s']
+                budget=elapsed>c['per_fit_budget_s'] or time.perf_counter()-allstart+spent_on_entry>c['total_budget_s']
                 if (epoch+1)%25==0 or epoch+1==c['epochs'] or budget:
                     assert frozen_hash(decoder)==decoder_sha and all(p.grad is None for p in decoder.parameters())
                     atomic_pt(path,dict(head=head.state_dict(),optimizer=opt.state_dict(),epoch=epoch+1,elapsed_s=elapsed,curves=curves,config_sha256=config_sha,fit_cache_index_sha256=index_sha,frozen_decoder_sha256=decoder_sha,method=method,seed=seed,torch_rng_state=torch.get_rng_state(),complete=epoch+1==c['epochs']))
