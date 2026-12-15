@@ -80,3 +80,9 @@ translation objective. No attribute-control or novelty claim is supported.
 The complete local evidence is hash-inventoried and staged; off-host transfer still
 requires the pending explicit S3 authorization. No workaround was attempted and no
 old evidence was deleted. [Full report](results/CONDITIONAL_PREDICTION_REPORT.md).
+
+## INV-00–05 • revise the hypothesis
+
+InsideSSL covers layer-wise acoustic robustness. Our 48-clip paired development study found no reliable reduction of noise sensitivity from EMA target to masked prediction. The primary contrast changed sign by horizon, the eight-frame interval spanned zero, and the nearest prespecified smoother missed the fidelity tolerance. Constant-output retrieval remained saturated. Reject advancement, preserve exploratory rate profiles, and keep the TLP-07 test sealed. Clean vector geometry and differing mask lengths deserve controls in any redesign. No objective-level or linguistic abstraction claim follows. [Evidence](results/INVARIANCE_REPORT.md)
+
+The original complete staging directories are absent from the current checkout. A read-only partial restore matched 96/390 predictive payload entries. No remote completion marker or conditional snapshot was found. No signed S3 grant was assumed.

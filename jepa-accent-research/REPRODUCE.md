@@ -358,3 +358,15 @@ python -m src.record inv-plot python -m src.inv_plot dev dev pilot
 ~~~
 
 To reproduce the upstream text audit, read the latex column at row 6391 of the pinned [public partition](https://huggingface.co/datasets/scholarweave/arxiv-latex/resolve/ec84d740ee21a502ebaa330dc450d777d5b027a8/arxiv_part_0046.parquet), using a Parquet range reader (row group 3, offset 391). Verify the ID, version and UTF-8 hash in the review before relying on the equations. No publisher PDF or copyrighted figures are bundled.
+
+Supplementary diagnostics (run after the corresponding caches exist) and final audit follow. Window, drive, discrimination, geometry and interpolation checks were exploratory. They do not change the frozen decision rule. The execution index is generated after the scientific runs, excluding the inventory process itself. SHA256SUMS covers the final invariance tables, figures, config, code, report, protocol, review and execution logs. Verify it from this directory.
+
+~~~bash
+python -m src.record inv-drive python -m src.inv_drive
+python -m src.record inv-match python -m src.inv_match
+python -m src.record inv-discrimination python -m src.inv_discrimination
+python -m src.record inv-inventory python -m src.inv_inventory
+sha256sum -c results/invariance/SHA256SUMS
+~~~
+
+Use the last command on the distributed checkout before rerunning. New clocks and machine metadata will change hashes. The historical private-file check reflects the state of this workspace. A different recovery environment may have different prior files. Retain those differences.

@@ -1,6 +1,16 @@
+# Invariance handoff
+
+Start at [the current report](results/INVARIANCE_REPORT.md), [execution table](results/invariance/execution.csv) and [reproduction instructions](REPRODUCE.md). The active hypothesis failed its development gate. No new training, external confirmation or unsealing. The four-versus-eight gap difference and clean mean-direction diagnostic are exploratory. Keep all previous negative findings.
+
+This Cloud checkout was recovered from eb414d8. Before restoration it contained **no prior ignored research cache**. Earlier descriptions of locally staged complete snapshots apply to another host. Read-only inspection confirmed the older JEPA manifest digest. We restored its encoder/decoder inputs and independently matched 96 partial predictive objects against the prior Git inventory in a separate ignored directory. No conditional prefix appeared. [Availability by file](results/invariance/historical_availability.csv) · [private inventory and hashes](results/invariance/private_files.csv) · [bucket audit](results/invariance/remote.txt).
+
+Do not promote the partial copy to complete. Recover the original immutable stage on its original host if available, compare all hashes against [final inventory](results/tlp07/snapshot_final_files.csv) and use only the previously documented transfer after explicit destination authorization and an applied grant. The needed stage is absent here. Never send private data to another destination, overwrite evidence or rely on local checksums alone for deletion. New INV arrays are local only. Git contains derived summaries, hashes and source. No private uploads were attempted.
+
+---
+
 # Recovering a run
 
-**Current checkpoint.** [TLP-07 calibrated conditioning](results/CONDITIONAL_PREDICTION_REPORT.md) is complete and failed its fixed validation gate (12/27 checks). Twelve 200-epoch fits, 144 fit recordings, 36 validation recordings; 48 untouched-recording test clips remain sealed. No TLP-08 readout/intervention or two-source model ran. Do not resume a stopped method branch or tune a new strength on these validation results.
+**Earlier checkpoint.** [TLP-07 calibrated conditioning](results/CONDITIONAL_PREDICTION_REPORT.md) is complete and failed its fixed validation gate (12/27 checks). Twelve 200-epoch fits, 144 fit recordings, 36 validation recordings; 48 untouched-recording test clips remain sealed. No TLP-08 readout/intervention or two-source model ran. Do not resume a stopped method branch or tune a new strength on these validation results.
 
 The original research/TLP06_NEXT.md is preserved; the executed amendment and configuration are research/TLP07_AMENDMENT.md and configs/tlp07{,_training}.json. All original arrays, 360 fit/validation gap caches, 12 lightweight head/optimizer checkpoints, 24 validation prediction archives and discarded engineering caches remain under ignored cache/. The machine-readable inventory is results/tlp07/artifact_inventory.csv; dataset/model/config/source dependencies and exact checksums are recorded. The heads have 12,288 trainable parameters each; frozen decoder weights were unchanged.
 

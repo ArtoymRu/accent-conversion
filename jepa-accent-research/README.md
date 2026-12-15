@@ -1,3 +1,11 @@
+# Acoustic invariance and temporal selectivity of Speech-JEPA
+
+[Current report](results/INVARIANCE_REPORT.md) · [Protocol](research/INVARIANCE_PROTOCOL.md) · [InsideSSL review](research/INVARIANCE_LITERATURE_REVIEW.md) · [Reproduce](REPRODUCE.md#invariance--frozen-development-runs)
+
+The 48-recording development study failed its predictive invariance gate. Mask geometry affects fidelity, and clean frame discrimination changes sharply with layer. No external confirmation, new training or TLP-07 test access. [Recovery status](RESUME.md) supersedes previous local availability claims for this checkout.
+
+---
+
 # Controllable Speech Representations · JEPA-inspired predictive learning
 
 > Research roadmap — hypothesis-driven, CPU-first, reproducible. Not a claim of a completed method or established novelty.
@@ -14,7 +22,7 @@ The long-term motivation is controllable speech-to-speech translation: preserve 
 
 GitHub holds the code, logs and numerical results. The private Hugging Face Storage Bucket `ArtemRu/jepa-accent-artifacts` holds model weights and cached speech features. Use one runtime secret named **`HF_TOKEN`** for access across Work sessions. [Set up access and restore the snapshot](RESUME.md#hugging-face-storage). Public result checks run without a token.
 
-## Current checkpoint · Calibrated context conditioning
+## Historical checkpoint · Calibrated context conditioning
 
 [Conditional prediction report](results/CONDITIONAL_PREDICTION_REPORT.md) · [Registry](EXPERIMENT_REGISTRY.csv) · [Frozen amendment](research/TLP07_AMENDMENT.md)
 

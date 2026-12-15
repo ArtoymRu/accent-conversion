@@ -62,3 +62,9 @@ a new frozen decision and genuinely new validation data, not altered margins her
 Finish verified off-host preservation only after explicit S3 transfer authorization;
 all current artifacts are retained locally and old remote snapshots are unchanged.
 [Conditional report](results/CONDITIONAL_PREDICTION_REPORT.md) · [Recovery](RESUME.md).
+
+## INV handoff • supersedes the conditioning roadmap
+
+Use the [InsideSSL review](research/INVARIANCE_LITERATURE_REVIEW.md), [frozen design](research/INVARIANCE_PROTOCOL.md) and [development report](results/INVARIANCE_REPORT.md). Stop the predictive-invariance claim at the development gate. Preserve the layer geometry, target-switch and short-gap results. No adapter rescue, TLP-08, sealed-test use or large benchmark.
+
+A future hypothesis could ask whether prediction error is minimized near the training recipe's ten mask tokens, controlling for overlapping convolution windows, the scored target positions, decoder reach and retained speech dynamics. The four/eight comparison motivated this hypothesis. It cannot confirm it. A new protocol must separate acoustic support from decoder token count and fix prompt and speaker splits before extraction. Only independently stable, nontrivial effects justify external confirmation.
