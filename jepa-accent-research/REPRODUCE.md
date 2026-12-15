@@ -312,3 +312,49 @@ Only a descriptor at results/tlp07/snapshot_verified.txt authorizes restoration:
 `python restore_conditional.py --out cache/restored-conditional`.
 The helper refuses absent/unverified snapshots; local staging is not off-host
 preservation. Never delete the source cache before verified remote preservation.
+
+## Invariance • frozen development runs
+
+Start in `jepa-accent-research` with the research branch and a clean tracked source tree. Use a new environment and a fresh output checkout for exact replay. Preserve existing evidence. Commands assume Linux x86-64, Python 3.12 and two CPU threads. The recorded run reused installed CPU Torch 2.6.0+cpu from the workspace environment via a site-packages path after the pinned libraries. See [environment and provenance](results/invariance/). The checkout does not include private arrays. Numerical figures can be regenerated from summary tables alone.
+
+~~~bash
+python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt transformers==5.2.0 huggingface_hub==1.33.0 soundfile==0.14.0 pyarrow==22.0.0 praat-parselmouth==0.4.7
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+export HF_HOME="$PWD/cache/hf" HF_HUB_DISABLE_PROGRESS_BARS=1
+export SNAPSHOTS="$PWD/cache/invariance/snapshots" JEPA_ROOT="$PWD/cache/invariance/jepa"
+export MPLCONFIGDIR=/tmp/inv-mpl
+git clone https://github.com/samsad35/insideSSL /tmp/inside
+git -C /tmp/inside switch --detach aa4123f4330f5184c6835f41d705dbc1077cbba9
+python -m src.inv_audit
+python -m src.inv_restore
+python -m src.record inv-audio-pilot python -m src.inv_audio pilot
+python -m src.record inv-audio-dev python -m src.inv_audio dev
+python -m src.record inv-checks python -m src.inv_checks /tmp/inside
+for model in jepa hubert wavlm data2vec
+do
+  python -m src.record inv-static-pilot-$model python -m src.inv_run static pilot "$model" || break
+done
+python -m src.record inv-static-check python -m src.inv_reduce static pilot
+python -m src.record inv-plan python -m src.inv_plan
+python -m src.record inv-geometry-pilot python -m src.inv_geometry pilot
+python -m src.record inv-predict-pilot python -m src.inv_run predict pilot jepa
+python -m src.record inv-predict-check python -m src.inv_reduce predict pilot
+python -m src.record inv-temporal-pilot python -m src.inv_run temporal pilot jepa
+python -m src.record inv-temporal-check python -m src.inv_reduce temporal pilot
+~~~
+
+Use the protected HF_TOKEN binding per [recovery](RESUME.md) for the private read-only manifest and weights. The optional `python -m src.record inv-partial python -m src.inv_partial` is a read-back audit, never a backup or training input. Inspect the pinned upstream code and model licenses first. Public reconstruction can instead populate the same directories from the revisions in configs/models.json, configs/tlp01.json and src.corpus. Map the extras file to jepa/extras, training_config.json to jepa/train.json and the source checkout to jepa/code. Check hashes against restore.log including the two processor/config JSONs per model. The corpus partition named test in the source is unrelated to the protected TLP-07 split. The loader writes only selected fit FLACs.
+
+For a fresh timed replay use an **empty inv-* run namespace**. src.record appends timestamp suffixes to existing names, while src.inv_plan and src.inv_budget read the original names. To retain previously published logs, run from a separate filesystem copy excluding results/logs/runs/inv-* and results/invariance/*, create results/invariance, and preserve tracked code, config and TLP-07 manifest. Stop on any failed check. Review the projection and gate.csv before expansion. The budget runner uses recorded pilot times, so never use archived timings in place of a new pilot on another system. Repeat a single interrupted extraction command to resume completed per-record NPZs. Checksum mismatch stops the run. The final CSV is rebuilt only when all panel entries return. For each file the key binds input SHA, source/config versions, model key, processor configuration and dependency versions. A changed contract uses a new directory. Caches hold sparse references, sufficient statistics and selected gap arrays. They cannot recover the unsaved full frame sequences.
+
+Once the pilots succeed, run the expansion from the same environment. The panel is nested. The eight initial caches are reused. The temporal screen stays at eight. The two window commands score identical targets without new inference. Both the window check and the clean-geometry check are post-hoc.
+
+~~~bash
+python -m src.record inv-window-pilot python -m src.inv_window pilot
+python -m src.record inv-budget python -m src.inv_budget
+python -m src.record inv-window-dev python -m src.inv_window dev
+python -m src.record inv-plot python -m src.inv_plot dev dev pilot
+~~~
+
+To reproduce the upstream text audit, read the latex column at row 6391 of the pinned [public partition](https://huggingface.co/datasets/scholarweave/arxiv-latex/resolve/ec84d740ee21a502ebaa330dc450d777d5b027a8/arxiv_part_0046.parquet), using a Parquet range reader (row group 3, offset 391). Verify the ID, version and UTF-8 hash in the review before relying on the equations. No publisher PDF or copyrighted figures are bundled.
