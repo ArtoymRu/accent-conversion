@@ -370,3 +370,5 @@ sha256sum -c results/invariance/SHA256SUMS
 ~~~
 
 Use the last command on the distributed checkout before rerunning. New clocks and machine metadata will change hashes. The historical private-file check reflects the state of this workspace. A different recovery environment may have different prior files. Retain those differences.
+
+The INV result tables intentionally keep every layer, raw and normalized loss, and individual clip. For example, static_dev_jepa.csv contains all states and conditions, gaps_dev.csv excludes unsupported fidelity values, effects_dev.csv contains paired predictor-minus-reference contrasts, and profiles_pilot.csv is based on eight clips. Temporal extraction marks harmonic=0 as an unused placeholder for isolated short gaps. The reduction excludes those entries. The matched smoothing diagnostic fits its interpolation on clean inputs only. No post-hoc diagnostic changes the original pass criterion.

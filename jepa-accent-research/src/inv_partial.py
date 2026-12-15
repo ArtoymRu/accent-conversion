@@ -42,7 +42,9 @@ def audit():
                 t.replace(p)
         print("verified through", i + len(selected[i : i + 8]), flush=True)
     with open("results/invariance/partial.csv", "w") as f:
-        writer = csv.DictWriter(f, fieldnames=["path", "bytes", "sha256"])
+        writer = csv.DictWriter(
+            f, lineterminator="\n", fieldnames=["path", "bytes", "sha256"]
+        )
         writer.writeheader()
         for k, p in selected:
             writer.writerow(inventory[k.removeprefix(prefix)])

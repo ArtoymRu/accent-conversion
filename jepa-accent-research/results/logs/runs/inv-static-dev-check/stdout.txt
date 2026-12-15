@@ -1,0 +1,9 @@
+   model  view  layer metric     mean      low     high
+data2vec noise      6  score 0.809315 0.794400 0.822088
+data2vec noise     12  score 0.741315 0.704704 0.768256
+  hubert noise      6  score 0.845426 0.824180 0.863464
+  hubert noise     12  score 0.833956 0.813730 0.852660
+    jepa noise      6  score 0.787714 0.762167 0.808713
+    jepa noise     12  score 0.239037 0.230847 0.248250
+   wavlm noise      6  score 0.841917 0.813438 0.864498
+   wavlm noise     12  score 0.839258 0.815784 0.861330

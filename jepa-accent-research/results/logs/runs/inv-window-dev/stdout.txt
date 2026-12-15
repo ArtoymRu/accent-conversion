@@ -1,0 +1,5 @@
+ view        metric       L4  L8center      mean       low      high
+clean center_cosine 0.609334  0.716160  0.106826  0.056060  0.151386
+clean          nmse 0.678122  0.323493 -0.354629 -0.408279 -0.294682
+clean      variance 0.396916  0.545191  0.148275  0.082758  0.224952
+clean      velocity 0.511166  0.663549  0.152383  0.092874  0.203582

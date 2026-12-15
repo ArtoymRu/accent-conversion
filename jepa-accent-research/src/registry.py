@@ -319,6 +319,12 @@ def build():
     add("TLP-08", "TLP-07", "Can matched context selectively change speaker and content readouts?", "NOT RUN", ["jepa"],
         "research/TLP08_CONDITIONAL.md", None, "NOT RUN", "NOT RUN",
         "Conditional readout gate" if passed else "Blocked by TLP-07 gate" if done else "Await TLP-07 validation")
+    # The INV handoff freezes its own run set including exploratory controls.
+    # Do not infer new results from later replays of the same command.
+    inv = R / "invariance/registry.csv"
+    if inv.exists():
+        with inv.open(newline="") as stream:
+            families.extend(csv.DictReader(stream))
     assert len(families) == len({v["id"] for v in families})
     pd.DataFrame(families).to_csv("EXPERIMENT_REGISTRY.csv", index=False)
     pd.DataFrame(runs.values()).to_csv(R / "recovery/ledger.csv", index=False)

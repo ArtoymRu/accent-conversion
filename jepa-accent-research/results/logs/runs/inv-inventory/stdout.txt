@@ -1,0 +1,38 @@
+            sum  size
+experiment           
+TLP-04       96   288
+TLP-05        0    64
+TLP-06        0    24
+TLP-07        0   400
+cache inventory 414 2471083781
+                      run  elapsed_s  exit_code
+          inv-audio-pilot      24.29          0
+            inv-audio-dev     204.26          0
+    inv-static-pilot-jepa     111.71          0
+  inv-static-pilot-hubert      92.29          0
+               inv-checks       6.92          0
+   inv-static-pilot-wavlm      79.06          0
+inv-static-pilot-data2vec      78.36          0
+              inv-partial      23.12          0
+         inv-static-check       6.85          0
+                 inv-plan       1.63          0
+        inv-predict-pilot     165.79          0
+       inv-geometry-pilot       7.39          0
+        inv-predict-check       4.56          0
+       inv-temporal-pilot     211.53          0
+         inv-window-pilot       7.07          0
+       inv-temporal-check       1.99          0
+               inv-budget    2197.96          0
+          inv-predict-dev     833.61          0
+                inv-drive      22.82          0
+    inv-predict-dev-check       8.47          0
+      inv-static-dev-jepa     334.03          0
+                inv-match       9.50          0
+    inv-static-dev-hubert     346.60          0
+       inv-discrimination       4.66          0
+     inv-static-dev-wavlm     334.85          0
+  inv-static-dev-data2vec     324.36          0
+     inv-static-dev-check       7.59          0
+         inv-geometry-dev       7.08          0
+           inv-window-dev       4.68          0
+                 inv-plot       1.99          0

@@ -1,0 +1,11 @@
+masked and temporal pilot seconds 383.8693218929998 project additional masked seconds 781.2878767859993 static expansion seconds 1662.601222855999
+inv-predict-dev 0 833.6122857270002
+inv-predict-dev-check 0 8.473838450999665
+masked and temporal total 1225.9554460709996
+inv-static-dev-jepa 0 334.0267156340001
+inv-static-dev-hubert 0 346.59536253299984
+inv-static-dev-wavlm 0 334.84817169400003
+inv-static-dev-data2vec 0 324.3630351339998
+inv-static-dev-check 0 7.593577708000339
+inv-geometry-dev 0 7.08185860399999
+static total 1354.986692765

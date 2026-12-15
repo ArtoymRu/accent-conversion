@@ -1,0 +1,17 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] logical available 3
+cpu.max 200000 100000
+memory.max 8589934592
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+scikit-learn==1.8.0
+pandas==2.2.3
+torch==2.6.0+cpu
+torchaudio==2.6.0+cpu
+transformers==5.2.0
+huggingface_hub==1.33.0
+tokenizers==0.22.2
+safetensors==0.8.0
+soundfile==0.14.0
+pyarrow==22.0.0
+praat-parselmouth==0.4.7
