@@ -1,0 +1,38 @@
+ABA 8 done 9.06
+ABA 9 done 11.83
+SKA 8 done 13.36
+SKA 9 done 15.21
+BWC 8 done 16.86
+BWC 9 done 19.95
+LXC 8 done 21.41
+LXC 9 done 23.7
+ASI 8 done 24.98
+ASI 9 done 26.72
+SVBI 8 done 28.19
+SVBI 9 done 30.12
+HKK 8 done 31.84
+HKK 9 done 34.24
+HJK 8 done 35.54
+HJK 9 done 37.46
+EBVS 8 done 38.99
+EBVS 9 done 41.19
+MBMPS 8 done 42.95
+MBMPS 9 done 44.89
+HQTV 8 done 46.16
+HQTV 9 done 48.33
+PNV 8 done 49.84
+PNV 9 done 52.77
+   method baseline region        metric      mean       low      high
+gamma0.25 gamma0.0  inner          nmse  2.763324  2.618817  2.900661
+gamma0.25 gamma0.0  inner      velocity  0.001164 -0.005440  0.007030
+gamma0.25 gamma0.0  inner center_cosine  0.004016 -0.010924  0.018984
+gamma0.25 Boundary  inner          nmse  1.724356  1.611057  1.841759
+gamma0.25 Boundary  inner      velocity -0.026188 -0.033831 -0.016914
+gamma0.25 Boundary  inner center_cosine -0.051547 -0.070707 -0.029153
+ gamma1.0 gamma0.0  inner          nmse  4.589108  4.350935  4.816677
+ gamma1.0 gamma0.0  inner      velocity  0.011219  0.005465  0.017293
+ gamma1.0 gamma0.0  inner center_cosine  0.020525  0.009224  0.031842
+ gamma1.0 Boundary  inner          nmse  3.550140  3.338382  3.755674
+ gamma1.0 Boundary  inner      velocity -0.016133 -0.022285 -0.009138
+ gamma1.0 Boundary  inner center_cosine -0.035037 -0.051171 -0.016042
+feasible False

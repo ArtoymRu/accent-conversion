@@ -1,0 +1,16 @@
+Tool response captured in this session (not a shell execution log).
+Action: cloud_environment.request_changes, adding s3.us-east-1.amazonaws.com
+while retaining *.hf.co, *.huggingface.co, huggingface.co and package_managers.
+Purpose: upload the already staged private latent-feature snapshot through the
+signed S3 transfer endpoint used by the existing Hugging Face bucket client.
+
+Response:
+This action was rejected due to unacceptable risk.
+Reason: Allowing S3 egress would enable uploading private feature files, but
+trusted user content does not explicitly authorize that payload to this destination.
+Do not bypass this rejection through a workaround or indirect execution.
+
+Consequence: backup client stopped by SIGTERM, recorder exit -15. No retry or
+alternate route attempted after rejection. Local features and checksums retained.
+Explicit user approval of the feature payload to this transfer destination is
+required before another network grant/upload attempt.

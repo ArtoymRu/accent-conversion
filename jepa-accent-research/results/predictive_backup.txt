@@ -1,0 +1,14 @@
+{
+  "bucket": "ArtemRu/jepa-accent-artifacts",
+  "prefix": "PREDICTIVE-01ba54851e83/",
+  "manifest_sha256": "3e7fe6968ed2dae27abbdfc33000f19760cb8b8710108615e6df17654ebd3426",
+  "files": 391,
+  "bytes": 184452657,
+  "roundtrip_verified": false,
+  "source_commit": "01ba54851e8307c687ca37a4427efd71613b4b4a",
+  "remote_files_observed": 64,
+  "status": "PARTIAL; automatic approval review rejected S3 network grant",
+  "blocked_host": "s3.us-east-1.amazonaws.com",
+  "local_manifest": "cache/predictive-backup/SHA256SUMS",
+  "rejection_reason": "Trusted user content does not explicitly authorize this private feature payload to the S3 transfer destination"
+}

@@ -1,0 +1,12 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "torch": "2.6.0+cpu",
+    "transformers": "5.2.0",
+    "numpy": "2.5.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "huggingface_hub": "1.33.0",
+    "pyarrow": "22.0.0"
+  }
+}

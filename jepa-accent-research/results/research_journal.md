@@ -86,14 +86,22 @@ Text matching survived normalized-time binning, but the [cross-fitted L1 probe](
 
 ## TLP-03–06 · Predictive mechanism continuation
 
-The latest research branch was fetched. No research jobs or private caches were
-active on this new host. The existing virtual environment lacked pandas and had
-an older Hub client without bucket support; bounded analysis dependencies and
-huggingface_hub 1.33.0 were installed. The protected token was not displayed.
-Restoration then failed at the Cloud proxy (403). The published network policy
-rejected adding Hugging Face domains. No tensors were restored or evaluated.
+Initial private recovery failed at the network proxy and then at the default
+read-only Xet cache; after the user applied grants and a workspace cache path,
+the compact and JEPA-only model snapshots passed SHA-256 checks. All failure logs
+remain. No paused five-encoder run restarted.
 
-[TLP-03](../research/TLP03.md) and its runner were committed before evaluation.
-The [context study](../research/TLP04.md) is proposed, NOT RUN. No external
-validation, new neural training, waveform synthesis or private upload occurred.
-See [consolidated status](PREDICTIVE_MECHANISM_REPORT.md).
+TLP-03 evaluated96 saved gaps: reversal reduced retrieval 98.96%→85.42%, rejecting
+the frozen reversal-insensitivity criterion; constant predictions retained 97.92%
+with no temporal dynamics. TLP-04 ran 288 matched availability/horizon interventions
+on 24 recordings, with exact raw-sample exclusion and original-forward parity.
+Bilateral benefit varied with horizon. The decoder support audit confirmed its
+known finite context reach; this is not architectural novelty.
+
+The single-use 64-recording external test failed its locked 5-point transfer
+criterion despite 95.31% constant retrieval. TLP-06's fixed mask-seeding mechanism
+also failed; both strengths increased error. No new training, synthesis or
+validated attribute control. [Report](PREDICTIVE_MECHANISM_REPORT.md) · [Checks](predictive_verification.csv)
+· [Actual clocks](predictive_execution.csv) · [Next frozen gate](../research/TLP06_NEXT.md).
+
+**Private off-host backup is incomplete.** Expected payload: 391 files, 184,452,657 bytes; 376 latent-feature NPZs plus source, configs, notices and manifests, no raw audio or weights. The new prefix `PREDICTIVE-01ba54851e83/` has 64 observed files and no completed remote checksum manifest. Hub upload redirected to `s3.us-east-1.amazonaws.com`; automatic approval review rejected allowing that destination because the private payload was not explicitly authorized to S3. The client was stopped (recorded exit−15). All local files still match the staged SHA-256 manifest; no remote roundtrip verification is claimed. [Planned inventory](predictive_backup_files.csv). The older verified HF snapshot is unchanged. Explicit approval for this signed transfer host is required before retrying a new immutable prefix.

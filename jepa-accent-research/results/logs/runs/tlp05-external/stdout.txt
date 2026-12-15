@@ -1,0 +1,98 @@
+1 of 64 9.37
+2 of 64 11.2
+3 of 64 12.91
+4 of 64 16.04
+5 of 64 18.4
+6 of 64 21.91
+7 of 64 23.58
+8 of 64 25.44
+9 of 64 28.89
+10 of 64 31.37
+11 of 64 33.8
+12 of 64 35.6
+13 of 64 37.74
+14 of 64 40.62
+15 of 64 42.8
+16 of 64 44.92
+17 of 64 46.6
+18 of 64 48.67
+19 of 64 50.68
+20 of 64 53.39
+21 of 64 56.75
+22 of 64 59.93
+23 of 64 61.35
+24 of 64 63.94
+25 of 64 65.72
+26 of 64 69.07
+27 of 64 73.08
+28 of 64 75.95
+29 of 64 77.96
+30 of 64 81.34
+31 of 64 82.88
+32 of 64 85.49
+33 of 64 88.27
+34 of 64 91.32
+35 of 64 93.08
+36 of 64 94.51
+37 of 64 96.76
+38 of 64 98.43
+39 of 64 100.03
+40 of 64 102.59
+41 of 64 104.29
+42 of 64 105.77
+43 of 64 107.52
+44 of 64 109.8
+45 of 64 112.53
+46 of 64 114.96
+47 of 64 118.24
+48 of 64 121.15
+49 of 64 122.97
+50 of 64 124.52
+51 of 64 127.34
+52 of 64 129.74
+53 of 64 132.1
+54 of 64 133.46
+55 of 64 136.81
+56 of 64 138.84
+57 of 64 140.35
+58 of 64 142.07
+59 of 64 144.64
+60 of 64 147.17
+61 of 64 149.2
+62 of 64 151.4
+63 of 64 153.04
+64 of 64 156.61
+   source   family              metric      mean       low      high
+    clean constant                nmse  0.468435  0.405994  0.516141
+    clean constant            velocity  0.000000  0.000000  0.000000
+    clean constant       center_cosine  0.000000  0.000000  0.000000
+    clean constant             gap_hit  0.984375  0.953125  1.000000
+    clean constant          delta_nmse  0.468435  0.405994  0.516141
+    clean constant      delta_velocity -1.000000 -1.000000 -1.000000
+    clean constant delta_center_cosine -1.000000 -1.000000 -1.000000
+    clean constant       delta_gap_hit -0.015625 -0.046875  0.000000
+    clean identity                nmse  0.000000  0.000000  0.000000
+    clean identity            velocity  1.000000  1.000000  1.000000
+    clean identity       center_cosine  1.000000  1.000000  1.000000
+    clean identity             gap_hit  1.000000  1.000000  1.000000
+    clean identity          delta_nmse  0.000000  0.000000  0.000000
+    clean identity      delta_velocity  0.000000  0.000000  0.000000
+    clean identity delta_center_cosine  0.000000  0.000000  0.000000
+    clean identity       delta_gap_hit  0.000000  0.000000  0.000000
+predicted constant                nmse  0.590396  0.531271  0.635174
+predicted constant            velocity  0.000000  0.000000  0.000000
+predicted constant       center_cosine  0.000000  0.000000  0.000000
+predicted constant             gap_hit  0.953125  0.906250  1.000000
+predicted constant          delta_nmse  0.288278  0.246139  0.331028
+predicted constant      delta_velocity -0.678308 -0.704861 -0.655187
+predicted constant delta_center_cosine -0.784833 -0.809523 -0.762832
+predicted constant       delta_gap_hit -0.046875 -0.093750  0.000000
+predicted identity                nmse  0.302118  0.267680  0.333872
+predicted identity            velocity  0.678308  0.655187  0.704861
+predicted identity       center_cosine  0.784833  0.762832  0.809523
+predicted identity             gap_hit  1.000000  1.000000  1.000000
+predicted identity          delta_nmse  0.000000  0.000000  0.000000
+predicted identity      delta_velocity  0.000000  0.000000  0.000000
+predicted identity delta_center_cosine  0.000000  0.000000  0.000000
+predicted identity       delta_gap_hit  0.000000  0.000000  0.000000
+transferred False

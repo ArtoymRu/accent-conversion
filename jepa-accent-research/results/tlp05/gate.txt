@@ -1,0 +1,5 @@
+{
+  "retrieval_saturation_transferred": false,
+  "criterion": "lower95_delta_gap_hit > -0.05 and mean_delta_velocity < -0.1",
+  "elapsed_s": 156.832869436
+}

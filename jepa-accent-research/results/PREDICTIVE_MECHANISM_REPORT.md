@@ -1,115 +1,331 @@
-# Predictive mechanism continuation — blocked at artifact recovery
+# Understanding and controlling predictive speech representations
 
-## Execution and evidence boundary
+## Outcome
 
-This session synchronized `research/jepa-accent-ot`, inspected processes and caches,
-read the prior protocols, reports and registry, installed missing bounded-analysis
-dependencies, and committed the TLP-03 protocol and runner before evaluation.
-No prior encoder sweep was restarted. No new scientific experiment has run.
+The released Speech-JEPA predictor depends on the distribution of available context,
+not only the number of visible tokens. The effect varies with gap duration. The
+small frozen mask-seeding mechanism failed decisively. No controllable translation,
+accent conversion, independent speaker control or original method is established.
+Metric validity remains a prerequisite to the broader predictive-control direction.
 
-The existing environment had huggingface_hub 0.36.2, which cannot use bucket_info.
-After installing the documented 1.33.0 client, `restore_jepa.py --mode compact
---out cache/JEPA-f440cf3` failed with `httpx.ProxyError: 403 Forbidden` at
-bucket_info. This is a proxy destination denial, not an established token or bucket
-permission failure. HF_TOKEN is present as a protected runtime binding and was
-never printed. The network change tool returned “The published configuration does
-not allow this network access.” No download or checksum verification occurred.
-Required grants: huggingface.co, *.huggingface.co, *.hf.co; retain existing package
-manager grants. User settings must permit them before a fresh restore attempt.
+## 1. What actually ran
 
-## TLP-03: metric validity remains untested
+* Recovery: compact private snapshot restored, then JEPA-only predictor/EMA files;
+  all selected files matched the pinned SHA-256 manifest. No five-encoder restart.
+  Initial proxy denial was resolved by the user applying network grants. A subsequent
+  read-only default Xet cache failure was resolved with HF_HOME/HF_XET_CACHE under
+  /workspace. Both failures and the successful retries are retained in logs.
+* TLP-03: all 28 perturbation settings ×2 query sources ×96 examples (5,376 rows),
+  no new encoder inference. Protocol committed before evaluation.
+* TLP-04: frozen 24 recordings, 12 speakers, 2 familiar development prompts, 3 horizons,
+  4 context conditions = 288 interventions and 576 scored model/baseline rows.
+  A separate 2-recording, 24-condition smoke run preceded the main run.
+* TLP-04-RADIUS: original decoder on two synthetic visible latent contexts for
+  six gap lengths. This is a structural verification, not a speech experiment.
+* TLP-05: one locked external test, 64 LibriSpeech recordings, 8 speakers, 8 candidates
+  per same-speaker gallery. No external tuning or second external experiment.
+* TLP-06: frozen 32-frame query-seeding falsifier, 24 recordings, 3 strengths and a
+  boundary baseline, scored on whole gaps and 10 inner frames. No training.
 
-[Frozen protocol](../research/TLP03.md), [runner](../src/temporal_corruption.py).
-The original metric flattens only the eight predicted gap frames; it does not
-concatenate unchanged surrounding context. It is order-sensitive by definition,
-although large sequence means could dominate its distances. Mean pooling and
-temporal variance are permutation invariant; that algebra is not a discovery.
-The runner includes clean-target corruption controls and speaker-cluster paired
-intervals. Error, velocity and temporally centered cosine are provisional next
-metrics pending real negative-control results. No effect estimates are available.
-The export's recorded SHA-256 is
-`2e06a50e332d5f1263d59fe25eab9ab78f9e8cb09290e8f1954beca80ce19d7e`.
+[Execution ledger](predictive_execution.csv) · [Independent checks](predictive_verification.csv)
+· [Environment](predictive_environment.txt). Commands, UTC timestamps, source commits,
+checkpoint revisions, source-file hashes and raw stdout/stderr are in each recorder
+run. Numerical recomputation is not independent personnel/hardware reproduction.
+Torch 2.6.0+cpu differs from the historical host; all 24 original
+160ms full-context predictions and clean targets matched within the locked 1e-4
+absolute tolerance. [Measured discrepancies](tlp04/prior_parity.csv).
 
-## TLP-04: no context-dependent prediction results
+## 2. TLP-03: what metrics reward
 
-[Proposed 4×3 availability/horizon design](../research/TLP04.md) requires model,
-EMA, upstream source and authorized audio access. It must erase every unavailable
-sample before normalization and convolutions. Reusing original masked features
-would not constitute a new acoustic context intervention. No new inference ran.
+[Protocol](../research/TLP03.md) · [Per-example outputs](tlp03/individual.csv.gz)
+· [Speaker/fold reductions](tlp03/speaker.csv) · [Paired intervals](tlp03/summary.csv)
+· [Negative-control checks](tlp03/verification.csv).
+
+| family | strength | metric | mean | low | high |
+| --- | --- | --- | --- | --- | --- |
+| identity | 0.0000 | nmse | 0.4049 | 0.3704 | 0.4390 |
+| identity | 0.0000 | velocity | 0.5988 | 0.5698 | 0.6307 |
+| identity | 0.0000 | gap_hit | 0.9896 | 0.9688 | 1.0000 |
+| reverse | 1.0000 | nmse | 1.2302 | 1.1845 | 1.2655 |
+| reverse | 1.0000 | velocity | -0.0252 | -0.0389 | -0.0091 |
+| reverse | 1.0000 | gap_hit | 0.8542 | 0.7708 | 0.9271 |
+| smoothing | 1.0000 | nmse | 0.6607 | 0.6330 | 0.6879 |
+| smoothing | 1.0000 | velocity | 0.0000 | 0.0000 | 0.0000 |
+| smoothing | 1.0000 | gap_hit | 0.9792 | 0.9479 | 1.0000 |
+
+Reversal reduced predicted-gap R@1 by 13.54 percentage points (paired 95% CI
+−21.88 to−5.21). It therefore FAILED the preregistered practical-insensitivity
+criterion (within ±5 points). Do not call flattened retrieval invariant. A constant
+query retained 97.92% retrieval while its velocity and temporal variance became zero.
+Mean-pooled retrieval and temporal variance are permutation invariant by construction;
+the implementation checks are not scientific discoveries. Clean-query reversal
+still retrieved 95.83%, separating metric behavior from predictor error.
+
+The historical retrieval already uses the predicted gap alone, not unchanged
+surrounding frames. Direct score concatenation cannot explain these results.
+Both query and target nonetheless carry contextual information from their encoders.
+The identity
+`||H-T||² = L||mean(H)-mean(T)||² + ||center(H)-center(T)||²`
+explains why static components can matter. For a constant query, target residual
+energy also affects rankings. These experiments do not prove a unique indirect
+context shortcut or local phonetic reconstruction.
+
+Keep normalized error, first-difference cosine and centered sequence cosine for
+subsequent tests; retain variance as a collapse diagnostic and retrieval as a weak
+recording/text identity proxy. Error alone is not intelligibility. Velocity and
+centered cosine assign zero to constants by stated convention. All frames are
+aligned; no learned alignment or DTW parameter was selected.
+
+![All controlled strength curves](tlp03/corruption_curves.png)
+
+Velocity cosine and centered cosine are invariant to positive rescaling of the
+centered trajectory: mean shrinkage preserves their values until the constant
+endpoint. They cannot detect amplitude collapse by themselves. Pair them with
+normalized error and variance; this invariance is also mathematical, not novel.
+
+The curves include disjoint local swaps, progressive shrinkage toward the gap mean,
+RMS-controlled noise and edge-replicated displacement. Smoothing variance follows
+(1−a)² by construction. Seeds are averaged within speaker before descriptive 2,000
+speaker-bootstrap intervals; prompts shared across speakers remain a dependency.
+
+## 3. TLP-04: context availability and missing-span duration
+
+[Locked design](../research/TLP04.md) · [Config](../configs/tlp04.json)
+· [Cohort](tlp04/manifest.csv) · [All paired effects](tlp04/effects.csv)
+· [Individual scores](tlp04/individual.csv) · [Speaker results](tlp04/speaker.csv)
+· [Fold results](tlp04/fold.csv).
+
+All unavailable raw samples were erased before processor normalization, group
+normalization and convolution. A frame was visible only if its full 400-sample
+receptive field lay in retained audio. All 288 interventions passed exact hidden-
+sample substitution. Clean EMA targets were computed separately and were identical
+across availability conditions within each horizon. Original timing and utterance
+length stayed fixed. The all-retained sham checks processor identity; original
+full-context parity additionally checks the complete prediction route.
+
+Bilateral exposes 16 tokens per side; left-only/right-only expose 32 on one side.
+Full context is a separate volume contrast. The two-island bilateral raw support
+contains 80 more samples than one contiguous 32-token island, despite exactly equal
+key counts; input normalization and acoustic composition remain confounders for
+interpreting the source of the availability effect. No hidden audio is reused.
+
+| horizon | condition | nmse | variance | velocity |
+| --- | --- | --- | --- | --- |
+| 4 | bilateral | 0.9553 | 0.2619 | 0.2806 |
+| 4 | full | 0.7382 | 0.3709 | 0.4573 |
+| 4 | left | 0.9275 | 0.2356 | 0.2667 |
+| 4 | right | 0.9950 | 0.3054 | 0.1965 |
+| 8 | bilateral | 0.7761 | 0.3362 | 0.3261 |
+| 8 | full | 0.4247 | 0.6096 | 0.5766 |
+| 8 | left | 0.9815 | 0.1433 | 0.1998 |
+| 8 | right | 1.0407 | 0.1821 | 0.1116 |
+| 16 | bilateral | 0.9025 | 0.1702 | 0.1786 |
+| 16 | full | 0.6083 | 0.4298 | 0.3883 |
+| 16 | left | 0.9993 | 0.0993 | 0.0887 |
+| 16 | right | 1.0624 | 0.1225 | 0.0472 |
+
+Horizon units above are frames; nominal strides are 80, 160, 320 ms and raw erased
+supports are 85, 165, 325 ms. At 160 ms, the locked paired contrasts are:
+
+| lhs | rhs | metric | mean | low | high |
+| --- | --- | --- | --- | --- | --- |
+| bilateral | left | nmse | -0.2055 | -0.3187 | -0.0908 |
+| bilateral | left | velocity | 0.1262 | 0.0200 | 0.2263 |
+| bilateral | right | nmse | -0.2646 | -0.3723 | -0.1629 |
+| bilateral | right | velocity | 0.2145 | 0.1278 | 0.3160 |
+
+Bilateral context improves error and velocity versus both one-sided conditions at
+160 ms and 320 ms. At 80 ms the error contrasts are ambiguous. Left-versus-right effects
+are horizon dependent; do not claim universal past-context superiority. Full context
+helps relative to short bilateral context, but this contrast changes information
+volume. Error is not monotonic in gap length on this small cohort. No optimal
+training span or causal explanation is identified. All baseline outputs and
+negative/ambiguous speaker effects remain in the raw tables; no selection followed
+these results. These are paired model-input interventions, not independent controls
+of linguistic content and speaker identity.
+
+![Context and horizon results](tlp04/context.png)
 
 ```mermaid
 flowchart LR
- A[Allowed acoustic samples] --> B[Normalization and convolution]
- B --> C[Visible tokens with original positions]
- C --> D[Released contextual encoder and predictor]
- D --> E[Predicted gap]
- F[Separate clean EMA pass] --> G[Clean gap target]
- E --> H[Error and temporal dynamics]
- G --> H
+ A[Retain acoustic support] --> B[Erase unavailable raw samples]
+ B --> C[Processor and convolution]
+ C --> D[Visible student states with original positions]
+ D --> E[Released decoder and mask queries]
+ E --> F[Score only predicted gap]
+ G[Separate original recording] --> H[Clean EMA target]
+ H --> F
 ```
+
+Context identity swaps and pitch/rate changes did not run: the current evidence
+concerns availability, and the earlier requested-L1 readout failed. Matched-context
+construction and sham-splice controls need a separately locked experiment.
+
+### Decoder support limit
+
+[Protocol](../research/TLP04_RADIUS.md) · [Framewise outputs](tlp04_radius/influence.csv).
+Four kernel-7 convolutions have radius 12. With the extra excluded neighbor on each
+side, gaps of 24, 32, 48 frames contain 2, 10, 26 interior positions beyond every visible
+state's support. Those outputs were exactly unchanged under different synthetic
+contexts. This verifies a predictable architecture constraint, not a new theorem.
+Global context in visible transformer tokens does not reach those inner mask tokens
+through this released decoder. The corresponding inner outputs were also exactly
+constant over time in all 24 unseeded 32-frame speech predictions.
+
+![Decoder support audit](tlp04_radius/radius.png)
+
+## 4. External validation: narrow transfer gate not passed
+
+[Protocol](../research/TLP05.md) · [Locked cohort](tlp05/manifest.csv)
+· [Data checks](tlp05/data_checks.txt) · [Speaker results](tlp05/speaker.csv)
+· [Summary](tlp05/summary.csv) · [Gate](tlp05/gate.txt).
+
+The inspected VCTK 0.92 loader pointed to a whole-corpus ZIP, and a bounded licensed
+audio subset was not established from the inspected mirrors. We instead used the
+CC BY 4.0 LibriSpeech test.clean shard at pinned revision 71cacbfb7e2354c4226d01e70d77d5fca3d04ba1
+(350,452,636 bytes, not the full 61 GB dataset). The first 8 eligible speakers and their
+first 8 eligible 2–6 s clips were chosen by fixed metadata rules before inference.
+No L2 transcript overlap was permitted. Every hidden-sample exclusion check passed.
+LibriSpeech differs from L2-ARCTIC recording/content conditions but is a pretraining
+source for the model: this is not established out-of-pretraining-domain generalization.
+No regional-accent/L1 equivalence or matched-passage speaker intervention is claimed.
+
+| family | metric | mean | low | high |
+| --- | --- | --- | --- | --- |
+| constant | nmse | 0.5904 | 0.5313 | 0.6352 |
+| constant | velocity | 0.0000 | 0.0000 | 0.0000 |
+| constant | gap_hit | 0.9531 | 0.9062 | 1.0000 |
+| constant | delta_gap_hit | -0.0469 | -0.0938 | 0.0000 |
+| identity | nmse | 0.3021 | 0.2677 | 0.3339 |
+| identity | velocity | 0.6783 | 0.6552 | 0.7049 |
+| identity | gap_hit | 1.0000 | 1.0000 | 1.0000 |
+| identity | delta_gap_hit | 0.0000 | 0.0000 | 0.0000 |
+
+The frozen primary criterion required lower 95% CI for constant-minus-original R@1
+above −5 points and a velocity loss above .1. The R@1 interval was −9.375 to 0 points,
+so the gate was **NOT PASSED**. High retrieval with zero dynamics persisted
+qualitatively, but the precise noninferiority-like generalization claim remains
+unconfirmed. The clean-target constant control was secondary and cannot rescue the
+failed primary gate. No additional external analysis was tuned after this result.
+
+![External fixed readouts](tlp05/readouts.png)
+
+## 5. TLP-06: attempted control mechanism and rejection
+
+[Preregistered formulation](../research/TLP06.md) · [All effects](tlp06/effects.csv)
+· [Individual scores](tlp06/individual.csv) · [Gate](tlp06/gate.txt).
+
+For each hidden position, interpolate the nearest visible student boundary states,
+normalize to the learned mask token's RMS and add it to that mask query:
+`q_i = m + gamma * RMS(m) * B_i / (RMS(B_i)+epsilon)`.
+Gamma 0, .25, 1 were locked; gamma 0 exactly reproduced the original decoder. Only
+original visible audio entered these queries. This supplies context to a region
+that the original convolutional head cannot reach. Every acoustic substitution
+check passed. Inference uses one encoder, O(Ld) query construction and the original
+decoder; no training pairs or target speech are needed at inference.
+
+| method | baseline | metric | mean | low | high |
+| --- | --- | --- | --- | --- | --- |
+| gamma0.25 | gamma0.0 | nmse | 2.7633 | 2.6188 | 2.9007 |
+| gamma0.25 | gamma0.0 | velocity | 0.0012 | -0.0054 | 0.0070 |
+| gamma0.25 | Boundary | nmse | 1.7244 | 1.6111 | 1.8418 |
+| gamma0.25 | Boundary | velocity | -0.0262 | -0.0338 | -0.0169 |
+| gamma1.0 | gamma0.0 | nmse | 4.5891 | 4.3509 | 4.8167 |
+| gamma1.0 | gamma0.0 | velocity | 0.0112 | 0.0055 | 0.0173 |
+| gamma1.0 | Boundary | nmse | 3.5501 | 3.3384 | 3.7557 |
+| gamma1.0 | Boundary | velocity | -0.0161 | -0.0223 | -0.0091 |
+
+Both strengths failed the fixed feasibility gate. At gamma 1 the inner normalized
+error increased by 4.589 against the unchanged predictor and 3.550 against boundary
+interpolation. Small positive velocity against a constant baseline did not translate
+to quality, and velocity remained worse than interpolation. Out-of-distribution
+query geometry is a possible explanation, not a demonstrated cause. The experiment
+rejects this specific parameter-free seeding rule; it does not reject all conditioning.
+No strength was selected for a later test and no external corpus was reused.
 
 ```mermaid
-flowchart TD
- A[Restore and SHA verification] --> B[Frozen TLP-03 corruption controls]
- B --> C{Validated temporal metrics?}
- C -->|yes| D[Freeze TLP-04 paired context factorial]
- D --> E{Nontrivial interpretable effect?}
- E -->|yes| F[Lock external replication before results]
- E -->|no| G[Record failure and stop mechanism development]
+flowchart LR
+ A[Visible boundary student states] --> B[Timed interpolation and RMS scaling]
+ B --> C[Seed original mask queries]
+ C --> D[Frozen pretrained decoder]
+ D --> E[Whole and blind-interior scoring]
+ F[Original queries and boundary baseline] --> E
+ E --> G[Feasibility gate failed]
 ```
 
-## External generalization and rejected hypotheses
+![Mask-seeding blind-interior results](tlp06/readouts.png)
 
-TLP-05 is NOT RUN. No external data availability or license was newly verified;
-no VCTK download occurred. The earlier DOI 10.7488/ds/2645 is a candidate record,
-not evidence that a bounded subset is accessible here. Do not treat the new corpus
-as another development set. Lock an external protocol only after an internal
-nontrivial finding and actual metadata/license/size inspection.
+## 6. Scientific contribution, candidates and cheapest next decision
 
-No new hypothesis was rejected empirically. Prior findings remain historical:
-CLP-02 did not support nonlinear pooled superiority; the TLP-02 training-only L1
-readout failed at chance. Neither rejects controllable temporal prediction.
-No scientifically nontrivial new result can be claimed from this blocked session.
+Nontrivial empirical findings are the gap-retrieval/dynamics dissociation and the
+horizon-dependent effect of context layout at equal key count. The exact algebraic
+invariances and decoder radius are engineering facts, not original contributions.
+The external statistical gate and direct mask-seeding mechanism both failed.
+There is no supported original method to publish yet.
 
-## Candidate mechanism and decisive next test
+The strongest remaining *hypothesis* is support-aware, calibrated conditioning of
+the original predictive queries. One candidate is `q_i=m+U V B_i`, with rank 8 and
+12,288 trainable parameters, frozen encoder/decoder, and a training-only masked
+prediction loss plus a conservative residual penalty. It directly conditions the
+predictor rather than editing pooled embeddings. This session does not authorize
+scientific conclusions from that proposal. It needs retained context at inference,
+clean teacher targets only during fitting, O(Ldr) extra work and O(dr) parameters.
+ContentVec and conditional infilling already establish conditioning; a low-rank
+map alone has no proven novelty. The finite support constraint motivates the
+location of conditioning, while the failed RMS seeding motivates testing calibration.
 
-No mechanism is selected without TLP-04 evidence. A conditional candidate is
-context selection: h_a = P(E(C_a(x)), positions), where C_a retains an attribute
-matched acoustic context without exposing the hidden interval. This requires a
-context selection rule and matched recordings at inference; it trains no new
-parameters. Its cost is one frozen encoder/predictor forward per context. It is
-motivated only by the possibility of context sensitivity, not an observed result.
-It differs from pooled edits by acting before prediction; it does not yet differ
-scientifically from established conditional infilling without controlled evidence.
-The cheapest falsifier is a matched-token-count bilateral/unilateral comparison
-at fixed gaps. A failure to move temporal quality reproducibly defeats this
-specific context-selection motivation. Speaker/content control would additionally
-require matched-text context swaps with sham splice controls and independent
-attribute readouts. Translation remains a long-term motivation, untested here.
+The [next frozen decision protocol](../research/TLP06_NEXT.md) first asks whether
+correct acoustic conditioning beats equal-capacity constant and shuffled-context
+controls on disjoint validation speakers/prompts. If not, stop before test inference.
+Only then could matched-text speaker contexts and independently valid content/
+speaker readouts establish useful controllability. No new model is trained simply
+to complete the roadmap. Translation, accent control and speaker preservation
+remain untested long-term objectives.
 
-## Literature and publication assessment
+## 7. Literature and publication assessment
 
-The existing [literature review](../research/LITERATURE_REVIEW.md) identifies
-masked EMA prediction (data2vec/data2vec 2.0), conditioned representation learning
-(ContentVec), and conditional infilling (Voicebox) as close precedents. Their
-bibliographic records and claims were NOT newly verified during this session;
-no new citation or priority claim is added. A targeted primary-source verification
-covering context ablations, speaker/content information and temporal metrics remains
-outstanding. This evidence is insufficient for an original-method submission to
-INTERSPEECH, ICASSP or a journal. The metric controls are prerequisites to the
-predictive-control question, not a decision to reduce the project to metric research.
+[Updated review](../research/LITERATURE_REVIEW.md) · [Captured sources](literature/paper_metadata.txt).
+PMLR source records verify data2vec and ContentVec (ICML 2022) and data2vec2.0
+(ICML 2023), including authors, titles and pagination. Author repositories and
+arXiv metadata verify mechanism claims; dates of preprints are kept separate from
+venue publication. The initial 404 paths and APC index miss are retained; they do
+not imply absence of work. Voicebox, HuBERT, WavLM, CPC and wav2vec2.0 metadata
+were checked, with explicit limits on newly verified venues. This was a targeted
+check, not an exhaustive priority search; temporal metric priority remains open.
 
-## Costs, verification and recovery
+Contextual latent prediction, conditional masked learning and infilling have direct
+precedents. The current findings do not yet support an original-method submission
+to INTERSPEECH, ICASSP or a journal. A focused study would need stronger independent
+replication and a useful mechanism beyond expected context-access behavior. The
+research direction remains predictive control, not an assumed metric-only paper.
 
-New experimental computation: zero completed data evaluations or model forwards.
-Dependency installation and development are infrastructure time, not experiment
-time. Recovery failures and engineering checks have separate recorder logs; do not
-infer an exact total session duration from the earlier historical experiment ledger.
-Recorded recovery retry: 0.52 s (failed); synthetic implementation checks: 7.28 s (passed); bounded journal regeneration: 0.05 s (passed). The journal preservation regression test passed. These are engineering checks, not speech experiments.
-No scientific figures were generated because no new numerical results exist.
-No private features were created or uploaded. The historical snapshot is unchanged.
+## 8. Costs, preservation and remaining limitations
 
-After access is enabled, rerun the committed recorder recovery command, verify
-the SHA-pinned compact snapshot, then run the exact TLP-03 command in its protocol.
-Only expand to full model restoration for a gated TLP-04. Preserve failed attempts
-and add actual results and costs here; do not overwrite this blocker's logs.
+Timed scientific extraction/evaluation/audit invocations total **734.73 s**
+(12.25 min), including the separate smoke run and synthetic
+decoder audit. All recorded continuation invocations, including recovery failures,
+preparation, checks, figures and available backup/report stages, total
+1233.17 s at generation time. [Per-process timings](predictive_execution.csv).
+Development and direct downloads were not separately timed; never treat the ledger
+as the entire session duration. The L2 test partition (64,688,921 bytes) was downloaded
+before checking source_split and was not needed; it is not counted as an experimental
+cohort. Only the train/validation partitions supplied the 24 selected clips. No paid
+compute, foundation training, waveform synthesis or baseline sweep ran.
+
+**Private off-host backup is incomplete.** Expected payload: 391 files, 184,452,657 bytes; 376 latent-feature NPZs plus source, configs, notices and manifests, no raw audio or weights. The new prefix `PREDICTIVE-01ba54851e83/` has 64 observed files and no completed remote checksum manifest. Hub upload redirected to `s3.us-east-1.amazonaws.com`; automatic approval review rejected allowing that destination because the private payload was not explicitly authorized to S3. The client was stopped (recorded exit−15). All local files still match the staged SHA-256 manifest; no remote roundtrip verification is claimed. [Planned inventory](predictive_backup_files.csv). The older verified HF snapshot is unchanged. Explicit approval for this signed transfer host is required before retrying a new immutable prefix.
+
+After a complete roundtrip-verified backup, restore with `HF_HOME=/workspace/hf-cache
+HF_XET_CACHE=/workspace/hf-cache/xet python restore_predictive.py --out
+cache/recovered-predictive`. The restore tool currently refuses the incomplete
+snapshot, so use the preserved local cache. The public Git branch contains
+no raw audio, private NPZ tensors, weights or credentials. The older snapshot is
+unchanged. New arrays are private, with dataset notices and locked source material.
+
+Limitations: one pretrained release; tiny repeatedly inspected developmental cohort;
+only 2 development prompts; shared-prompt dependencies beyond speaker bootstrap;
+context-dependent, time-normalized teacher targets; token-count rather than exact
+raw-sample-count matching; no isolated normalization ablation; no phonetic alignment or center-silence exclusion
+beyond paired gaps and recorded RMS; a small external
+cohort with a failed narrow transfer gate; no verified attribute evaluator;
+synthetic decoder influence checks are not speech-quality evidence. All negative
+and ambiguous outcomes are retained.

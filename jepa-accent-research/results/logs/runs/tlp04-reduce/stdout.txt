@@ -1,0 +1,25 @@
+  method  horizon       lhs       rhs   metric      mean       low      high  positive_speakers  speakers
+Released        4 bilateral      left     nmse  0.027808 -0.061410  0.102819                  8        12
+Released        4 bilateral      left velocity  0.013942 -0.060011  0.100450                  6        12
+Released        4 bilateral     right     nmse -0.039719 -0.131759  0.036720                  6        12
+Released        4 bilateral     right velocity  0.084075  0.023745  0.158702                  8        12
+Released        4      left     right     nmse -0.067528 -0.199502  0.061891                  5        12
+Released        4      left     right velocity  0.070133 -0.054223  0.180888                  7        12
+Released        4      full bilateral     nmse -0.217049 -0.259500 -0.174277                  0        12
+Released        4      full bilateral velocity  0.176736  0.131406  0.223329                 12        12
+Released        8 bilateral      left     nmse -0.205469 -0.318661 -0.090816                  3        12
+Released        8 bilateral      left velocity  0.126234  0.020030  0.226349                  7        12
+Released        8 bilateral     right     nmse -0.264649 -0.372276 -0.162860                  0        12
+Released        8 bilateral     right velocity  0.214508  0.127812  0.315956                 12        12
+Released        8      left     right     nmse -0.059180 -0.141092  0.030094                  4        12
+Released        8      left     right velocity  0.088274 -0.005571  0.177600                  8        12
+Released        8      full bilateral     nmse -0.351398 -0.445312 -0.268783                  0        12
+Released        8      full bilateral velocity  0.250544  0.170822  0.327646                 11        12
+Released       16 bilateral      left     nmse -0.096802 -0.161424 -0.031243                  3        12
+Released       16 bilateral      left velocity  0.089910  0.044691  0.135845                 10        12
+Released       16 bilateral     right     nmse -0.159930 -0.207265 -0.107779                  0        12
+Released       16 bilateral     right velocity  0.131381  0.098463  0.163649                 12        12
+Released       16      left     right     nmse -0.063128 -0.116137 -0.020907                  2        12
+Released       16      left     right velocity  0.041471  0.007979  0.078717                  9        12
+Released       16      full bilateral     nmse -0.294179 -0.366106 -0.219451                  0        12
+Released       16      full bilateral velocity  0.209658  0.145175  0.270004                 12        12

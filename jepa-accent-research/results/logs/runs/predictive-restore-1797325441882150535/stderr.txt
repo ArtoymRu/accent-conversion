@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/accent-conversion/jepa-accent-research/restore_jepa.py", line 94, in <module>
+    restore(
+  File "/workspace/accent-conversion/jepa-accent-research/restore_jepa.py", line 65, in restore
+    download({"SHA256SUMS": PIN})
+  File "/workspace/accent-conversion/jepa-accent-research/restore_jepa.py", line 55, in download
+    api.download_bucket_files(
+  File "/workspace/accentflow-venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/accentflow-venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 15067, in download_bucket_files
+    with session.new_file_download_group(
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: I/O error: I/O error: Read-only file system (os error 30)

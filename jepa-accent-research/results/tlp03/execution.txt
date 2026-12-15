@@ -1,0 +1,12 @@
+{
+  "input_sha256": "2e06a50e332d5f1263d59fe25eab9ab78f9e8cb09290e8f1954beca80ce19d7e",
+  "examples": 96,
+  "shape": [
+    96,
+    8,
+    768
+  ],
+  "elapsed_s": 5.775474314999997,
+  "verification": "PASS",
+  "inference": false
+}

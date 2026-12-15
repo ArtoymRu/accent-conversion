@@ -1,0 +1,157 @@
+[
+  {
+    "id": "2212.07525",
+    "url": "https://huggingface.co/api/papers/2212.07525",
+    "status": 200,
+    "retrieved": "2026-12-15T09:13:57.355262+00:00",
+    "title": "Efficient Self-supervised Learning with Contextualized Target\n  Representations for Vision, Speech and Language",
+    "publishedAt": "2022-12-14T22:13:11.000Z",
+    "summary": "Current self-supervised learning algorithms are often modality-specific and\nrequire large amounts of computational resources. To address these issues, we\nincrease the training efficiency of data2vec, a learning objective that\ngeneralizes across several modalities. We do not encode masked tokens, use a\nfast convolutional decoder and amortize the effort to build teacher\nrepresentations. data2vec 2.0 benefits from the rich contextualized target\nrepresentations introduced in data2vec which enable a fast self-supervised\nlearner. Experiments on ImageNet-1K image classification show that data2vec 2.0\nmatches the accuracy of Masked Autoencoders in 16.4x lower pre-training time,\non Librispeech speech recognition it performs as well as wav2vec 2.0 in 10.6x\nless time, and on GLUE natural language understanding it matches a retrained\nRoBERTa model in half the time. Trading some speed for accuracy results in\nImageNet-1K top-1 accuracy of 86.8\\% with a ViT-L model trained for 150 epochs.",
+    "authors": [
+      "Alexei Baevski",
+      "Arun Babu",
+      "Wei-Ning Hsu",
+      "Michael Auli"
+    ]
+  },
+  {
+    "id": "2204.09224",
+    "url": "https://huggingface.co/api/papers/2204.09224",
+    "status": 200,
+    "retrieved": "2026-12-15T09:13:57.437508+00:00",
+    "title": "ContentVec: An Improved Self-Supervised Speech Representation by\n  Disentangling Speakers",
+    "publishedAt": "2022-04-20T04:56:14.000Z",
+    "summary": "Self-supervised learning in speech involves training a speech representation\nnetwork on a large-scale unannotated speech corpus, and then applying the\nlearned representations to downstream tasks. Since the majority of the\ndownstream tasks of SSL learning in speech largely focus on the content\ninformation in speech, the most desirable speech representations should be able\nto disentangle unwanted variations, such as speaker variations, from the\ncontent. However, disentangling speakers is very challenging, because removing\nthe speaker information could easily result in a loss of content as well, and\nthe damage of the latter usually far outweighs the benefit of the former. In\nthis paper, we propose a new SSL method that can achieve speaker\ndisentanglement without severe loss of content. Our approach is adapted from\nthe HuBERT framework, and incorporates disentangling mechanisms to regularize\nboth the teacher labels and the learned representations. We evaluate the\nbenefit of speaker disentanglement on a set of content-related downstream\ntasks, and observe a consistent and notable performance advantage of our\nspeaker-disentangled representations.",
+    "authors": [
+      "Kaizhi Qian",
+      "Yang Zhang",
+      "Heting Gao",
+      "Junrui Ni",
+      "Cheng-I Lai",
+      "David Cox",
+      "Mark Hasegawa-Johnson",
+      "Shiyu Chang"
+    ]
+  },
+  {
+    "id": "2306.15687",
+    "url": "https://huggingface.co/api/papers/2306.15687",
+    "status": 200,
+    "retrieved": "2026-12-15T09:13:57.623401+00:00",
+    "title": "Voicebox: Text-Guided Multilingual Universal Speech Generation at Scale",
+    "publishedAt": "2023-06-23T16:23:24.000Z",
+    "summary": "Large-scale generative models such as GPT and DALL-E have revolutionized the\nresearch community. These models not only generate high fidelity outputs, but\nare also generalists which can solve tasks not explicitly taught. In contrast,\nspeech generative models are still primitive in terms of scale and task\ngeneralization. In this paper, we present Voicebox, the most versatile\ntext-guided generative model for speech at scale. Voicebox is a\nnon-autoregressive flow-matching model trained to infill speech, given audio\ncontext and text, trained on over 50K hours of speech that are not filtered or\nenhanced. Similar to GPT, Voicebox can perform many different tasks through\nin-context learning, but is more flexible as it can also condition on future\ncontext. Voicebox can be used for mono or cross-lingual zero-shot\ntext-to-speech synthesis, noise removal, content editing, style conversion, and\ndiverse sample generation. In particular, Voicebox outperforms the\nstate-of-the-art zero-shot TTS model VALL-E on both intelligibility (5.9% vs\n1.9% word error rates) and audio similarity (0.580 vs 0.681) while being up to\n20 times faster. Audio samples can be found in\nhttps://voicebox.metademolab.com.",
+    "authors": [
+      "Matthew Le",
+      "Apoorv Vyas",
+      "Bowen Shi",
+      "Brian Karrer",
+      "Leda Sari",
+      "Rashel Moritz",
+      "Mary Williamson",
+      "Vimal Manohar",
+      "Yossi Adi",
+      "Jay Mahadeokar",
+      "Wei-Ning Hsu"
+    ]
+  },
+  {
+    "id": "2106.07447",
+    "url": "https://huggingface.co/api/papers/2106.07447",
+    "status": 200,
+    "retrieved": "2026-12-15T09:13:57.727289+00:00",
+    "title": "HuBERT: Self-Supervised Speech Representation Learning by Masked\n  Prediction of Hidden Units",
+    "publishedAt": "2021-06-14T14:14:28.000Z",
+    "summary": "Self-supervised approaches for speech representation learning are challenged\nby three unique problems: (1) there are multiple sound units in each input\nutterance, (2) there is no lexicon of input sound units during the pre-training\nphase, and (3) sound units have variable lengths with no explicit segmentation.\nTo deal with these three problems, we propose the Hidden-Unit BERT (HuBERT)\napproach for self-supervised speech representation learning, which utilizes an\noffline clustering step to provide aligned target labels for a BERT-like\nprediction loss. A key ingredient of our approach is applying the prediction\nloss over the masked regions only, which forces the model to learn a combined\nacoustic and language model over the continuous inputs. HuBERT relies primarily\non the consistency of the unsupervised clustering step rather than the\nintrinsic quality of the assigned cluster labels. Starting with a simple\nk-means teacher of 100 clusters, and using two iterations of clustering, the\nHuBERT model either matches or improves upon the state-of-the-art wav2vec 2.0\nperformance on the Librispeech (960h) and Libri-light (60,000h) benchmarks with\n10min, 1h, 10h, 100h, and 960h fine-tuning subsets. Using a 1B parameter model,\nHuBERT shows up to 19% and 13% relative WER reduction on the more challenging\ndev-other and test-other evaluation subsets.",
+    "authors": [
+      "Wei-Ning Hsu",
+      "Benjamin Bolte",
+      "Yao-Hung Hubert Tsai",
+      "Kushal Lakhotia",
+      "Ruslan Salakhutdinov",
+      "Abdelrahman Mohamed"
+    ]
+  },
+  {
+    "id": "1904.03240",
+    "url": "https://huggingface.co/api/papers/1904.03240",
+    "status": 404,
+    "retrieved": "2026-12-15T09:13:57.804080+00:00"
+  },
+  {
+    "id": "2110.13900",
+    "url": "https://huggingface.co/api/papers/2110.13900",
+    "status": 200,
+    "retrieved": "2026-12-15T09:13:57.892933+00:00",
+    "title": "WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech\n  Processing",
+    "publishedAt": "2021-10-26T17:55:19.000Z",
+    "summary": "Self-supervised learning (SSL) achieves great success in speech recognition,\nwhile limited exploration has been attempted for other speech processing tasks.\nAs speech signal contains multi-faceted information including speaker identity,\nparalinguistics, spoken content, etc., learning universal representations for\nall speech tasks is challenging. To tackle the problem, we propose a new\npre-trained model, WavLM, to solve full-stack downstream speech tasks. WavLM\njointly learns masked speech prediction and denoising in pre-training. By this\nmeans, WavLM does not only keep the speech content modeling capability by the\nmasked speech prediction, but also improves the potential to non-ASR tasks by\nthe speech denoising. In addition, WavLM employs gated relative position bias\nfor the Transformer structure to better capture the sequence ordering of input\nspeech. We also scale up the training dataset from 60k hours to 94k hours.\nWavLM Large achieves state-of-the-art performance on the SUPERB benchmark, and\nbrings significant improvements for various speech processing tasks on their\nrepresentative benchmarks. The code and pre-trained models are available at\nhttps://aka.ms/wavlm.",
+    "authors": [
+      "Sanyuan Chen",
+      "Chengyi Wang",
+      "Zhengyang Chen",
+      "Yu Wu",
+      "Shujie Liu",
+      "Zhuo Chen",
+      "Jinyu Li",
+      "Naoyuki Kanda",
+      "Takuya Yoshioka",
+      "Xiong Xiao",
+      "Jian Wu",
+      "Long Zhou",
+      "Shuo Ren",
+      "Yanmin Qian",
+      "Yao Qian",
+      "Jian Wu",
+      "Michael Zeng",
+      "Xiangzhan Yu",
+      "Furu Wei"
+    ]
+  },
+  {
+    "id": "1807.03748",
+    "url": "https://huggingface.co/api/papers/1807.03748",
+    "status": 200,
+    "retrieved": "2026-12-15T09:13:57.969030+00:00",
+    "title": "Representation Learning with Contrastive Predictive Coding",
+    "publishedAt": "2018-07-10T16:52:11.000Z",
+    "summary": "While supervised learning has enabled great progress in many applications,\nunsupervised learning has not seen such widespread adoption, and remains an\nimportant and challenging endeavor for artificial intelligence. In this work,\nwe propose a universal unsupervised learning approach to extract useful\nrepresentations from high-dimensional data, which we call Contrastive\nPredictive Coding. The key insight of our model is to learn such\nrepresentations by predicting the future in latent space by using powerful\nautoregressive models. We use a probabilistic contrastive loss which induces\nthe latent space to capture information that is maximally useful to predict\nfuture samples. It also makes the model tractable by using negative sampling.\nWhile most prior work has focused on evaluating representations for a\nparticular modality, we demonstrate that our approach is able to learn useful\nrepresentations achieving strong performance on four distinct domains: speech,\nimages, text and reinforcement learning in 3D environments.",
+    "authors": [
+      "Aaron van den Oord",
+      "Yazhe Li",
+      "Oriol Vinyals"
+    ]
+  },
+  {
+    "id": "2006.11477",
+    "url": "https://huggingface.co/api/papers/2006.11477",
+    "status": 200,
+    "retrieved": "2026-12-15T09:13:58.050988+00:00",
+    "title": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech\n  Representations",
+    "publishedAt": "2020-06-20T02:35:02.000Z",
+    "summary": "We show for the first time that learning powerful representations from speech\naudio alone followed by fine-tuning on transcribed speech can outperform the\nbest semi-supervised methods while being conceptually simpler. wav2vec 2.0\nmasks the speech input in the latent space and solves a contrastive task\ndefined over a quantization of the latent representations which are jointly\nlearned. Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER\non the clean/other test sets. When lowering the amount of labeled data to one\nhour, wav2vec 2.0 outperforms the previous state of the art on the 100 hour\nsubset while using 100 times less labeled data. Using just ten minutes of\nlabeled data and pre-training on 53k hours of unlabeled data still achieves\n4.8/8.2 WER. This demonstrates the feasibility of speech recognition with\nlimited amounts of labeled data.",
+    "authors": [
+      "Alexei Baevski",
+      "Henry Zhou",
+      "Abdelrahman Mohamed",
+      "Michael Auli"
+    ]
+  },
+  {
+    "id": "2202.03555",
+    "url": "https://huggingface.co/api/papers/2202.03555",
+    "status": 200,
+    "retrieved": "2026-12-15T09:13:58.125865+00:00",
+    "title": "data2vec: A General Framework for Self-supervised Learning in Speech,\n  Vision and Language",
+    "publishedAt": "2022-02-07T22:52:11.000Z",
+    "summary": "While the general idea of self-supervised learning is identical across\nmodalities, the actual algorithms and objectives differ widely because they\nwere developed with a single modality in mind. To get us closer to general\nself-supervised learning, we present data2vec, a framework that uses the same\nlearning method for either speech, NLP or computer vision. The core idea is to\npredict latent representations of the full input data based on a masked view of\nthe input in a self-distillation setup using a standard Transformer\narchitecture. Instead of predicting modality-specific targets such as words,\nvisual tokens or units of human speech which are local in nature, data2vec\npredicts contextualized latent representations that contain information from\nthe entire input. Experiments on the major benchmarks of speech recognition,\nimage classification, and natural language understanding demonstrate a new\nstate of the art or competitive performance to predominant approaches.",
+    "authors": [
+      "Alexei Baevski",
+      "Wei-Ning Hsu",
+      "Qiantong Xu",
+      "Arun Babu",
+      "Jiatao Gu",
+      "Michael Auli"
+    ]
+  }
+]

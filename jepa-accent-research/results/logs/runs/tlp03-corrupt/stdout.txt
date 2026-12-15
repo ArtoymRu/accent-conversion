@@ -1,0 +1,14 @@
+{"input_sha256": "2e06a50e332d5f1263d59fe25eab9ab78f9e8cb09290e8f1954beca80ce19d7e", "examples": 96, "shape": [96, 8, 768], "elapsed_s": 5.775474314999997, "verification": "PASS", "inference": false}
+   source   family  strength   metric      mean       low      high
+    clean identity       0.0     nmse  0.000000  0.000000  0.000000
+    clean identity       0.0 velocity  1.000000  1.000000  1.000000
+    clean identity       0.0  gap_hit  1.000000  1.000000  1.000000
+    clean  reverse       1.0     nmse  1.372176  1.309481  1.427931
+    clean  reverse       1.0 velocity -0.038351 -0.058933 -0.017224
+    clean  reverse       1.0  gap_hit  0.958333  0.927083  0.989583
+predicted identity       0.0     nmse  0.404907  0.370414  0.439011
+predicted identity       0.0 velocity  0.598812  0.569757  0.630698
+predicted identity       0.0  gap_hit  0.989583  0.968750  1.000000
+predicted  reverse       1.0     nmse  1.230191  1.184549  1.265502
+predicted  reverse       1.0 velocity -0.025210 -0.038909 -0.009084
+predicted  reverse       1.0  gap_hit  0.854167  0.770833  0.927083

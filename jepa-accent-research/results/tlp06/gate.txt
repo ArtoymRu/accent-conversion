@@ -1,0 +1,4 @@
+{
+  "feasible": false,
+  "elapsed_s": 52.88584507900009
+}

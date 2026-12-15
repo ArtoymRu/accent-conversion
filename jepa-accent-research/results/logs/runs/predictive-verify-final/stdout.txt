@@ -1,0 +1,5 @@
+                                                                                                    check  passed
+                                                                    TLP03 raw to speaker-balanced summary    True
+TLP04 288 cache hashes, exclusion, fixed targets, independent errors and velocities, 24 original forwards    True
+                                                          TLP05 64 exclusion checks and constant dynamics    True
+                  TLP06 24 cache hashes and raw exclusion, independent errors, constant unseeded interior    True

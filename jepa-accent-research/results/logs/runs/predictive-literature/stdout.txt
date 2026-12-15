@@ -1,0 +1,15 @@
+2212.07525 200 Efficient Self-supervised Learning with Contextualized Target
+  Representations for Vision, Speech and Language
+2204.09224 200 ContentVec: An Improved Self-Supervised Speech Representation by
+  Disentangling Speakers
+2306.15687 200 Voicebox: Text-Guided Multilingual Universal Speech Generation at Scale
+2106.07447 200 HuBERT: Self-Supervised Speech Representation Learning by Masked
+  Prediction of Hidden Units
+1904.03240 404 UNAVAILABLE
+2110.13900 200 WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech
+  Processing
+1807.03748 200 Representation Learning with Contrastive Predictive Coding
+2006.11477 200 wav2vec 2.0: A Framework for Self-Supervised Learning of Speech
+  Representations
+2202.03555 200 data2vec: A General Framework for Self-supervised Learning in Speech,
+  Vision and Language

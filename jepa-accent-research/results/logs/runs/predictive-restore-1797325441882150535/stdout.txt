@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-15T09:04:02.696373Z","level":"ERROR","fields":{"message":"Error logging to file \"/home/agent/.cache/huggingface/xet/logs/xet_20261215T100402694+0100_3055.log\" (Read-only file system (os error 30)); falling back to console logging."},"filename":"/home/runner/work/xet-core/xet-core/xet_runtime/src/logging/init.rs","line_number":64}
