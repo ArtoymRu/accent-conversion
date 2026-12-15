@@ -37,7 +37,10 @@ def main():
     ex=external.query("source=='predicted' and metric in ['nmse','velocity','gap_hit','delta_gap_hit']")[['family','metric','mean','low','high']]
     se=seed.query("region=='inner' and metric in ['nmse','velocity']")[['method','baseline','metric','mean','low','high']]
     backup=json.loads((R/'predictive_backup.txt').read_text()) if (R/'predictive_backup.txt').exists() else None
-    backuptext=(f"Private bucket `{backup['bucket']}`, immutable prefix `{backup['prefix']}`: {backup['files']} files, {backup['bytes']:,} bytes. Every file was downloaded again and verified by SHA-256. Manifest digest `{backup['manifest_sha256']}`. [File inventory](predictive_backup_files.csv)." if backup else 'Private backup has not yet completed; do not claim off-host redundancy.')
+    if backup and backup.get('roundtrip_verified'):
+        backuptext=f"Private bucket `{backup['bucket']}`, immutable prefix `{backup['prefix']}`: {backup['files']} files, {backup['bytes']:,} bytes. Every file was downloaded again and verified by SHA-256. Manifest digest `{backup['manifest_sha256']}`. [File inventory](predictive_backup_files.csv)."
+    else:
+        backuptext=f"**Private off-host backup is incomplete.** Expected payload: {backup['files']} files, {backup['bytes']:,} bytes;376 latent-feature NPZs plus source, configs, notices and manifests, no raw audio or weights. The new prefix `{backup['prefix']}` has64 observed files and no completed remote checksum manifest. Hub upload redirected to `{backup['blocked_host']}`; automatic approval review rejected allowing that destination because the private payload was not explicitly authorized to S3. The client was stopped (recorded exit−15). All local files still match the staged SHA-256 manifest; no remote roundtrip verification is claimed. [Planned inventory](predictive_backup_files.csv). The older verified HF snapshot is unchanged. Explicit approval for this signed transfer host is required before retrying a new immutable prefix."
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -320,8 +323,10 @@ compute, foundation training, waveform synthesis or baseline sweep ran.
 
 {backuptext}
 
-Restore with `HF_HOME=/workspace/hf-cache HF_XET_CACHE=/workspace/hf-cache/xet python
-restore_predictive.py --out cache/recovered-predictive`. The public Git branch contains
+After a complete roundtrip-verified backup, restore with `HF_HOME=/workspace/hf-cache
+HF_XET_CACHE=/workspace/hf-cache/xet python restore_predictive.py --out
+cache/recovered-predictive`. The restore tool currently refuses the incomplete
+snapshot, so use the preserved local cache. The public Git branch contains
 no raw audio, private NPZ tensors, weights or credentials. The older snapshot is
 unchanged. New arrays are private, with dataset notices and locked source material.
 

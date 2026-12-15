@@ -10,6 +10,8 @@ def digest(p):
 
 def main(out):
     info=json.loads(Path('results/predictive_backup.txt').read_text())
+    if not info.get('roundtrip_verified'):
+        raise SystemExit('Predictive snapshot is incomplete; use preserved local cache until backup is authorized and verified.')
     api=HfApi(token=os.environ['HF_TOKEN']);bucket=info['bucket'];prefix=info['prefix']
     assert api.bucket_info(bucket).private
     root=out.resolve();root.mkdir(parents=True,exist_ok=True)

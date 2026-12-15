@@ -220,7 +220,10 @@ Use `restore_jepa.py --mode predictor` for the smallest model restore, then the
 same pinned upstream checkout and extras arrangement as TLP-01. Reuse cached
 predictions for numerical replay instead of rerunning models.
 
-New private arrays: `HF_HOME=/workspace/hf-cache HF_XET_CACHE=/workspace/hf-cache/xet
+New private arrays are currently preserved locally; off-host upload is incomplete
+and the helper refuses it. Automatic approval review rejected the S3 transfer
+host, so explicit approval is needed before retrying. After complete roundtrip
+verification, restore with `HF_HOME=/workspace/hf-cache HF_XET_CACHE=/workspace/hf-cache/xet
 python restore_predictive.py --out cache/recovered-predictive`. The immutable prefix
 and manifest digest are pinned by results/predictive_backup.txt. The downloaded
 inner cache/tlp04, cache/tlp05 and cache/tlp06 folders may be copied into the
