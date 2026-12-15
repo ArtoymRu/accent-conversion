@@ -28,6 +28,15 @@ def audit():
     oldpin='b7074b8f1b3659663ce2d87248fffc3469a2190b62ece8e86bf8d29bd4364dcb'
     assert digest('cache/JEPA-f440cf3/SHA256SUMS')==oldpin
     pd.DataFrame(rows).to_csv(R/'preservation_inventory.csv',index=False)
+    for index in R.glob('cache_*.csv'):
+        for row in pd.read_csv(index).itertuples():
+            p=Path(row.path);assert digest(p)==row.cache_sha256
+            rows.append(dict(path=str(p),bytes=p.stat().st_size,sha256=row.cache_sha256,kind='conditional cache index',verified=True))
+    if (R/'fits.csv').exists():
+        for row in pd.read_csv(R/'fits.csv').itertuples():
+            p=Path('cache/tlp07/heads')/(row.method+'-'+str(row.seed)+'.pt');assert digest(p)==row.head_sha256
+            rows.append(dict(path=str(p),bytes=p.stat().st_size,sha256=row.head_sha256,kind='completed lightweight head',verified=True))
+    pd.DataFrame(rows).to_csv(R/'preservation_inventory.csv',index=False)
     env=dict(timestamp_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),source_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),packages={name:importlib.metadata.version(name) for name in ['torch','transformers','numpy','pandas','scipy','huggingface_hub','pyarrow']},hf_token_bound=bool(os.getenv('HF_TOKEN')),disk_free_bytes=__import__('shutil').disk_usage('.').free)
     atomic_text(R/'environment.txt',json.dumps(env,indent=2)+'\n')
     print('Verified prior staged files:',len(expected),'bytes:',expected.bytes.sum());print('Protected token bound:',env['hf_token_bound'])
