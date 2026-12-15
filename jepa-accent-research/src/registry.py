@@ -287,12 +287,36 @@ def build():
         ("TLP-04-RADIUS", "TLP-04", "Does the decoder obey its finite context support?", "research/TLP04_RADIUS.md", "^tlp04-radius", "results/tlp04_radius/influence.csv", "Confirmed known support limit; not architectural novelty"),
         ("TLP-05", "TLP-03", "Does retrieval saturation transfer externally?", "research/TLP05.md|configs/tlp05.lock", "^tlp05-", "results/tlp05/gate.txt", "Frozen transfer criterion not passed; no external tuning"),
         ("TLP-06", "TLP-04", "Can boundary-seeded mask queries improve long-gap prediction?", "research/TLP06.md", "^tlp06-", "results/tlp06/gate.txt", "Both fixed strengths failed; stop direct mask seeding"),
-        ("TLP-07", "TLP-06", "Does calibrated conditioning need correct context?", "research/TLP06_NEXT.md", None, "NOT RUN", "Proposed only; training-only validation gate before any test"),
     ]:
         done = evidence != "NOT RUN" and Path(evidence).exists()
         add(code, parent, hypothesis, "COMPLETED" if done else "NOT RUN", ["jepa"], protocol, pattern,
             evidence, "VERIFIED BY NUMERICAL RECOMPUTATION" if done else "NOT RUN", decision,
             data="Synthetic visible latent contexts; seeds17|31" if code == "TLP-04-RADIUS" else "openslr/librispeech_asr@71cacbfb7e2354c4226d01e70d77d5fca3d04ba1; test.clean 64 clips" if code == "TLP-05" else dataset)
+    conditional = R / "tlp07"
+    gate_path = conditional / "validation_gate.txt"
+    done = gate_path.exists()
+    passed = bool(json.load(open(gate_path))["passed"]) if done else False
+    train_runs = [v for n,v in runs.items() if n.startswith("tlp07-train")]
+    active = any(v["exit_code"] is None for v in train_runs)
+    numerical_verified = done and (conditional/"verification.csv").exists() and "validation raw tensor" in (conditional/"verification.csv").read_text()
+    add("TLP-07", "TLP-06", "Does correct calibrated context outperform query priors and a direct head?",
+        "COMPLETED" if done else "RUNNING" if active else "PAUSED" if train_runs else "NOT RUN", ["jepa"],
+        "research/TLP06_NEXT.md|research/TLP07_AMENDMENT.md|configs/tlp07.json|configs/tlp07_training.json",
+        "^tlp07-(train|evaluate)", str(gate_path) if done else "results/tlp07", "VERIFIED BY NUMERICAL RECOMPUTATION" if numerical_verified else "PENDING",
+        "Proceed to sealed test and readout gates" if passed else "Validation gate failed; test and TLP-08 NOT RUN" if done else "Fixed-budget fits; no validation selection")
+    add("TLP-07-CACHE", "TLP-06", "Are excluded contexts recoverable and crop-equivalent?",
+        "COMPLETED" if (conditional/"cache_validation.csv").exists() else "RUNNING", ["jepa"],
+        "configs/tlp07.json", "^tlp07-(cohort|extract|gradient|cache|control)", "results/tlp07/verification.csv", "Deterministic cache and exclusion checks",
+        "Reuse cached student states and clean targets; keep test sealed until gate")
+    preservation_done = (conditional/"snapshot_verified.txt").exists()
+    add("PRESERVE-02", "RECOVERY-01", "Can all reusable evidence be restored independently?",
+        "COMPLETED" if preservation_done else "BLOCKED", ["jepa"], "results/tlp07/snapshot_phase0.txt",
+        "^tlp07-preservation", "results/tlp07/snapshot_verified.txt" if preservation_done else "results/tlp07/preservation_inventory.csv",
+        "Remote restoration verified" if preservation_done else "Local hashes verified; remote transfer awaiting explicit authorization",
+        "Keep immutable old snapshot unchanged")
+    add("TLP-08", "TLP-07", "Can matched context selectively change speaker and content readouts?", "NOT RUN", ["jepa"],
+        "research/TLP08_CONDITIONAL.md", None, "NOT RUN", "NOT RUN",
+        "Conditional readout gate" if passed else "Blocked by TLP-07 gate" if done else "Await TLP-07 validation")
     assert len(families) == len({v["id"] for v in families})
     pd.DataFrame(families).to_csv("EXPERIMENT_REGISTRY.csv", index=False)
     pd.DataFrame(runs.values()).to_csv(R / "recovery/ledger.csv", index=False)
