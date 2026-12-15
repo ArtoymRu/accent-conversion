@@ -83,3 +83,34 @@ speaker-conditioned SSL. An INTERSPEECH/ICASSP study is plausible only if those
 checks reveal a useful controllable interaction; current evidence does not justify
 claiming an original architecture, accent conversion or translation. A journal
 submission would need broader models, tasks and perceptual validation.
+
+## TLP-07 — closest frozen-model conditioning precedents
+
+[Captured metadata and primary sources](../results/tlp07/literature/). ArXiv
+submission dates are separated from verified venue years. The initial anthology
+URL errors and the SpeechPrompt miss in the Hugging Face paper index are preserved;
+the latter is not absence of the paper. Its author repository was verified through
+the connected GitHub reader, including blob SHA and full citation.
+
+| Work | Verified bibliography/status | Mechanism and consequence |
+|---|---|---|
+| Xiang Lisa Li & Percy Liang, *Prefix-Tuning: Optimizing Continuous Prompts for Generation*, arXiv:2101.00190 (2021-01-01) | ACL-IJCNLP 2021, long paper353; official anthology XML confirms authors, title and venue | Continuous trainable conditioning of frozen generative models predates this work. Learning query vectors or a reparameterization does not alone establish novelty. |
+| Brian Lester, Rami Al-Rfou & Noah Constant, *The Power of Scale for Parameter-Efficient Prompt Tuning*, arXiv:2104.08691 (2021-04-18) | EMNLP 2021, paper243; official anthology XML checked | A learned context-independent query prior is a substantive baseline, not merely a nuisance ablation. Improvements can come from task adaptation without acoustic conditioning. |
+| Edward J. Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models*, arXiv:2106.09685 (2021-06-17) | ICLR 2022 confirmed by author repository citation | UV factorization, frozen backbone and low parameter count are established. Our map acts on acoustic mask queries rather than updating a pretrained weight matrix; that distinction is not proof of priority or usefulness. |
+| Kai-Wei Chang, Wei-Cheng Tseng, Shang-Wen Li & Hung-yi Lee, *An Exploration of Prompt Tuning on Generative Spoken Language Model for Speech Processing Tasks*, arXiv:2203.16773 | INTERSPEECH 2022:5005–5009, DOI10.21437/Interspeech.2022-10610, verified in author repository | **Closest speech-prompt precedent.** Adapts a pretrained spoken-unit language model through prompts for classification and sequence generation. Frozen speech-model prompting is not new; our continuous EMA-target regression and support-specific diagnostic are a different task, not automatic method novelty. |
+| Menglin Jia et al., *Visual Prompt Tuning*, arXiv:2203.12119 (2022-03-23) | Metadata/title/authors verified this round; cited here by arXiv identifier rather than a newly verified venue | Prompt-based frozen-backbone adaptation is not speech-specific. A generic prompt adapter is insufficient as an original architecture claim. |
+| Qian et al., ContentVec, arXiv:2204.09224 | Previously verified ICML 2022/PMLR record; metadata rechecked | Speaker-conditioned masked prediction and content/speaker trade-offs are close predictive-learning precedents. L1 labels remain an invalidated readout in this project. |
+| Le et al., Voicebox, arXiv:2306.15687 | Metadata and context/text-conditioned infilling abstract rechecked; prior NeurIPS2023 venue record not newly reverified | Acoustic-context and content-conditioned infilling are established at waveform level. Our latent prediction task cannot claim translation, synthesis or selective attribute control. |
+
+The finite support of the pinned convolutional decoder is established by its source
+and the prior synthetic audit; no priority claim is made for that architectural
+fact. The potentially useful question is whether correct acoustic conditioning adds
+value beyond a learned positional prior, shuffled conditioning and a parameter-
+matched direct prediction head. Equal trainable counts do not equalize pretrained
+capacity or decoder FLOPs. Even a positive result would establish a release-specific
+inductive-bias observation, not a causal advantage of a JEPA pretraining objective.
+
+A defensible control mechanism would additionally require separately validated
+content and speaker readouts and selective matched-context interventions. The
+TLP-07 validation gate decides whether that further investigation is justified;
+no existing keyword combination or small NMSE improvement proves originality.
