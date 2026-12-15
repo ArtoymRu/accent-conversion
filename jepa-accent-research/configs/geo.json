@@ -1,0 +1,12 @@
+{
+  "models": ["jepa","hubert","wavlm","data2vec"],
+  "layers": [6,12],
+  "samples": [16,64],
+  "seed": 27031,
+  "draws": 5000,
+  "ridge": 100,
+  "whiten_ridge": 0.1,
+  "geometry_min": 0.10,
+  "skill_min": 0.10,
+  "bootstrap_tail": 0.025
+}
