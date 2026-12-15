@@ -14,11 +14,15 @@ The long-term motivation is controllable speech-to-speech translation: preserve 
 
 GitHub holds the code, logs and numerical results. The private Hugging Face Storage Bucket `ArtemRu/jepa-accent-artifacts` holds model weights and cached speech features. Use one runtime secret named **`HF_TOKEN`** for access across Work sessions. [Set up access and restore the snapshot](RESUME.md#hugging-face-storage). Public result checks run without a token.
 
-## Current checkpoint · Predictive speech mechanisms
+## Current checkpoint · Calibrated context conditioning
 
-[Consolidated report](results/PREDICTIVE_MECHANISM_REPORT.md) · [Registry](EXPERIMENT_REGISTRY.csv) · [Frozen next gate](research/TLP06_NEXT.md)
+[Conditional prediction report](results/CONDITIONAL_PREDICTION_REPORT.md) · [Registry](EXPERIMENT_REGISTRY.csv) · [Frozen amendment](research/TLP07_AMENDMENT.md)
 
-TLP-03 completed on96 saved gaps. Reversal reduced gap retrieval98.96%→85.42%; constant predictions retained97.92% with zero dynamics. TLP-04 completed288 context/horizon interventions on24 recordings: bilateral benefit depends on horizon at matched visible-token count. The narrow external transfer criterion failed on64 LibriSpeech clips. Direct mask seeding also failed. No validated control mechanism, waveform conversion or translation claim. The paused five-encoder comparison remains paused.
+TLP-07 completed twelve fixed-budget fits on144 recordings and validation on36 recordings with disjoint speakers/texts. Correct-context conditioning failed12 of27 predefined checks. Blind-interior NMSE was1.0001 versus0.9999 for the original constant prediction, with velocity cosine0.0021 and negligible variance. The direct-head comparison passed, but does not establish useful conditioning: the unchanged original predictor also beats that weak direct head. No test tuning or rescue search ran. The48 genuinely new final-test recordings remain sealed; TLP-08 and the two-source mechanism are NOT RUN.
+
+All numerical and artifact checks passed. Existing and new private arrays/heads remain local pending explicit authorization for the signed S3 transfer used by the private HF bucket. Immutable stages and restoration instructions are in RESUME.md. The older verified snapshot and paused five-encoder comparison are unchanged.
+
+[Earlier predictive mechanism report](results/PREDICTIVE_MECHANISM_REPORT.md) preserves TLP-03–06, including failed external-transfer and mask-seeding gates. No original method, independent attribute control or translation is established.
 
 ## Earlier experiment · CLP-01
 

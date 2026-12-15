@@ -43,3 +43,22 @@ for the signed S3 transfer host; see the [report](results/PREDICTIVE_MECHANISM_R
 and RESUME.md. [TLP-07](research/TLP06_NEXT.md) is NOT RUN and defines a training-only
 calibration gate before any further test inference. No validated original method
 or independent attribute-control result exists yet; no synthesis is scheduled.
+
+## Latest handoff — TLP-07 gate failed, no test/control expansion
+
+Twelve fixed-schedule calibrated/prior/shuffled/direct fits completed; all cache,
+checkpoint, regional score and bootstrap/gate checks passed. Correct context did
+not improve structurally blind interiors under the predefined practical margins.
+The direct head was worse, but the unchanged near-zero original predictor was
+already better than it. Do not call this evidence of a useful retained mechanism.
+
+Stop the present formulation. Keep the48 fresh recordings sealed. Do not run TLP-08,
+probe searches or a two-source implementation to manufacture a positive result.
+The [conditional protocol](research/TLP08_CONDITIONAL.md) records the necessary
+readout and matched-context prerequisites; current six-speaker validation cannot
+alone verify identity against same-L1/same-sex impostors. A later hypothesis needs
+a new frozen decision and genuinely new validation data, not altered margins here.
+
+Finish verified off-host preservation only after explicit S3 transfer authorization;
+all current artifacts are retained locally and old remote snapshots are unchanged.
+[Conditional report](results/CONDITIONAL_PREDICTION_REPORT.md) · [Recovery](RESUME.md).

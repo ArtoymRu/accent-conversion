@@ -54,3 +54,29 @@ Do not claim a validated original method or successful translation. Preserve the
 broader predictive-control question and use the [TLP-07 gate](research/TLP06_NEXT.md)
 only as a proposed next decision, not automatic authorization to train this round.
 [Full evidence and costs](results/PREDICTIVE_MECHANISM_REPORT.md).
+
+## TLP-07 — stop calibrated boundary-query conditioning after validation
+
+The original next-session protocol was retained and a separate pre-fit amendment
+added an expanded disjoint cohort, a full-capacity positional prior, a direct-head
+falsifier, short-gap guardrails and sealed new recordings. Fit-only preflight passed
+gradient, identity, exclusion, frozen-weight and crop checks; runtime selected the
+fixed200-epoch schedule. Twelve12,288-parameter fits completed without a rescue.
+
+Correct conditioning failed12/27 checks. Every seed missed practical inner-error
+gains over Original/prior/shuffled and the velocity gain. Pooled blind-inner NMSE
+was1.000064 versus0.999873 Original; velocity0.002101; variance ratio0.000131.
+Beating boundary interpolation and the direct head cannot rescue this failure.
+The unchanged original also beats the direct head and is near the unit NMSE of a
+zero predictor, so this comparison is not useful learned-context evidence.
+
+Short gaps were protected, but the main inaccessible-interior objective failed.
+Independent numerical checks passed; no implementation defect justified another
+optimizer/architecture attempt. Stop this method branch. The48 sealed test clips,
+TLP-08 readouts/interventions and the two-source model are NOT RUN. This rejects
+advancing one fixed formulation, not all predictive conditioning or the long-term
+translation objective. No attribute-control or novelty claim is supported.
+
+The complete local evidence is hash-inventoried and staged; off-host transfer still
+requires the pending explicit S3 authorization. No workaround was attempted and no
+old evidence was deleted. [Full report](results/CONDITIONAL_PREDICTION_REPORT.md).
