@@ -1,0 +1,23 @@
+Rows 5280 unique clean reference hashes 24
+                               score  cosine_error  derivative
+mode    reference condition                                   
+guard   clean     both       1.23870       0.97028     1.16181
+                  matched    0.79737       0.56384     0.87538
+                  sham       0.79737       0.56384     0.87538
+                  speaker    0.82729       0.59499     0.89296
+                  text       1.24065       0.96601     1.16259
+        isolated  both       1.10438       0.99532     1.03441
+                  matched    1.05101       0.91385     1.01584
+                  sham       1.05101       0.91385     1.01584
+                  speaker    1.05954       0.92474     1.02155
+                  text       1.10784       0.99798     1.03499
+primary clean     both       1.47250       0.97447     1.44721
+                  matched    0.60729       0.38283     0.71996
+                  sham       0.60729       0.38283     0.71996
+                  speaker    0.68922       0.44392     0.81913
+                  text       1.47278       0.97327     1.43595
+        isolated  both       1.17861       0.97591     1.09127
+                  matched    1.05227       0.83138     1.02578
+                  sham       1.05227       0.83138     1.02578
+                  speaker    1.06784       0.85131     1.03881
+                  text       1.18379       0.97967     1.09739

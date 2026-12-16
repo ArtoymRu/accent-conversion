@@ -1,0 +1,2 @@
+size,accuracy,quality,consistency,boundary,reference,advantage,passed,best,difference,difference_lo,difference_hi
+True,True,True,True,False,False,False,False,mfcc,-0.08333333333333337,-0.41666666666666674,0.0
