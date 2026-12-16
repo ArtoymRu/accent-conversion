@@ -105,7 +105,7 @@ def index():
             "VOE-02",
             "VOE-01",
             "Does discrimination exceed acoustic and interpolation controls?",
-            ["reduce-pilot", "verify-pilot", "figures"],
+            ["reduce-pilot", "verify-pilot", "figures", "vector"],
             "results/surprise/pilot/gate.csv",
             "Archived tensors and scores verified",
             "NO-GO. Guard, reference and baseline gates fail",

@@ -210,7 +210,12 @@ def matrix():
             .loc[idx, idx]
             .values
         )
-        im = ax.imshow(m, vmin=0, vmax=2, cmap="viridis", interpolation="none")
+        edges = np.arange(len(m) + 1) - 0.5
+        im = ax.pcolormesh(
+            edges, edges, m, vmin=0, vmax=2, cmap="viridis", rasterized=False
+        )
+        ax.invert_yaxis()
+        ax.set_aspect("equal")
         labels = [r.side + str(r.text + 1) for r in g.itertuples()]
         for y, x in np.ndindex(m.shape):
             ax.text(
@@ -239,9 +244,10 @@ def matrix():
         ax.set(xticks=range(6), yticks=range(6), xticklabels=labels, yticklabels=labels)
         ax.tick_params(length=0, labelsize=8)
         ax.set_title(k.upper() + "    " + " / ".join(g.speaker.unique()), fontsize=9.5)
-    fig.colorbar(
+    bar = fig.colorbar(
         im, ax=axes, label="Normalized prediction error", shrink=0.74, aspect=30
     )
+    bar.solids.set_rasterized(False)
     fig.supxlabel("Context donor   ·   letter = speaker, number = text", fontsize=9)
     fig.supylabel("Fixed target", fontsize=9)
     finish(fig, "3_matrix")
