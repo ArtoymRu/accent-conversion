@@ -182,4 +182,5 @@ voe-recovery,python -m src.geo_recovery,2026-12-15T20:48:01.990246+00:00,2026-12
 voe-reduce-pilot,python -m src.voe_reduce pilot,2026-12-15T20:58:30.588844+00:00,2026-12-15T20:58:32.612084+00:00,2.022849736000353,0,29876fcc3c22a6693f2cd578a90dc5823de0c75d,results/logs/runs/voe-reduce-pilot
 voe-score-pilot,python -m src.voe_score pilot,2026-12-15T20:58:24.607699+00:00,2026-12-15T20:58:30.531092+00:00,5.922651537999627,0,29876fcc3c22a6693f2cd578a90dc5823de0c75d,results/logs/runs/voe-score-pilot
 voe-select-pilot,python -m src.voe_select pilot,2026-12-15T20:54:17.218274+00:00,2026-12-15T20:54:21.192019+00:00,3.9732217709970428,0,cdc479e7bb63795d12d38dbc942a4976f55772a4,results/logs/runs/voe-select-pilot
+voe-vector,python -m src.voe_plot,2026-12-16T08:53:26.265335+00:00,2026-12-16T08:53:32.465349+00:00,6.199538407003274,0,e3749afd2402dac0d516c77cedea00fbb805b7c6,results/logs/runs/voe-vector
 voe-verify-pilot,python -m src.voe_verify pilot,2026-12-16T08:48:33.441209+00:00,2026-12-16T08:48:40.332140+00:00,6.890418894996401,0,2d51c97ff1acd79a4b6bdde9044147c2645e0c26,results/logs/runs/voe-verify-pilot
