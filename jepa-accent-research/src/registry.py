@@ -329,6 +329,10 @@ def build():
     if geo.exists():
         with geo.open(newline="") as stream:
             families.extend(csv.DictReader(stream))
+    voe = R / "surprise/registry.csv"
+    if voe.exists():
+        with voe.open(newline="") as stream:
+            families.extend(csv.DictReader(stream))
     assert len(families) == len({v["id"] for v in families})
     pd.DataFrame(families).to_csv("EXPERIMENT_REGISTRY.csv", index=False)
     pd.DataFrame(runs.values()).to_csv(R / "recovery/ledger.csv", index=False)
