@@ -294,3 +294,25 @@ def test_prepare_mfa_lays_out_both_corpora(tmp_path):
         (d / "etc" / "txt.done.data").write_text('( arctic_a0001 "Author of the danger trail." )\n')
     found = {(s, t) for s, _, t in sources(tmp_path / "l2", tmp_path / "cmu")}
     assert found == {(s, "Author of the danger trail.") for s in ("ABA", "bdl", "ksp")}
+
+
+def test_audio_store_keeps_every_clip_once_with_a_manifest(tmp_path):
+    import csv
+    import soundfile as sf
+    from experiments.e2_maps import AudioStore
+    store = AudioStore(tmp_path / "e2_maps_audio")
+    wavs = [np.sin(np.linspace(0, 50, 1600)) * 0.5, np.full(800, 2.0)]   # the second is clipped to 1
+    args = (1, "hindi", "RRBI")
+    store.save(*args, None, "identity", 0.0, ["arctic_b0530", "arctic_b0531"], ["a", "b"], wavs, 16000)
+    store.save(*args, "korean", "conditional + global shift", 1.5, ["arctic_b0530", "arctic_b0531"], ["a", "b"],
+               wavs, 16000)
+    store.save(*args, "korean", "conditional + global shift", 1.5, ["arctic_b0530", "arctic_b0531"], ["a", "b"],
+               wavs, 16000)                                                    # a resumed run: no new rows
+    rows = list(csv.DictReader(open(store.manifest)))
+    assert len(rows) == 4
+    edit = [r for r in rows if r["system"] != "identity"][0]
+    assert edit["path"] == "fold1/RRBI/korean/conditional_plus_global_shift/s1.5/arctic_b0530.flac"
+    assert [r["path"] for r in rows if r["system"] == "identity"][0] == "fold1/RRBI/identity/arctic_b0530.flac"
+    back, sr = sf.read(store.root / edit["path"])
+    assert sr == 16000 and len(back) == 1600 and np.abs(back - wavs[0]).max() < 1e-3
+    assert np.allclose(sf.read(store.root / rows[1]["path"])[0], 1.0, atol=1e-3)

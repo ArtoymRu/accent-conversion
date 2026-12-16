@@ -25,5 +25,7 @@ pace_dim: 16                    # dimension of the PACE-like accent subspace (no
 pace_bank: 50000                # target-accent frames kept as the PACE-like bank
 prematched_vocoder: true        # vocoder trained on kNN-matched frames: more tolerant of edited frames
 audio_metrics: true             # WER (Whisper), speaker cosine (Resemblyzer and ECAPA); false = frame metrics only
+save_audio: true                # E2: every scored clip as FLAC + manifest in results/e2_maps*_audio/ (not in git;
+                                #   copied to the store). A few GB for E2-test. Needed for E8 and for later metrics
 whisper: base                   # PACE reports Whisper-base
 seed: 0

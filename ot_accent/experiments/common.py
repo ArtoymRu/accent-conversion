@@ -65,17 +65,19 @@ def load_frames(cfg, speaker) -> SimpleNamespace:
     """Frames of the cached utterances of one speaker, at the edit layer.
 
     .frames (N, d), .labels (N,), .utt (N,) utterance index of each frame,
-    .is_test (U,), .texts (U,), .wavs list of U waveforms (empty for pool utterances).
+    .is_test (U,), .texts (U,), .ids (U,) corpus utterance ids, .wavs list of U waveforms
+    (empty for pool utterances). A cache written before ids were stored gets "u<index>".
     """
     z = np.load(cfg.cache / f"{speaker}.npz")
     off = z["wav_offsets"]
+    ids = z["ids"] if "ids" in z.files else np.array([f"u{i}" for i in range(len(z["texts"]))])
     return SimpleNamespace(frames=z["frames"].astype(np.float32), labels=z["labels"].astype(int),
-                           utt=z["utt"].astype(int), is_test=z["is_test"], texts=z["texts"],
+                           utt=z["utt"].astype(int), is_test=z["is_test"], texts=z["texts"], ids=ids,
                            wavs=[z["wav"][a:b].astype(np.float32) for a, b in zip(off[:-1], off[1:])])
 
 
-def save_speaker(path, accent, layers, stats, frames, labels, is_test, texts, wavs):
-    """One cache file. `stats` is {layer: (n, sx, sxx)} for this speaker."""
+def save_speaker(path, accent, layers, stats, frames, labels, is_test, texts, wavs, ids=None):
+    """One cache file. `stats` is {layer: (n, sx, sxx)} for this speaker; `ids` the corpus utterance ids."""
     np.savez_compressed(
         path, accent=accent, layers=np.array(layers),
         n=np.stack([stats[l][0] for l in layers]), sx=np.stack([stats[l][1] for l in layers]),
@@ -83,6 +85,7 @@ def save_speaker(path, accent, layers, stats, frames, labels, is_test, texts, wa
         frames=np.concatenate(frames).astype(np.float16), labels=np.concatenate(labels).astype(np.int8),
         utt=np.concatenate([np.full(len(l), i) for i, l in enumerate(labels)]).astype(np.int16),
         is_test=np.array(is_test), texts=np.array(texts),
+        ids=np.array(ids if ids is not None else [f"u{i}" for i in range(len(texts))]),
         wav=np.concatenate(wavs).astype(np.float16), wav_offsets=np.cumsum([0] + [len(w) for w in wavs]))
 
 

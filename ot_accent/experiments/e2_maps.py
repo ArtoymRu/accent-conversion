@@ -30,8 +30,13 @@ placebo moves accent by nothing.
 
 With --synthetic there is no audio: edited frames are scored directly.
 Finished rows are appended to results/e2_maps.csv, so a run can be resumed.
+
+With save_audio (config), every scored clip is kept as FLAC under results/e2_maps_audio/fold<f>/
+with a manifest (AudioStore), so that listening stimuli (E8) and metrics fixed after the run are
+computed from the very audio that was scored, without running the maps again.
 """
 import csv
+from pathlib import Path
 
 import numpy as np
 
@@ -44,6 +49,50 @@ COLUMNS = ["fold", "source", "target", "system", "strength", "accent", "accent_h
            "centre_shift", "profile_kept", "secs", "ecapa", "wer", "cer", "stoi", "effort"]
 NO_NEGATIVE = ("PACE-like",)    # systems whose strength has no meaning below zero
 PACE_FIT_FRAMES = 3000          # frames per speaker used to fit the PACE-like subspace
+
+
+def clip_name(system):
+    """A system name as a directory name: 'conditional + global shift' -> 'conditional_plus_global_shift'."""
+    return system.replace(" + ", "_plus_").replace(", ", "_").replace(" ", "_")
+
+
+class AudioStore:
+    """Every scored clip as 16-bit FLAC, and a manifest with one row per clip.
+
+        <root>/fold<f>/<speaker>/identity/<utt>.flac                          resynthesis, once per source
+        <root>/fold<f>/<speaker>/<target>/<system>/s<strength>/<utt>.flac      an edit
+        <root>/manifest.csv
+
+    <speaker> is the held-out source speaker, <utt> the corpus utterance id. Saving the same clip
+    again (a resumed run) overwrites the file and adds no manifest row.
+    """
+    FIELDS = ["fold", "source", "speaker", "target", "system", "strength", "utt", "text", "path"]
+
+    def __init__(self, root):
+        self.root = Path(root)
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.manifest = self.root / "manifest.csv"
+        if not self.manifest.exists():
+            csv.writer(open(self.manifest, "w", newline="")).writerow(self.FIELDS)
+
+    def path(self, fold, speaker, target, system, strength, utt):
+        d = self.root / f"fold{fold}" / speaker
+        d = d / "identity" if system == "identity" else d / target / clip_name(system) / f"s{float(strength):g}"
+        return d / f"{utt}.flac"
+
+    def save(self, fold, source, speaker, target, system, strength, utts, texts, wavs, sr):
+        import soundfile as sf
+        with open(self.manifest, "a", newline="") as fh:
+            out = csv.writer(fh)
+            for utt, text, wav in zip(utts, texts, wavs):
+                path = self.path(fold, speaker, target, system, strength, utt)
+                new = not path.exists()
+                path.parent.mkdir(parents=True, exist_ok=True)
+                sf.write(path, np.clip(np.asarray(wav, dtype=np.float32), -1, 1), sr, format="FLAC", subtype="PCM_16")
+                if new:
+                    out.writerow([fold, source, speaker, "" if system == "identity" else target, system,
+                                  0.0 if system == "identity" else float(strength), utt, text,
+                                  path.relative_to(self.root).as_posix()])
 
 
 def build_systems(tab, p, s, src, tgt, pool, k, subspace, bank):
@@ -108,6 +157,8 @@ def main():
         from otaccent import features
         vocoder = features.Vocoder(cfg.device, cfg.prematched_vocoder)
         encoder = features.Encoder(cfg.device)
+    stem = "e2_maps" + (f"_{cfg.tag}" if cfg.tag else "")
+    store = AudioStore(cfg.results / f"{stem}_audio") if real and getattr(cfg, "save_audio", True) else None
     if audio:
         asr = metrics.Asr(cfg.device, cfg.whisper)
         voices = {"secs": metrics.Resemblyzer(cfg.device), "ecapa": metrics.Ecapa(cfg.device)}
@@ -119,7 +170,6 @@ def main():
         wav = vocoder(Y)
         return wav, encoder(wav, (cfg.edit_layer,))[cfg.edit_layer]
 
-    stem = "e2_maps" + (f"_{cfg.tag}" if cfg.tag else "")
     out_path = cfg.results / f"{stem}.csv"
     done = {(r["fold"], r["source"], r["target"], r["system"], r["strength"]) for r in read_csv(out_path)}
     if not done:
@@ -143,6 +193,11 @@ def main():
             f = frames[tab.speakers[s]]
             utts = [(f.frames[f.utt == u], f.labels[f.utt == u], u) for u in np.flatnonzero(f.is_test)]
             identity = [channel(X) for X, _, _ in utts]
+            speaker = str(tab.speakers[s])
+            ids, texts = [str(f.ids[u]) for _, _, u in utts], [str(f.texts[u]) for _, _, u in utts]
+            if store:
+                store.save(fold, source, speaker, None, "identity", 0.0, ids, texts,
+                           [w for w, _ in identity], features.SR)
             original = {k: [enc(f.wavs[u]) for _, _, u in utts] for k, enc in voices.items()} if audio else {}
 
             def gather(outputs):
@@ -188,6 +243,9 @@ def main():
                         continue
                     edited = [fn(X, c, a) for X, c, _ in utts]
                     outputs = identity if name == "identity" else [channel(Y) for Y in edited]
+                    if store and name != "identity":        # before the row: a row in the csv means its audio exists
+                        store.save(fold, source, speaker, target, name, a, ids, texts,
+                                   [w for w, _ in outputs], features.SR)
                     effort = np.mean(np.concatenate([((Y - X) ** 2).sum(1)[c >= 0] for Y, (X, c, _) in zip(edited, utts)]))
                     row = dict(fold=fold, source=source, target=target, system=name, strength=a,
                                effort=effort, **score(outputs, target))

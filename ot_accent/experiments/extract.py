@@ -2,7 +2,7 @@
 
 For every speaker it writes cache/<speaker>.npz with
   - sufficient statistics per (layer, half, phone) over the training utterances,
-  - the frames, labels, text and waveform of the pool and test utterances.
+  - the frames, labels, text, utterance id and waveform of the pool and test utterances.
 Test utterances are the same sentences for all speakers and enter no statistic.
 A speaker whose file exists is skipped, so an interrupted run can be resumed.
 
@@ -36,7 +36,7 @@ def main():
         train = [u for u in utts if u.utt not in test][:cfg.max_utts]
         keep = [u for u in utts if u.utt in pool or u.utt in test]
         builders = {l: TableBuilder(len(corpus.PHONES), 1024) for l in cfg.layers}
-        frames, labels, texts, wavs, is_test = [], [], [], [], []
+        frames, labels, texts, wavs, is_test, ids = [], [], [], [], [], []
         for i, u in enumerate(train + [u for u in keep if u not in train]):
             wav = features.load_audio(u.wav)
             feats = encoder(wav, cfg.layers)
@@ -45,10 +45,10 @@ def main():
                 for l in cfg.layers:
                     builders[l].add(speaker, u.accent, i % 2, feats[l], lab)
             if u in keep:
-                frames.append(feats[cfg.edit_layer]), labels.append(lab), texts.append(u.text())
+                frames.append(feats[cfg.edit_layer]), labels.append(lab), texts.append(u.text()), ids.append(u.utt)
                 is_test.append(u.utt in test), wavs.append(wav if u.utt in test else np.zeros(0))
         stats = {l: builders[l].rows[speaker][1:] for l in cfg.layers}
-        save_speaker(out, utts[0].accent, cfg.layers, stats, frames, labels, is_test, texts, wavs)
+        save_speaker(out, utts[0].accent, cfg.layers, stats, frames, labels, is_test, texts, wavs, ids)
         print(f"{speaker:6s} {utts[0].accent:10s} {len(train)} utterances")
 
 

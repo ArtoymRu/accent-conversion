@@ -16,6 +16,13 @@ are committed; audio (`*_audio/`) is not.
 | `e2_maps_<tag>.csv` and companions | `experiments/e2_maps.py --set tag=<tag>` | M1 (`same`), R1 (`r1`…), E5 (`S1`, `S2`, `plain`) |
 | `<name>.meta.json` | every experiment | commit, config, command, time of the run |
 
+`e2_maps*_audio/` (not in git; copied to the store) holds every scored clip as FLAC,
+`fold<f>/<speaker>/identity/<utt>.flac` and
+`fold<f>/<speaker>/<target>/<system>/s<strength>/<utt>.flac`, with `manifest.csv`
+(one row per clip, with its text). Listening stimuli and metrics added after a run
+are computed from these files, never by running the maps again. The top level
+also keeps the old listening subset, `<source>_to_<target>/<system>.wav` (fold 0).
+
 Every row of an `e2_maps*.csv` file is one (fold, source accent, target
 accent, system, strength): absolute metric values. Differences to `identity`
 are computed downstream, in `experiments/paper_assets.py`.

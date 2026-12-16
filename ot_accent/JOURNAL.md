@@ -1016,6 +1016,7 @@ affects. The original text of the entry stays.
 | 17 Nov 2026 | T2 | A6: phone-recogniser metric instead of HuBERT as primary | HuBERT is not independent of WavLM | Artem; written by Claude |
 | 17 Nov 2026 | E2-dev | A7: power estimate before E2-test | learn the likely interval width before spending the test folds | Artem; written by Claude |
 | 17 Nov 2026 | new M2 | A8: studio check with `ksp`, claim C8 | native and L2 speakers were recorded in different studios | Artem; written by Claude |
+| 16 Dec 2026 | extract, E2-dev, E2-test, E8 | Every scored E2 clip is saved as FLAC with a manifest (`save_audio`, `e2_maps.AudioStore`), and the cache stores corpus utterance ids. Code only: no system, metric, fold or decision rule changes | the code kept only the first fold-0 utterance at strengths 0 and 1, so the test folds would have left no audio for E8 and none for metrics fixed after the run (T1, T2′) | Artem (agreed in chat); written by Claude |
 
 ## Decisions log
 
