@@ -27,5 +27,7 @@ prematched_vocoder: true        # vocoder trained on kNN-matched frames: more to
 audio_metrics: true             # WER (Whisper), speaker cosine (Resemblyzer and ECAPA); false = frame metrics only
 save_audio: true                # E2: every scored clip as FLAC + manifest in results/e2_maps*_audio/ (not in git;
                                 #   copied to the store). A few GB for E2-test. Needed for E8 and for later metrics
+phone_recognizer: facebook/wav2vec2-xlsr-53-espeak-cv-ft   # A10: accent_phones (experiments/rescore.py); log the checkpoint before E2-test
+asr_native: facebook/wav2vec2-base-960h  # A12: wer_native, a recogniser trained on LibriSpeech only (experiments/rescore.py)
 whisper: base                   # PACE reports Whisper-base
 seed: 0

@@ -391,3 +391,74 @@ def test_loso_identification_is_not_handicapped_by_sex_with_strata():
     # accent is the one short of their sex, and the centre is pushed below chance
     assert plain["global"] < 1 / 6 - 0.05 and abs(strat["global"] - 1 / 6) < 0.1
     assert strat["conditional"] >= plain["conditional"]
+
+
+# ---- journal A10 and A12: measures from saved audio ------------------------------------------------
+
+def test_phone_strings_are_decoded_mapped_and_aligned():
+    from otaccent.corpus import PHONES
+    P = lambda s: [PHONES.index(x) for x in s.split()]
+    assert metrics.ctc_greedy([0, 3, 3, 0, 3, 5, 5, 0], blank=0) == [3, 3, 5]
+    ids, unknown = metrics.ipa_to_arpa(["ð", "ə", "k", "æ", "t", "a", "ɪ", "iː", "n̩", "ʔ", "ˈ"])
+    assert ids == P("DH AH K AE T AY IY N") and unknown == 1          # the glottal stop has no phone
+    assert metrics.canonical_phones(np.array([-1, 4, 4, 7, -1, 7, 7])) == [4, 7, 7]
+    pairs = metrics.align_phones(P("DH AH K AE T"), P("D AH K T"))
+    assert pairs == [(P("DH")[0], P("D")[0]), *[(c, c) for c in P("AH K")], (P("AE")[0], metrics.DELETION),
+                     (P("T")[0], P("T")[0])]
+    entries = [(0, 1, PHONES.index("TH"), "T", "s"), (1, 2, PHONES.index("AH"), "AH", "ok"),
+               (2, 3, PHONES.index("D"), "SIL", "d"), (3, 4, -1, "AH", "a"), (4, 5, PHONES.index("Z"), "S*", "s")]
+    assert metrics.annotation_pairs(entries) == [(PHONES.index("TH"), PHONES.index("T")), (PHONES.index("AH"),) * 2,
+                                                 (PHONES.index("D"), metrics.DELETION), (PHONES.index("Z"), PHONES.index("S"))]
+
+
+def test_confusion_profiles_name_the_accent_whose_errors_they_share():
+    # six accents, each substituting its own few phones a third of the time; a recogniser that adds
+    # errors common to everyone. References from many tokens, test speakers from few.
+    from experiments.rescore import scores
+    K, rng = 39, np.random.default_rng(5)
+    p = np.full(K, 1 / K)
+    habits = {f"acc{a}": {c: rng.integers(K) for c in rng.choice(K, 6, replace=False)} for a in range(6)}
+    common = {c: rng.integers(K) for c in rng.choice(K, 5, replace=False)}
+
+    def speak(acc, n):
+        C = np.zeros((K, K + 1))
+        for c in rng.integers(0, K, n):
+            r = habits[acc].get(c, c) if rng.random() < 1 / 3 else c
+            r = common.get(r, r) if rng.random() < 0.2 else r
+            C[c, r] += 1
+        return C
+    refs = {a: metrics.confusion_profile(speak(a, 20000), p)[0] for a in habits}
+    hits = [scores(speak(a, 1500), refs, p)[1].argmax() == i for _ in range(5) for i, a in enumerate(sorted(habits))]
+    assert np.mean(hits) > 0.9
+
+
+def test_rescore_reads_saved_clips_and_counts_unknown_tokens(tmp_path):
+    from experiments.e2_maps import AudioStore
+    from experiments.rescore import recognise
+    store = AudioStore(tmp_path)
+    store.save(1, "hindi", "SVBI", "korean", "conditional shift", 1.0, ["u1", "u2"], ["a", "b"],
+               [np.zeros(1600), np.zeros(800)], 16000)
+    import soundfile as sf
+    clips = [sf.read(store.root / r["path"], dtype="float32")[0] for r in __import__("csv").DictReader(open(store.manifest))]
+    rec = lambda w: ([1, 2, 3], 1) if len(w) == 1600 else ([1, 2], 0)    # a recogniser that drops phone 3 in clip 2
+    C, unknown = recognise(rec, clips, [[1, 2, 3], [1, 2, 3]])
+    assert C[3, metrics.DELETION] == 1 and C[1, 1] == 2 and C[3, 3] == 1 and np.isclose(unknown, 1 / 6)
+
+
+def test_paper_assets_takes_rescored_measures_as_differences_to_identity(tmp_path):
+    from types import SimpleNamespace
+    from experiments.e2_maps import COLUMNS
+    from experiments.paper_assets import load_e2
+    base = dict.fromkeys(COLUMNS, 0.5)
+    rows = [base | dict(fold=1, source="hindi", target="korean", system=s, strength=a) for s, a in
+            (("identity", 0.0), ("conditional shift", 1.0), ("placebo", 1.0))]
+    write = lambda name, rs: (tmp_path / name).write_text(
+        ",".join(rs[0]) + "\n" + "".join(",".join(str(v) for v in r.values()) + "\n" for r in rs))
+    write("e2_maps.csv", rows)
+    write("e2_maps_rescore.csv", [dict(fold=1, source="hindi", target="korean", system=s, strength=a,
+                                       accent_phones=v, wer_native=w)
+                                  for s, a, v, w in (("identity", 0.0, 0.1, 0.30), ("conditional shift", 1.0, 0.25, 0.20))])
+    out = {r["system"]: r for r in load_e2(SimpleNamespace(test_folds=[1]), tmp_path / "e2_maps.csv")}
+    assert np.isclose(out["conditional shift"]["d_accent_phones"], 0.15)
+    assert np.isclose(out["conditional shift"]["d_wer_native"], -0.10)
+    assert np.isnan(out["placebo"]["d_accent_phones"])                  # not rescored yet: missing, not zero

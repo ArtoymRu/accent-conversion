@@ -90,7 +90,8 @@ MAIN_SYSTEMS = ["placebo", "placebo, matched", "global shift", "conditional shif
                 "conditional affine", "global barycentre", "conditional barycentre",
                 "conditional barycentre, centred", "PACE-like, stage 1", "PACE-like"]
 METRICS = ["d_accent", "d_position", "accent_hit", "d_secs", "d_ecapa", "d_wer", "d_cer", "stoi", "centre_shift", "profile_kept",
-           "d_accent_fit"]
+           "d_accent_fit", "d_accent_phones", "d_wer_native"]
+RESCORED = ("accent_phones", "wer_native")      # from experiments/rescore.py on the saved audio (A10, A12)
 CONTRASTS = [("conditional shift", "placebo, matched"), ("conditional shift", "placebo"), ("conditional shift", "PACE-like"),
              ("conditional shift", "global barycentre"), ("PACE-like", "placebo")]
 slug = lambda name: re.sub(r"[^a-z0-9]+", "_", str(name).lower()).strip("_")
@@ -197,10 +198,15 @@ def load_e2(cfg, path):
     rows = [r for r in read_csv(path) if int(r["fold"]) in cfg.test_folds]
     if not rows:
         raise FileNotFoundError(f"{path.name} has no rows for the test folds yet")
+    key = lambda r: (int(r["fold"]), r["source"], r["target"], r["system"], float(r["strength"]))
+    rescored = {key(r): r for r in read_csv(path.with_name(f"{path.stem}_rescore.csv"))}
+    for r in rows:                                                       # NaN until rescore.py has run
+        for k in RESCORED:
+            r[k] = rescored.get(key(r), {}).get(k, np.nan)
     base = {(r["fold"], r["source"], r["target"]): r for r in rows if r["system"] == "identity"}
     for r in rows:
         b = base[(r["fold"], r["source"], r["target"])]
-        for k in ("accent", "accent_fit", "position", "secs", "ecapa", "wer", "cer"):
+        for k in ("accent", "accent_fit", "position", "secs", "ecapa", "wer", "cer", *RESCORED):
             r["d_" + k] = r[k] - b[k]
         # the held-out speaker of an accent in a fold is one person: name them by (fold, accent)
         r["speaker"], r["reference"] = f"{int(r['fold'])}/{r['source']}", f"{int(r['fold'])}/{r['target']}"
@@ -217,7 +223,7 @@ def e2(cfg, num, out, plt):
 
     def table(sel_rows, prefix, path):
         lines = ["| System | Δ accent | Δ position | hit | Δ SECS | Δ ECAPA | Δ WER | Δ CER | STOI | centre shift "
-                 "| profile kept | Δ accent (fit) |", "|" + "---|" * (len(METRICS) + 1)]
+                 "| profile kept | Δ accent (fit) | Δ accent (phones) | Δ WER (native ASR) |", "|" + "---|" * (len(METRICS) + 1)]
         for name in MAIN_SYSTEMS:
             sel = [r for r in sel_rows if r["system"] == name and r["strength"] == 1.0]
             if not sel:
@@ -235,7 +241,7 @@ def e2(cfg, num, out, plt):
         table(same, "e2same", out / "tables" / "tab3_same_accent.md")
     for path in sorted(cfg.results.glob("e2_maps_*.csv")):               # variant runs: e2_maps_<tag>.csv
         tag = path.stem[len("e2_maps_"):]
-        if not tag.endswith("summary"):
+        if not tag.endswith(("summary", "rescore")):
             try:
                 variant = load_e2(cfg, path)
             except FileNotFoundError:
@@ -257,6 +263,23 @@ def e2(cfg, num, out, plt):
                                          [ra[i]["reference"] for i in items])
                 key = f"e2.contrast.{slug(a)}__{slug(b)}.{k}"
                 num[key], num[key + ".lo"], num[key + ".hi"] = mean, lo, hi
+
+    # A12: on the remove family (towards native) the accent-sensitive WER should fall below identity and placebo
+    remove = {name: {r["item"]: r for r in cross if r["target"] == "native" and r["system"] == name and r["strength"] == 1.0}
+              for name in ("conditional shift", "placebo, matched")}
+    for name, sel in remove.items():
+        if sel:
+            v = list(sel.values())
+            mean, lo, hi = bootstrap([r["d_wer_native"] for r in v], [r["speaker"] for r in v], [r["reference"] for r in v])
+            num[f"e2.remove.{slug(name)}.d_wer_native"], num[f"e2.remove.{slug(name)}.d_wer_native.lo"], \
+                num[f"e2.remove.{slug(name)}.d_wer_native.hi"] = mean, lo, hi
+    items = sorted(set(remove["conditional shift"]) & set(remove["placebo, matched"]))
+    if items:
+        a, b = remove["conditional shift"], remove["placebo, matched"]
+        mean, lo, hi = bootstrap([a[i]["d_wer_native"] - b[i]["d_wer_native"] for i in items],
+                                 [a[i]["speaker"] for i in items], [a[i]["reference"] for i in items])
+        key = "e2.remove.contrast.conditional_shift__placebo_matched.d_wer_native"
+        num[key], num[key + ".lo"], num[key + ".hi"] = mean, lo, hi
 
     # accent against identity as strength grows, and each system's speaker cosine at the accent level of the baseline
     audio = not np.isnan(cross[0]["secs"])
@@ -290,6 +313,17 @@ def e2(cfg, num, out, plt):
         fig.savefig(out / "figures" / f"fig3_frontier.{ext}", dpi=200, facecolor=SURFACE, bbox_inches="tight")
 
 
+def a10(cfg, num):
+    """The A10 validity gate: share of held-out L2 speakers whose natural speech the confusion
+    profile assigns to their own accent, with an interval over speakers. C3b needs its lower end
+    above chance."""
+    rows = read_csv(cfg.results / "a10_gate.csv")
+    mean, lo, hi = bootstrap([r["hit"] for r in rows], [f"{int(r['fold'])}/{r['accent']}" for r in rows])
+    num["a10.gate.accuracy"], num["a10.gate.accuracy.lo"], num["a10.gate.accuracy.hi"] = mean, lo, hi
+    num["a10.gate.chance"] = 1 / len({r["accent"] for r in rows})
+    num["a10.gate.speakers"] = len(rows)
+
+
 def main():
     cfg = setup(__doc__)
     plt = style()
@@ -299,7 +333,8 @@ def main():
     num, skipped = {}, []
     idea(plt, out / "figures")
     for name, part in (("e0_channel", lambda: e0(cfg, num)), ("e1_variance", lambda: e1(cfg, num, out, plt)),
-                       ("e4_speaker_count", lambda: e4(cfg, num)), ("e2_maps", lambda: e2(cfg, num, out, plt))):
+                       ("e4_speaker_count", lambda: e4(cfg, num)), ("e2_maps", lambda: e2(cfg, num, out, plt)),
+                       ("a10_gate", lambda: a10(cfg, num))):
         try:
             if not (cfg.results / f"{name}.csv").exists():
                 raise FileNotFoundError("no result file yet")

@@ -116,6 +116,14 @@ def annotated_phones(path: Path) -> list[tuple[float, float, int, str, str]]:
     return [(iv.minTime, iv.maxTime, *parse_annotated(iv.mark)) for iv in tier]
 
 
+def annotations(l2_root, speaker) -> list[Path]:
+    """The manual annotation TextGrids of one L2-ARCTIC speaker (about 150 utterances), either layout."""
+    for d in (Path(l2_root) / speaker, *Path(l2_root).glob(f"*/{speaker}")):
+        if (d / "annotation").is_dir():
+            return sorted((d / "annotation").glob("*.TextGrid"))
+    return []
+
+
 def _festvox_lab(path: Path):
     """CMU ARCTIC labels: a header closed by '#', then lines 'end_time colour phone'."""
     out, start, body = [], 0.0, False

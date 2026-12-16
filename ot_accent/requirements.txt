@@ -14,6 +14,7 @@ jiwer
 speechbrain
 resemblyzer
 pystoi
+transformers                 # A10, A12: wav2vec 2.0 phone recogniser and native ASR (experiments/rescore.py)
 # baselines
 scikit-learn
 pot

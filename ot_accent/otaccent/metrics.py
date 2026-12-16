@@ -6,6 +6,7 @@ sum_c p_c Delta_c = 0 by construction.
 """
 import numpy as np
 
+from .corpus import PHONES, phone_id
 from .stats import centres, profiles
 
 
@@ -110,6 +111,189 @@ def loso_accent_id(tab, p=None, strata=None) -> dict:
         a, B = cen[s] - cref.mean(0), cref - cref.mean(0)
         hit["global"].append(names[(B @ a / np.linalg.norm(B, axis=1)).argmax()] == tab.accents[s])
     return {k: float(np.mean(v)) for k, v in hit.items()}
+
+
+# ---- accent, from a phone recogniser (journal A10) ---------------------------------
+#
+# Outside the edited space: a phone recogniser listens to the audio, its phone string is aligned to
+# the canonical phones, and the pattern of substitutions and deletions per canonical phone (the
+# confusion profile) is compared with the pattern that L2-ARCTIC's annotators heard from speakers
+# of each first language. Same reading as `accent_scores`: cosine to the target accent's profile,
+# both taken relative to the mean over accents, so what every accent (and the recogniser) shares
+# cancels.
+
+DELETION = len(PHONES)                     # column of a canonical phone that was not realised
+
+# espeak IPA, as emitted by wav2vec 2.0 phone-CTC models, to the 39 ARPAbet phones of the alignments.
+# Fixed with the recogniser in the decisions log before E2-test (A10). The flap goes to T, the
+# commonest source of a flap in the prompts; unknown symbols are dropped and counted.
+IPA = {
+    "ɑ": "AA", "a": "AA", "ɒ": "AA", "æ": "AE", "ʌ": "AH", "ə": "AH", "ɐ": "AH", "ɔ": "AO",
+    "aʊ": "AW", "aɪ": "AY", "ɛ": "EH", "e": "EH", "ɚ": "ER", "ɝ": "ER", "ɜ": "ER", "eɪ": "EY",
+    "ɪ": "IH", "ᵻ": "IH", "i": "IY", "oʊ": "OW", "əʊ": "OW", "o": "OW", "ɔɪ": "OY", "ʊ": "UH", "u": "UW",
+    "b": "B", "tʃ": "CH", "d": "D", "ð": "DH", "f": "F", "ɡ": "G", "g": "G", "h": "HH", "dʒ": "JH",
+    "k": "K", "l": "L", "ɫ": "L", "m": "M", "n": "N", "ŋ": "NG", "p": "P", "ɹ": "R", "r": "R", "ɾ": "T",
+    "s": "S", "ʃ": "SH", "t": "T", "θ": "TH", "v": "V", "w": "W", "ʍ": "W", "j": "Y", "z": "Z", "ʒ": "ZH",
+}
+_MARKS = str.maketrans("", "", "ːˑˈˌ\u0329\u032a\u0303ʰʲʷ̩̪̃")   # length, stress, syllabic, dental, nasal, release
+
+
+def ipa_to_arpa(tokens) -> tuple[list[int], int]:
+    """ARPAbet ids of recogniser tokens, and how many tokens had no ARPAbet phone.
+
+    Two adjacent tokens that together form one phone (a diphthong or affricate the model emitted
+    in two pieces, "a" "ɪ") are read as that phone.
+    """
+    base = [t.translate(_MARKS) for t in tokens]
+    out, unknown, i = [], 0, 0
+    while i < len(base):
+        if i + 1 < len(base) and base[i] + base[i + 1] in IPA:
+            out.append(PHONES.index(IPA[base[i] + base[i + 1]]))
+            i += 2
+            continue
+        if base[i] in IPA:
+            out.append(PHONES.index(IPA[base[i]]))
+        elif base[i].strip():
+            unknown += 1
+        i += 1
+    return out, unknown
+
+
+def ctc_greedy(ids, blank) -> list[int]:
+    """Greedy CTC decoding of frame-wise argmax ids: merge repeats, then drop blanks."""
+    out, prev = [], None
+    for i in ids:
+        if i != prev and i != blank:
+            out.append(int(i))
+        prev = i
+    return out
+
+
+def canonical_phones(labels) -> list[int]:
+    """The canonical phone string of an utterance from its frame labels: runs merged, silence dropped.
+
+    Two identical phones across a word boundary merge into one; both strings are read the same way
+    for every system, so the identity baseline absorbs it.
+    """
+    out = []
+    for i, c in enumerate(labels):
+        if c >= 0 and (i == 0 or labels[i - 1] != c):
+            out.append(int(c))
+    return out
+
+
+def align_phones(canonical, recognised) -> list[tuple[int, int]]:
+    """Edit-distance alignment: (canonical phone, realised phone or DELETION); insertions are dropped."""
+    n, m = len(canonical), len(recognised)
+    D = np.zeros((n + 1, m + 1), int)
+    D[:, 0], D[0, :] = np.arange(n + 1), np.arange(m + 1)
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            D[i, j] = min(D[i - 1, j - 1] + (canonical[i - 1] != recognised[j - 1]), D[i - 1, j] + 1, D[i, j - 1] + 1)
+    pairs, i, j = [], n, m
+    while i > 0:
+        if j > 0 and D[i, j] == D[i - 1, j - 1] + (canonical[i - 1] != recognised[j - 1]):
+            pairs.append((canonical[i - 1], recognised[j - 1]))
+            i, j = i - 1, j - 1
+        elif D[i, j] == D[i - 1, j] + 1:
+            pairs.append((canonical[i - 1], DELETION))
+            i -= 1
+        else:
+            j -= 1
+    return pairs[::-1]
+
+
+def confusion_counts(pairs, K=len(PHONES)) -> np.ndarray:
+    """(K, K + 1) counts of how each canonical phone was realised; the last column is deletion."""
+    C = np.zeros((K, K + 1))
+    for c, r in pairs:
+        C[c, r] += 1
+    return C
+
+
+def annotation_pairs(entries) -> list[tuple[int, int]]:
+    """(canonical, perceived) pairs from `corpus.annotated_phones` entries, for the reference profiles.
+
+    ok: realised as itself; s: the perceived phone (a distortion mark "*" is read as that phone);
+    d: DELETION. Additions and silence have no canonical phone and are skipped, as insertions are
+    skipped in `align_phones`; so is a perceived label outside the 39 phones.
+    """
+    out = []
+    for *_, canonical, perceived, kind in entries:
+        if canonical < 0:
+            continue
+        if kind == "ok":
+            out.append((canonical, canonical))
+        elif kind == "d":
+            out.append((canonical, DELETION))
+        elif kind == "s":
+            ph = phone_id(perceived.replace("*", ""))
+            if ph >= 0:
+                out.append((canonical, ph))
+    return out
+
+
+def confusion_profile(counts, p, min_count=1):
+    """Row-normalised confusion counts and the canonical phones present: the input of `accent_scores`.
+
+    Each canonical phone's row is the distribution of its realisations; `accent_scores` weights rows
+    by sqrt(p_c) as it weights phone means.
+    """
+    n = counts.sum(1)
+    present = (n >= min_count) & (p > 0)
+    return counts / np.maximum(n, 1)[:, None] * present[:, None], present
+
+
+class PhoneRecognizer:
+    """wav2vec 2.0 phone CTC (journal A10). rec(wav at 16 kHz) -> (ARPAbet ids, unknown token count).
+
+    Decoded greedily from the checkpoint's own vocabulary file, so no phonemiser is needed.
+    """
+
+    def __init__(self, device="cuda", checkpoint="facebook/wav2vec2-xlsr-53-espeak-cv-ft"):
+        import json
+        import torch
+        from huggingface_hub import hf_hub_download
+        from transformers import Wav2Vec2ForCTC
+        self.torch, self.device = torch, device
+        self.model = Wav2Vec2ForCTC.from_pretrained(checkpoint).to(device).eval()
+        vocab = json.load(open(hf_hub_download(checkpoint, "vocab.json")))
+        self.tokens = {i: t for t, i in vocab.items()}
+        self.blank = vocab.get("<pad>", 0)
+
+    def logits_ids(self, wav) -> np.ndarray:
+        w = np.asarray(wav, dtype=np.float32)
+        w = (w - w.mean()) / np.sqrt(w.var() + 1e-7)                      # the checkpoints' feature extractor
+        with self.torch.inference_mode():
+            x = self.torch.from_numpy(w)[None].to(self.device)
+            return self.model(x).logits[0].argmax(-1).cpu().numpy()
+
+    def __call__(self, wav):
+        tokens = [self.tokens[i] for i in ctc_greedy(self.logits_ids(wav), self.blank)]
+        return ipa_to_arpa([t for t in tokens if not (t.startswith("<") and t.endswith(">"))])
+
+
+class NativeAsr(PhoneRecognizer):
+    """A CTC recogniser trained on native read English only (journal A12): asr(wav) -> text.
+
+    Its word error rate rises with foreign accent, where Whisper's barely moves. Scored with
+    Whisper's English normaliser, as `Asr` is.
+    """
+
+    def __init__(self, device="cuda", checkpoint="facebook/wav2vec2-base-960h"):
+        super().__init__(device, checkpoint)
+        from whisper.normalizers import EnglishTextNormalizer
+        self.norm = EnglishTextNormalizer()
+
+    def __call__(self, wav) -> str:
+        chars = [self.tokens[i] for i in ctc_greedy(self.logits_ids(wav), self.blank)]
+        return "".join(" " if c == "|" else c for c in chars if not c.startswith("<")).strip().lower()
+
+    def wer(self, refs, hyps) -> float:
+        return Asr.wer(self, refs, hyps)
+
+    def cer(self, refs, hyps) -> float:
+        return Asr.cer(self, refs, hyps)
 
 
 # ---- intelligibility and identity, from audio ---------------------------------

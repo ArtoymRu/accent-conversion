@@ -302,7 +302,18 @@ if E0_PASSED:
     run("e2_dev_power", "experiments.e2_dev_power")
     save("E2-dev: development fold and power estimate")
 ''')
-md("E2-test is run once, after the decisions log is filled. It is not in this notebook on purpose.")
+code(r'''
+if E0_PASSED:
+    # A10 and A12 on the saved development audio, and the A10 validity gate on natural speech of every fold.
+    # Log the gate and the two checkpoints (config: phone_recognizer, asr_native) in the decisions log
+    # before E2-test. Needs L2-ARCTIC unpacked (section 1): the gate reads its manual annotation.
+    unpack_l2()
+    run("rescore_dev", "experiments.rescore")
+    assets()
+    save("A10/A12: validity gate and development audio rescored")
+''')
+md("E2-test is run once, after the decisions log is filled. It is not in this notebook on purpose. "
+   "After it, `python -m experiments.rescore` again scores its saved audio (finished rows are skipped).")
 
 nb["cells"] = C
 nb["metadata"] = {"accelerator": "GPU", "colab": {"provenance": [], "gpuType": "T4"},
