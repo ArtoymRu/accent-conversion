@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 import yaml
 
+from otaccent import corpus
 from otaccent.stats import Table
 from otaccent.synthetic import World
 
@@ -39,7 +40,7 @@ def setup(description) -> SimpleNamespace:
 
 def load_table(cfg, layer) -> Table:
     """Assemble the Table of one layer from the per-speaker cache files."""
-    files = sorted(cfg.cache.glob("*.npz"))
+    files = sorted(cfg.cache.glob("*.npz"), key=lambda f: corpus.fold_key(f.stem))   # fold order (A9)
     assert files, f"no cache in {cfg.cache}: run experiments/extract.py (or pass --synthetic)"
     rows = [np.load(f) for f in files]
     keep = [j for j, r in enumerate(rows) if cfg.accents is None or str(r["accent"]) in cfg.accents]

@@ -2,7 +2,7 @@
 
 For every layer: the variance components of model (1), their range when each
 speaker is left out in turn, the same components with accent labels shuffled
-across speakers (the placebo), and how well a
+across speakers (the placebo; only among speakers of the same sex, journal A9), and how well a
 held-out speaker's accent is identified from the conditional view (profile)
 and from the global view (centre).
 
@@ -14,7 +14,7 @@ phonetic layers. Refuted if it sits inside the band at every layer.
 import numpy as np
 
 from experiments.common import load_table, setup, show, style, write_csv, write_meta
-from otaccent import metrics, variance
+from otaccent import corpus, metrics, variance
 
 PARTS = ["content", "speaker", "accent (global)", "speaker x content", "accent x content", "residual"]
 ACCENT = ["accent x content", "accent (global)"]      # the terms a shuffle of accent labels should kill
@@ -26,16 +26,18 @@ def main():
     for layer in cfg.layers:
         tab = load_table(cfg, layer)
         p = tab.content()
+        strata = corpus.sexes(tab.speakers)        # None on the synthetic world: shuffle freely
         est = variance.components(tab, p)
-        null = variance.permutation_null(tab, p, n_perm=200, seed=cfg.seed)
+        null = variance.permutation_null(tab, p, n_perm=200, seed=cfg.seed, strata=strata)
         loo = variance.leave_one_speaker_out(tab, p)
         for k in PARTS:
             lo, hi = np.quantile([n[k] for n in null], [0.025, 0.975]) if k in ACCENT else (np.nan, np.nan)
             shares = [r[k] / r["total"] for r in loo]
             rows.append(dict(layer=layer, component=k, variance=est[k], share=est[k] / est["total"],
                              loo_min=min(shares), loo_max=max(shares),
-                             placebo_lo=lo / est["total"], placebo_hi=hi / est["total"]))
-        ids.append(dict(layer=layer, **metrics.loso_accent_id(tab, p)))
+                             placebo_lo=lo / est["total"], placebo_hi=hi / est["total"],
+                             placebo_within="sex" if strata is not None else "none"))
+        ids.append(dict(layer=layer, **metrics.loso_accent_id(tab, p, strata=strata)))
     show(rows, ["layer", "component", "share", "loo_min", "loo_max", "placebo_lo", "placebo_hi"], "{:.4f}")
     print("\nleave-one-speaker-out accent identification (chance = 1 / number of accents)")
     show(ids, ["layer", "conditional", "global"])

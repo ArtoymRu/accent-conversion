@@ -438,8 +438,9 @@ direction with a second corpus, for the translation cascade.
 
 - **Data.** L2-ARCTIC: 24 speakers, six first languages, four speakers each,
   the same prompts for everyone, phone alignments shipped with the corpus.
-- **Folds.** Fold $f$ holds out the $f$-th speaker (sorted by name) of every
-  accent; four folds. A held-out speaker enters no statistic, no map, no
+- **Folds.** Fold $f$ holds out the $f$-th speaker of every accent, in the
+  fold order of `corpus.py`, which alternates sex (journal A9): every fold
+  holds out one sex; four folds. A held-out speaker enters no statistic, no map, no
   subspace and no retrieval pool. Fold 0 is for development, folds 1 to 3
   are reported.
 - **Accent reference.** The held-out speaker of the target accent, whom no
@@ -453,6 +454,12 @@ direction with a second corpus, for the translation cascade.
   by default: it was recorded elsewhere and labelled by another aligner, and a
   systematic difference in boundaries would look like an accent × phone effect
   that the placebo cannot catch.
+- **Amended 16 Dec 2026 (journal A9–A12), before any run.** Folds alternate
+  sex and every comparison keeps sex balanced, the E1 placebo included (A9); C3
+  also needs an accent measure outside the edited space, from a phone
+  recogniser (A10); the listening test asks for accentedness (remove family) and
+  an XAB choice (change family) (A11); a LibriSpeech-only ASR adds an
+  accent-sensitive WER (A12).
 - **Amended 17 Nov 2026 (journal A1–A8), before any run.** CMU ARCTIC is in
   (`native`, four speakers), every speaker is re-aligned by one aligner, and
   pairs fall into three families: change (L2 → L2), add (native → L2) and

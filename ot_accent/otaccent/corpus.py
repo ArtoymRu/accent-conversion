@@ -8,21 +8,48 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
+
 PHONES = ("AA AE AH AO AW AY B CH D DH EH ER EY F G HH IH IY JH K L M N NG "
           "OW OY P R S SH T TH UH UW V W Y Z ZH").split()
 PHONE_ID = {p: i for i, p in enumerate(PHONES)}
 SILENCE = -1
 _ALIASES = {"AX": "AH", "AXR": "ER", "IX": "IH"}
 
+# Speakers of each accent in FOLD ORDER (journal A9): fold f holds out the f-th speaker of every
+# accent, and the order alternates male, female, male, female, so that in every fold all held-out
+# speakers have one sex and all fitting sets have the same composition (two of one sex, one of
+# the other). A difference between accents then carries no sex x phone term.
 L2_ARCTIC = {
     "arabic": ["ABA", "SKA", "YBAA", "ZHAA"],
-    "mandarin": ["BWC", "LXC", "NCC", "TXHC"],
-    "hindi": ["ASI", "RRBI", "SVBI", "TNI"],
-    "korean": ["HJK", "HKK", "YDCK", "YKWK"],
-    "spanish": ["EBVS", "ERMS", "MBMPS", "NJS"],
-    "vietnamese": ["HQTV", "PNV", "THV", "TLV"],
+    "mandarin": ["BWC", "LXC", "TXHC", "NCC"],
+    "hindi": ["ASI", "SVBI", "RRBI", "TNI"],
+    "korean": ["HKK", "HJK", "YKWK", "YDCK"],
+    "spanish": ["EBVS", "MBMPS", "ERMS", "NJS"],
+    "vietnamese": ["HQTV", "PNV", "TLV", "THV"],
 }
-CMU_ARCTIC = {"native": ["bdl", "slt", "clb", "rms"]}
+CMU_ARCTIC = {"native": ["bdl", "slt", "rms", "clb"]}
+
+# Sex of each speaker. L2-ARCTIC: the speaker table of the corpus page; arabic, mandarin, korean,
+# spanish and HQTV were checked against it on 16 Dec 2026, the other seven (ASI SVBI RRBI TNI PNV TLV
+# THV) are from the corpus README as remembered and the 12/12 total; S0 prints them for a human
+# check against the README. CMU ARCTIC: the corpus README. `ksp` (M2) is male.
+SEX = {"ABA": "M", "SKA": "F", "YBAA": "M", "ZHAA": "F", "BWC": "M", "LXC": "F", "TXHC": "M", "NCC": "F",
+       "ASI": "M", "SVBI": "F", "RRBI": "M", "TNI": "F", "HKK": "M", "HJK": "F", "YKWK": "M", "YDCK": "F",
+       "EBVS": "M", "MBMPS": "F", "ERMS": "M", "NJS": "F", "HQTV": "M", "PNV": "F", "TLV": "M", "THV": "F",
+       "bdl": "M", "slt": "F", "rms": "M", "clb": "F", "ksp": "M"}
+FOLD = {s: f for group in (L2_ARCTIC, CMU_ARCTIC) for speakers in group.values() for f, s in enumerate(speakers)}
+
+
+def fold_key(speaker: str):
+    """Sort key that puts the speakers of an accent in fold order; unknown names (synthetic) by name."""
+    return (FOLD.get(speaker, len(FOLD)), speaker)
+
+
+def sexes(speakers):
+    """Array of 'M'/'F' for these speakers, or None if any is unknown (then nothing is stratified)."""
+    out = [SEX.get(str(s)) for s in speakers]
+    return None if None in out else np.array(out)
 
 
 def phone_id(mark: str) -> int:

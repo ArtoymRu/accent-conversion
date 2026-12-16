@@ -42,7 +42,7 @@ import numpy as np
 
 from experiments.common import (accent_pairs, load_frames, load_table, read_csv, setup, show, style, write_csv,
                                 write_meta)
-from otaccent import maps, metrics, pace
+from otaccent import corpus, maps, metrics, pace
 from otaccent.stats import centres, conditional_delta, global_delta, moments, profiles
 
 COLUMNS = ["fold", "source", "target", "system", "strength", "accent", "accent_hit", "accent_fit", "position",
@@ -95,14 +95,26 @@ class AudioStore:
                                   path.relative_to(self.root).as_posix()])
 
 
-def build_systems(tab, p, s, src, tgt, pool, k, subspace, bank):
+def placebo_pair(src, strata=None):
+    """Fitting speakers of the source accent that the placebo compares: whatever its map does is
+    speaker leak. With sexes known, the first two of the same sex, one against the other (journal
+    A9), so that the placebo carries no sex x phone term; otherwise the first against the rest (A3)."""
+    if strata is not None:
+        for g in np.unique(np.asarray(strata)[src]):
+            same = [i for i in src if strata[i] == g]
+            if len(same) >= 2:
+                return same[:1], same[1:2]
+    return list(src[:1]), list(src[1:])
+
+
+def build_systems(tab, p, s, src, tgt, pool, k, subspace, bank, strata=None):
     """name -> editor(X, c, strength). All maps are fitted on speakers `src` and `tgt` only."""
     m = tab.means()
     cen = centres(m, p)
     Delta, delta = conditional_delta(m, p, src, tgt), global_delta(m, p, src, tgt)
-    # same accent on both sides: whatever this map does is speaker leak
-    placebo = conditional_delta(m, p, src[1:], src[:1]) if len(src) > 1 else None
-    # the same placebo rescaled to the transport effort of Delta: 2-vs-1 speakers is noisier than 3-vs-3,
+    one, rest = placebo_pair(src, strata)
+    placebo = conditional_delta(m, p, rest, one) if len(src) > 1 and rest else None
+    # the same placebo rescaled to the transport effort of Delta: 1-vs-1 (or 2-vs-1) is noisier than 3-vs-3,
     # so the raw placebo leaks more voice than the shift it controls for (Proposition 1)
     effort = lambda D: float(p @ (D ** 2).sum(1))
     matched = placebo * np.sqrt(effort(Delta) / effort(placebo)) \
@@ -146,6 +158,7 @@ def main():
     tab = load_table(cfg, cfg.edit_layer)
     p, m = tab.content(), tab.means()
     cen, names = centres(m, p), np.unique(tab.accents)
+    strata = corpus.sexes(tab.speakers)                                    # None on the synthetic world
     pairs = accent_pairs(cfg, names)
     speaker_scale = np.sqrt(np.mean([np.sum((cen[i] - cen[j]) ** 2)
                                      for i in range(len(cen)) for j in range(i)]))
@@ -180,6 +193,7 @@ def main():
     for fold in (range(n_folds) if cfg.folds is None else cfg.folds):
         held_idx = [tab.idx(a)[fold] for a in names]                       # one speaker per accent
         held = list(tab.speakers[held_idx])
+        assert strata is None or len(set(strata[held_idx])) == 1, f"fold {fold} mixes sexes: {held} (A9)"
         fit = lambda a: tab.idx(a, exclude=held)[:cfg.ref_speakers]        # the speakers a map may use
         refs_fit = np.stack([profiles(m, p)[fit(a)].mean(0) for a in names])
         refs_held = profiles(m, p)[held_idx]                               # never seen by any map
@@ -233,7 +247,7 @@ def main():
                         np.concatenate([q.labels[speech(q)] for q in pf]),
                         np.concatenate([q.frames[speech(q)] - cen[t] for q, t in zip(pf, tgt)]))
                 bank = pool[0][rng.choice(len(pool[0]), min(len(pool[0]), cfg.pace_bank), replace=False)]
-                systems = build_systems(tab, p, s, src, tgt, pool, cfg.knn, subspace, bank)
+                systems = build_systems(tab, p, s, src, tgt, pool, cfg.knn, subspace, bank, strata)
                 chosen = [n for n in systems if cfg.systems is None or n in cfg.systems]
                 runs = [("identity", 0.0, lambda X, c, a: X)] + \
                        [(name, a, systems[name]) for name in chosen for a in cfg.strengths

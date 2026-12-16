@@ -47,6 +47,24 @@ class Table:
         return Table(**{k: z[k] for k in z.files})
 
 
+def remove_group_means(tab, groups) -> Table:
+    """The table with each group's mean phone profile taken out of its speakers' frames (journal A9).
+
+    For a group g (sex), o_{g,c} is the mean over the speakers of g of their mean frame on phone c,
+    minus the same mean over all speakers. Every frame of a speaker of g on phone c is moved by
+    -o_{g,c}; sums and sums of squares are updated exactly. When every accent has the same number of
+    speakers of each group, o carries no accent, and what is left of the speaker terms is the
+    variation within a group: the part that sex-matched sampling does not cancel.
+    """
+    groups = np.asarray(groups)
+    m = tab.means()
+    off = np.zeros_like(m)
+    for g in np.unique(groups):
+        off[groups == g] = m[groups == g].mean(0) - m.mean(0)
+    o, n = off[:, None], tab.n[..., None]
+    return Table(tab.speakers, tab.accents, tab.n, tab.sx - n * o, tab.sxx - 2 * o * tab.sx + n * o ** 2)
+
+
 class TableBuilder:
     """Accumulates frames into a Table, one utterance at a time."""
 

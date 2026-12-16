@@ -63,11 +63,26 @@ def sampling_noise(tab, p=None) -> dict:
     return {"speaker": (dc ** 2).sum(1).mean() / 4, "speaker x content": (dr ** 2).sum((1, 2)).mean() / 4}
 
 
-def permutation_null(tab, p=None, n_perm=200, seed=0) -> list[dict]:
-    """Components with accent labels shuffled across speakers: the placebo level of the accent terms."""
+def permutation_null(tab, p=None, n_perm=200, seed=0, strata=None) -> list[dict]:
+    """Components with accent labels shuffled across speakers: the placebo level of the accent terms.
+
+    With `strata` (one label per speaker, e.g. sex), labels are shuffled only among speakers of the
+    same stratum, so every pseudo-accent has the composition of the real ones (journal A9). Without
+    it, a design balanced by sex inside each accent is compared with pseudo-accents that are not, and
+    the sex x phone term biases the real estimate downwards against its placebo.
+    """
     rng = np.random.default_rng(seed)
     p = tab.content() if p is None else p
-    return [components(tab, p, rng.permutation(tab.accents)) for _ in range(n_perm)]
+
+    def shuffled():
+        if strata is None:
+            return rng.permutation(tab.accents)
+        acc = tab.accents.copy()
+        for g in np.unique(strata):
+            i = np.flatnonzero(np.asarray(strata) == g)
+            acc[i] = tab.accents[rng.permutation(i)]
+        return acc
+    return [components(tab, p, shuffled()) for _ in range(n_perm)]
 
 
 def leave_one_speaker_out(tab, p=None) -> list[dict]:
@@ -81,19 +96,29 @@ def leave_one_speaker_out(tab, p=None) -> list[dict]:
     return [components(tab.subset(every != s), p) for s in every]
 
 
-def delta_error(tab, src_accent, tgt_accent, S, p=None, n_draws=200, seed=0) -> dict:
+def _draw(rng, idx, strata):
+    """The speakers `idx` in random order; with strata, shuffled within each stratum and interleaved
+    (g0, g1, g0, g1, ...), so that the first S, and the next S, have the same composition in every accent."""
+    if strata is None:
+        return rng.permutation(idx)
+    by = [rng.permutation(idx[np.asarray(strata)[idx] == g]) for g in np.unique(strata)]
+    return np.array([b[k] for k in range(max(map(len, by))) for b in by if k < len(b)])
+
+
+def delta_error(tab, src_accent, tgt_accent, S, p=None, n_draws=200, seed=0, strata=None) -> dict:
     """Error and signal of deltas estimated from S speakers per accent (Proposition 1).
 
     Two estimates are made from disjoint speaker sets. Their half squared
     distance is the error of one estimate; their inner product is the squared
-    norm of the true delta. Needs at least 2S speakers per accent.
+    norm of the true delta. Needs at least 2S speakers per accent. With `strata` (sex), both sides
+    of each estimate have the same composition (journal A9), as in the folds of E2.
     """
     rng = np.random.default_rng(seed)
     p = tab.content() if p is None else p
     m, w = tab.means(), np.sqrt(p)[:, None]
     out = {"global error": [], "global signal": [], "conditional error": [], "conditional signal": []}
     for _ in range(n_draws):
-        a, b = rng.permutation(tab.idx(src_accent)), rng.permutation(tab.idx(tgt_accent))
+        a, b = _draw(rng, tab.idx(src_accent), strata), _draw(rng, tab.idx(tgt_accent), strata)
         g1, g2 = global_delta(m, p, a[:S], b[:S]), global_delta(m, p, a[S:2 * S], b[S:2 * S])
         d1 = conditional_delta(m, p, a[:S], b[:S]) * w
         d2 = conditional_delta(m, p, a[S:2 * S], b[S:2 * S]) * w

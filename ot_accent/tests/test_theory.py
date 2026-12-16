@@ -316,3 +316,78 @@ def test_audio_store_keeps_every_clip_once_with_a_manifest(tmp_path):
     back, sr = sf.read(store.root / edit["path"])
     assert sr == 16000 and len(back) == 1600 and np.abs(back - wavs[0]).max() < 1e-3
     assert np.allclose(sf.read(store.root / rows[1]["path"])[0], 1.0, atol=1e-3)
+
+
+# ---- journal A9: sex is balanced inside every accent, and nothing may unbalance it -----------------
+
+def sex_world(seed, speakers_per_accent=4, n_accents=6, **var):
+    v = {"accent": 0.0, "accent_x_content": 0.0, "sex": 2.0, "sex_x_content": 4.0} | var
+    world = World(n_accents=n_accents, speakers_per_accent=speakers_per_accent, n_phones=20, dim=32, seed=seed, var=v)
+    return world, np.where(world.sex_of == 0, "M", "F")
+
+
+def test_folds_hold_out_one_sex_and_every_accent_is_balanced():
+    from otaccent import corpus
+    groups = [*corpus.L2_ARCTIC.values(), *corpus.CMU_ARCTIC.values()]
+    for f in range(4):
+        assert len({corpus.SEX[g[f]] for g in groups}) == 1, f"fold {f}"
+    for g in groups:
+        assert sorted(corpus.SEX[s] for s in g) == ["F", "F", "M", "M"]
+    l2 = [s for g in corpus.L2_ARCTIC.values() for s in g]
+    assert len(l2) == len(set(l2)) == 24 and sum(corpus.SEX[s] == "M" for s in l2) == 12
+    assert sorted(["xyz", "TNI", "ASI", "SVBI"], key=corpus.fold_key) == ["ASI", "SVBI", "TNI", "xyz"]
+    assert corpus.sexes(["ABA", "slt"]).tolist() == ["M", "F"] and corpus.sexes(["ABA", "spk000"]) is None
+
+
+def test_free_placebo_is_biased_by_a_balanced_trait_and_the_stratified_one_is_not():
+    # no accent x phone at all; a sex x phone term, balanced inside each accent as in L2-ARCTIC
+    world, sex = sex_world(seed=11)
+    tab = world.table()
+    est = variance.components(tab)["accent x content"]
+    free = [n["accent x content"] for n in variance.permutation_null(tab, n_perm=200, seed=0)]
+    within = [n["accent x content"] for n in variance.permutation_null(tab, n_perm=200, seed=0, strata=sex)]
+    lo, hi = np.quantile(within, [0.025, 0.975])
+    assert lo <= est <= hi                                    # the honest placebo: no accent, no claim
+    assert est < np.quantile(free, 0.025)                     # the free one would hide a real effect
+    assert np.mean(within) < np.mean(free) - 0.3
+
+
+def test_stratified_delta_error_follows_the_within_sex_prediction():
+    from otaccent.stats import remove_group_means
+    world, sex = sex_world(seed=12, speakers_per_accent=16, n_accents=2, accent_x_content=0.5)
+    tab = world.table()
+    within = remove_group_means(tab, sex)
+    comp, noise = variance.components(within), variance.sampling_noise(within)
+    predicted = 2 / 2 * (comp["speaker x content"] + noise["speaker x content"])
+    strat = variance.delta_error(tab, "acc0", "acc1", 2, n_draws=400, seed=0, strata=sex)["conditional error"]
+    free = variance.delta_error(tab, "acc0", "acc1", 2, n_draws=400, seed=0)["conditional error"]
+    assert abs(strat / predicted - 1) < 0.25
+    assert free > 1.5 * strat                                 # unmatched sets carry the sex term
+
+
+def test_removing_group_means_is_an_exact_translation_of_each_cell():
+    from otaccent.stats import remove_group_means
+    world, sex = sex_world(seed=13)
+    tab = world.table(frames_per_cell=10)
+    out = remove_group_means(tab, sex)
+    var = lambda t: t.sxx / t.n[..., None] - (t.sx / t.n[..., None]) ** 2
+    assert np.allclose(var(out), var(tab), atol=1e-6)                     # within-cell spread unchanged
+    m = out.means()
+    assert np.allclose(m[sex == "M"].mean(0), m[sex == "F"].mean(0), atol=1e-6)
+
+
+def test_placebo_pair_is_one_against_one_of_the_same_sex():
+    from experiments.e2_maps import placebo_pair
+    strata = np.array(["M", "F", "M", "F", "F"])
+    assert placebo_pair(np.array([1, 2, 3]), strata) == ([1], [3])
+    assert placebo_pair(np.array([1, 2, 3])) == ([1], [2, 3])              # A3, without sexes
+
+
+def test_loso_identification_is_not_handicapped_by_sex_with_strata():
+    world, sex = sex_world(seed=14, accent_x_content=1.0)
+    tab = world.table()
+    plain, strat = metrics.loso_accent_id(tab), metrics.loso_accent_id(tab, strata=sex)
+    # no global accent term in this world: chance is 1/6. Without strata the left-out speaker's own
+    # accent is the one short of their sex, and the centre is pushed below chance
+    assert plain["global"] < 1 / 6 - 0.05 and abs(strat["global"] - 1 / 6) < 0.1
+    assert strat["conditional"] >= plain["conditional"]

@@ -78,16 +78,31 @@ def profile_kept(prof, prof0, present, refs, p) -> float:
     return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-12))
 
 
-def loso_accent_id(tab, p=None) -> dict:
+def _group_offsets(x, groups, keep):
+    """Mean of x over the kept speakers of each group, minus the mean over all kept speakers."""
+    off = np.zeros_like(x)
+    for g in np.unique(groups):
+        off[groups == g] = x[keep & (groups == g)].mean(0) - x[keep].mean(0)
+    return off
+
+
+def loso_accent_id(tab, p=None, strata=None) -> dict:
     """Leave-one-speaker-out accent identification, from the profile and from the centre.
 
-    The profile is the conditional view of a speaker, the centre the global one.
+    The profile is the conditional view of a speaker, the centre the global one. With `strata`
+    (sex), each stratum's mean profile and centre, computed without the left-out speaker, are taken
+    out first (journal A9): otherwise the left-out speaker's own accent is the only one with fewer
+    speakers of their sex, and sex x phone counts against the right answer.
     """
     p = tab.content() if p is None else p
     m, names = tab.means(), np.unique(tab.accents)
-    cen, pro = centres(m, p), profiles(m, p)
+    cen0, pro0 = centres(m, p), profiles(m, p)
     hit = {"conditional": [], "global": []}
     for s in range(len(tab.speakers)):
+        cen, pro = cen0, pro0
+        if strata is not None:
+            keep, groups = np.arange(len(tab.speakers)) != s, np.asarray(strata)
+            cen, pro = cen0 - _group_offsets(cen0, groups, keep), pro0 - _group_offsets(pro0, groups, keep)
         others = [np.setdiff1d(tab.idx(a), [s]) for a in names]
         refs = np.stack([pro[i].mean(0) for i in others])
         hit["conditional"].append(names[accent_scores(pro[s], p > 0, refs, p).argmax()] == tab.accents[s])

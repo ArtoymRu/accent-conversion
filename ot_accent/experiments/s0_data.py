@@ -45,7 +45,8 @@ def main():
             for *_, kind in corpus.annotated_phones(path):
                 kinds[kind] += 1
         marked = max(1, sum(v for k, v in kinds.items() if k != "silence"))
-        speakers.append(dict(speaker=spk, accent=utts[0].accent, utterances=len(utts),
+        speakers.append(dict(speaker=spk, accent=utts[0].accent, sex=corpus.SEX.get(spk, "?"),
+                             fold=corpus.FOLD.get(spk, "-"), utterances=len(utts),
                              speech_minutes=float(seconds.sum() / 60),
                              phones_under_50_frames=int((seconds / HOP_S < 50).sum()),
                              annotated_utts=len(annotated),
@@ -56,6 +57,8 @@ def main():
     show(speakers, list(speakers[0]), "{:.1f}")
     print(f"\nspeakers found: {len(by_speaker)} of {len(expected)} expected; missing: {missing or 'none'}")
     print(f"sentences shared by all speakers: {len(shared)}")
+    print("HUMAN (A9): check the sex column against the speaker table of the corpus README; "
+          "a wrong entry in corpus.SEX makes a wrong fold")
     print(f"test sentences: {shared[-cfg.test_utts:]}")
     write_csv(cfg.results / "s0_speakers.csv", speakers)
     write_csv(cfg.results / "s0_phones.csv", phones)

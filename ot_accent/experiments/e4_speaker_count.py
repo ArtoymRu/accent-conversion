@@ -10,12 +10,17 @@ variances taken from E1 (plus the small sampling noise of the means). A directio
 signal. With four speakers per accent only S = 1, 2 can be measured; a corpus
 with more speakers per accent extends the curve.
 
+Journal A9: on the corpus, the two speaker sets of an estimate have the same sex
+composition (as the folds of E2 have), and the prediction uses the components of
+E1 with each sex's mean profile taken out, the part such sampling does not cancel.
+
     python -m experiments.e4_speaker_count [--synthetic]
 """
 import numpy as np
 
 from experiments.common import accent_pairs, load_table, setup, show, style, write_csv, write_meta
-from otaccent import variance
+from otaccent import corpus, variance
+from otaccent.stats import remove_group_means
 from otaccent.synthetic import World
 
 KINDS = {"global": "speaker", "conditional": "speaker x content"}
@@ -27,12 +32,14 @@ def main():
         tab = World(n_accents=6, speakers_per_accent=32, n_phones=39, dim=64, seed=cfg.seed).table(60)
     else:
         tab = load_table(cfg, cfg.edit_layer)
-    p, comp, noise = tab.content(), variance.components(tab), variance.sampling_noise(tab)
+    strata = None if cfg.synthetic else corpus.sexes(tab.speakers)
+    within = tab if strata is None else remove_group_means(tab, strata)
+    p, comp, noise = tab.content(), variance.components(within), variance.sampling_noise(within)
     pairs = accent_pairs(cfg, np.unique(tab.accents))
     max_S = min(len(tab.idx(a)) for a in np.unique(tab.accents)) // 2
     rows = []
     for S in [s for s in (1, 2, 4, 8, 16, 32) if s <= max_S]:
-        e = [variance.delta_error(tab, a, b, S, p, n_draws=50, seed=cfg.seed) for a, b in pairs]
+        e = [variance.delta_error(tab, a, b, S, p, n_draws=50, seed=cfg.seed, strata=strata) for a, b in pairs]
         for kind, part in KINDS.items():
             rows.append(dict(S=S, delta=kind,
                              error=float(np.mean([x[f"{kind} error"] for x in e])),

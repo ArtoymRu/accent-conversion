@@ -204,8 +204,10 @@ vocoder. Nothing is trained.
 
 L2-ARCTIC [8]: {{e2.source_speakers}} source speakers in the test folds, out
 of 24 speakers with six first languages, four per language, reading the same
-prompts, with forced alignments. Fold $f$ holds out the $f$-th speaker of
-every accent from all statistics, maps and retrieval pools. Fold 0 was used
+prompts, with forced alignments. Fold $f$ holds out one speaker of every
+accent from all statistics, maps and retrieval pools; the speakers held out in
+a fold are all of one sex, so that every map is fitted on sets of the same sex
+composition and no accent direction carries a difference between the sexes. Fold 0 was used
 to choose strengths; folds 1–3 are reported. Ten sentences shared by all
 speakers are test utterances and enter no statistic. Edits are made for all
 30 ordered accent pairs, giving {{e2.items}} test items.
@@ -222,8 +224,9 @@ resynthesis.
 ### 4.3 Systems
 
 *Conditional shift* is (3) with $\kappa=0$. *Global shift* is (3) with
-$\lambda=0$. *Placebo* is a conditional shift whose two sides are disjoint
-speakers of the *source* accent: it has the form and the noise of the real
+$\lambda=0$. *Placebo* is a conditional shift whose two sides are two
+speakers of the same sex of the *source* accent, its effort matched to that
+of the conditional shift: it has the form and the noise of the real
 map and no accent difference to carry. *Global barycentre* is
 nearest-neighbour retrieval [1]. *PACE-like* is our reimplementation of [5]
 from its description, since its code is not available; <!-- R1: state the gap

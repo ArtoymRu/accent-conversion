@@ -15,7 +15,7 @@ The paper draft that these experiments feed is [paper/paper.md](paper/paper.md).
 [R1](#r1-reproduce-the-baseline) · [E2-dev](#e2-dev-tuning-on-the-development-fold) ·
 [E2-test](#e2-test-the-main-comparison) · [E5](#e5-ablations) ·
 [E8](#e8-listening-test) · [Optional](#optional-experiments) ·
-[Amendments](#amendments-of-17-nov-2026-before-any-run) · [Outcomes](#what-paper-each-outcome-gives) · [Tasks](#implementation-tasks) · [Reading notes](#reading-notes) ·
+[Amendments](#amendments-of-17-nov-2026-before-any-run) · [Amendments A9–A12](#amendments-of-16-dec-2026-before-any-run) · [Outcomes](#what-paper-each-outcome-gives) · [Tasks](#implementation-tasks) · [Reading notes](#reading-notes) ·
 [Deviations](#deviations-log) · [Decisions](#decisions-log)
 
 ---
@@ -216,6 +216,156 @@ with A7 → E2-test.
 
 ---
 
+## Amendments of 16 Dec 2026, before any run
+
+Agreed by Artem on 16 Dec 2026, in chat, before any experiment had run
+(`results/` held no data file). As with A1–A8, the original text above stays,
+each amendment is in the [deviations log](#deviations-log), and where an entry
+and an amendment disagree, the amendment wins.
+
+**A9. Sex is balanced in every accent, and every comparison keeps it so.**
+Every accent has two men and two women. With speakers in alphabetical order the
+held-out speakers of folds 0–3 were 5 men and 1 woman, 3/3, 1/5 and 3/3. Holding
+one speaker out leaves three, two of one sex and one of the other, so in a fold
+whose held-out speakers differ in sex, two accents' fitting sets are 2:1 and 1:2.
+Their $`\hat\Delta_c`$ then contains a third of the male–female difference of
+every phone profile: a change of voice, labelled accent. That was 46 of the 90
+L2 test items, and in the same items the source speaker and the held-out
+reference of the target accent differ in sex. The same balance breaks
+elsewhere:
+- *E1 placebo.* Inside a real accent two of the six speaker pairs are of the
+  same sex; in a freely shuffled pseudo-accent about 11 of 23 are. A
+  sex × phone term therefore lowers the real `accent x content` estimate by
+  about a third of its variance relative to the placebo band. On the synthetic
+  world (a code check, not a result) a true accent × phone term of about 2% of
+  the total variance falls below the free band and above the stratified one
+  (`tests/test_theory.py`).
+- *E1 identification.* The left-out speaker's own accent is the only one short
+  of their sex, which counts against the right answer.
+- *E4.* Random splits put different sexes on the two sides of an estimate.
+- *E2 placebo.* Two fitting speakers against one always mixes sexes.
+
+Changes:
+- **Fold order** (`corpus.L2_ARCTIC`, `corpus.CMU_ARCTIC`): each accent's
+  speakers alternate male, female, male, female, so every fold holds out one
+  sex and every fitting set has the same composition. Fold 0 (development,
+  men): ABA, BWC, ASI, HKK, EBVS, HQTV, bdl. Fold 1 (women): SKA, LXC, SVBI,
+  HJK, MBMPS, PNV, slt. Fold 2 (men): YBAA, TXHC, RRBI, YKWK, ERMS, TLV, rms.
+  Fold 3 (women): ZHAA, NCC, TNI, YDCK, NJS, THV, clb. The test folds hold 14
+  women and 7 men as sources; E2 results are also reported by fold sex,
+  descriptively. `e2_maps.py` refuses a fold that mixes sexes.
+- **E1:** the placebo shuffles accent labels only among speakers of the same
+  sex (`variance.permutation_null(strata=...)`); identification takes out each
+  sex's mean profile and centre, computed without the left-out speaker
+  (`metrics.loso_accent_id(strata=...)`). The decision rule is unchanged. The
+  leave-one-speaker-out range is unchanged: removing one speaker leaves the
+  within-accent share of same-sex pairs at one third.
+- **E4:** both sides of each estimate have the same composition
+  (`variance.delta_error(strata=...)`), and the prediction uses the E1
+  components with each sex's mean profile taken out
+  (`stats.remove_group_means`): the part that such sampling does not cancel.
+  The decision rule is unchanged.
+- **E2:** `placebo` compares one fitting speaker of the source accent with
+  another of the same sex (1 vs 1), then A3 matches its effort as before.
+- **M2:** the native side of $`\hat\Delta_c`$(native → ksp) uses the male
+  native speakers (bdl, rms) only, since `ksp` is male. The cross-corpus deltas
+  native → L2 use full groups, which are balanced on both sides.
+- **S0** prints each speaker's sex and fold. **HUMAN:** check the sex column
+  against the speaker table of the corpus README. Arabic, Mandarin, Korean,
+  Spanish and HQTV were checked online on 16 Dec 2026; ASI, SVBI, RRBI, TNI,
+  PNV, TLV and THV were not (the corpus page could not be reached).
+
+**A10. C3 needs an accent measure outside the edited space.** Δ `accent`
+compares phone-mean profiles in WavLM layer 6, which is the quantity the shift
+moves by construction. It shows that an edit survives the vocoder in that
+space, and its form favours translations over retrieval. C3 is split:
+- *C3a* is C3 as written (Δ `accent`).
+- *C3b:* the same paired contrast, `conditional shift` − `placebo, matched`, on
+  Δ `accent_phones`, change family (L2 → L2), interval above zero.
+
+The paper says the edit "moves accent" only if C3a and C3b are both
+supported. With C3a alone it says "moves accent evidence in the
+representation", the wording of scenario B. E8 still requires C3a only.
+
+`accent_phones` (task T2′, defined now):
+- **Recogniser.** A wav2vec 2.0 phone-CTC model trained for phone
+  recognition, without L2-ARCTIC in its training data. The candidate is
+  `facebook/wav2vec2-xlsr-53-espeak-cv-ft`. The checkpoint and its IPA →
+  ARPAbet map go into the decisions log before E2-test.
+- **Profile.** For a set of utterances, the greedy phone string is aligned to
+  the canonical phones (same dictionary as the alignment) by edit distance.
+  For each canonical phone this gives a distribution over the 39 phones and
+  deletion; stacked and weighted by $p_c$, it is the confusion profile.
+- **Reference.** For accent $b$, the same profile from L2-ARCTIC's manual
+  annotation (canonical → perceived) of the fitting speakers of $b$.
+- **Score.** As for `accent`: the cosine to the target reference, both taken
+  relative to the mean over accents; Δ is edited minus identity.
+- **When.** Computed from the saved E2-test audio (`AudioStore`), never by
+  running the maps again.
+
+*Validity gate:* on natural test utterances of every fold, the nearest
+reference must name the speaker's own accent above chance (1/6), bootstrap
+over speakers. It is computed and logged before the E2-test score is read. If
+it fails, C3b is `inconclusive` and is reported, not claimed. I expect C3b to
+be harder to pass than C3a: ten sentences of vocoded speech through a
+recogniser is a noisy instrument. It is the stronger claim.
+
+**A11. The listening test asks what listeners can answer.** Rating similarity
+to Arabic- or Vietnamese-accented English after three anchors is hard for
+naive listeners. E8 is amended as follows (anything not mentioned stays as
+written):
+- **Systems:** original; identity; `conditional shift` at the logged strength;
+  `conditional barycentre, centred` at strength 1, in place of
+  `global barycentre`; `PACE-like` default. The centred barycentre keeps the
+  speaker's centre and retrieves real target-accent frames per phone, so it
+  can produce categorical substitutions that a mean shift cannot. The global
+  barycentre is voice conversion to the reference speakers, and its loss of
+  voice is not in question.
+- **Task R, remove family (L2 → native).** Accentedness 1–9 (1 = no foreign
+  accent, 9 = very strong). Items: each test-fold L2 source speaker, first
+  test sentence.
+- **Task X, change family (L2 → L2).** Forced choice XAB. X is a clip of the
+  held-out target-accent speaker of the same fold (the same sex, by A9) on a
+  different sentence; A and B are identity and an edit of the same sentence,
+  in random order. The question: "In which of A and B is the accent more like
+  X's?" This replaces the 1–7 accent similarity. Items: the 18 cyclic pairs of
+  E8.
+- **Speaker similarity (1–5) and quality (1–5):** as written.
+- **Primary contrasts, Holm over three:**
+  1. Task R: `conditional shift` (λ = 1) rated less accented than identity.
+  2. Task X: `conditional shift` chosen over identity in more than half the
+     trials.
+  3. Speaker similarity: `conditional shift` above `PACE-like` on change-family
+     items.
+- **C6 is decided per family.** "Listeners hear the accent reduced" needs
+  contrasts 1 and 3. "Listeners hear the target accent" needs 2 and 3. With
+  neither 1 nor 2, C6 is refuted (scenario B). The same contrasts for
+  `conditional barycentre, centred` are secondary, as is A5's λ correlation.
+- **Analysis.** Ratings: a mixed model with listener and item as random
+  effects; XAB: a logistic mixed model, intercept above 0. Fallback: Wilcoxon
+  on per-listener means, or per-listener proportions against 0.5.
+- **Listeners:** self-reported native speakers of English, recruited online,
+  at least 30 kept after the exclusion rules, after a pilot of 5–10.
+- **If M2 refutes C8,** contrast 1 is still reported, but the paper does not
+  attribute it to accent alone.
+
+**A12. An intelligibility measure that hears accent.** Whisper is trained to be
+robust to accent, so Δ `wer` guards intelligibility and barely sees accent.
+New secondary column `wer_native`: word error rate of
+`facebook/wav2vec2-base-960h` (LibriSpeech only, greedy CTC, Whisper's English
+normaliser as for `wer`). It is computed from the saved audio after the run
+(task T8) and also reported in E0 for original and resynthesised speech.
+*Prediction, not a claim gate:* on the remove family, Δ `wer_native` of
+`conditional shift` at λ = 1 is below identity and below `placebo, matched`.
+No prediction for the change family. It is reported whatever it shows.
+
+**Order with A9–A12:** T6 → S0 (with the sex check) → extraction → E0 → E1 →
+E4 → M1 → M2 → R1 → E2-dev with A7. The checkpoints for T2′ and T8 go into the
+decisions log, and the A10 validity gate is logged, before E2-test. After
+E2-test: `accent_phones` and `wer_native` from the saved audio.
+
+---
+
 ## Claims ledger
 
 What the paper may say, and what has to be true first. Update `Status` only
@@ -231,6 +381,7 @@ from a filled log.
 | C6 | Listeners hear the target accent and the same voice | E8 | not tested |
 | C7 | One dial sets the strength of a speaker's own accent, both ways, with the voice kept (A5) | E2-test, remove family, λ grid: slope of Δ `position` above 0 on both halves | not tested |
 | C8 | The native → L2 deltas carry accent, not only studio (A8) | M2 | not tested |
+| C3b | As C3, measured outside the edited space: Δ `accent_phones`, change family (A10). C3 above is C3a | E2-test from saved audio; A10 validity gate passed | not tested |
 
 A claim with no evidence is removed from the paper, not softened.
 
@@ -959,6 +1110,9 @@ with a test in `tests/`.
 | T2′ | Re-specified by A6: phone-recogniser confusion profiles against L2-ARCTIC's annotated substitutions; `corpus.annotated_phones` reads the annotation (format checked by S0) | robustness of C3 | column `accent_phones` in `e2_maps.csv` for the test folds |
 | T6 | One Montreal Forced Aligner run (`english_us_arpa`) over all 28 speakers and `ksp`, output `<dir>/<SPEAKER>/<utt>.TextGrid`, set `alignments:`; S0 on the result | A1, everything | S0 passes on the new alignments |
 | T7 | M2: `ksp` cached as its own group, excluded from the main experiments; a script for the cosine ranking of A8 | M2 | M2 logged |
+| T2″ | A10: T2′ becomes co-primary. It scores the saved E2 audio (`AudioStore` manifest); the recogniser checkpoint and IPA → ARPAbet map are in the decisions log, and the validity gate on natural speech is logged, before E2-test | C3b | validity gate logged; `accent_phones` for the test folds |
+| T8 | A12: `wer_native` from `facebook/wav2vec2-base-960h` on the saved audio of E0 and E2 | Table 1, secondary | column filled for E0 and the test folds |
+| T5′ | A11: stimuli for tasks R and X (X clips: held-out target speaker of the same fold, another sentence) and the three primary contrasts in the analysis script | E8 | pilot data analysed end to end |
 
 ---
 
@@ -1017,6 +1171,10 @@ affects. The original text of the entry stays.
 | 17 Nov 2026 | E2-dev | A7: power estimate before E2-test | learn the likely interval width before spending the test folds | Artem; written by Claude |
 | 17 Nov 2026 | new M2 | A8: studio check with `ksp`, claim C8 | native and L2 speakers were recorded in different studios | Artem; written by Claude |
 | 16 Dec 2026 | extract, E2-dev, E2-test, E8 | Every scored E2 clip is saved as FLAC with a manifest (`save_audio`, `e2_maps.AudioStore`), and the cache stores corpus utterance ids. Code only: no system, metric, fold or decision rule changes | the code kept only the first fold-0 utterance at strengths 0 and 1, so the test folds would have left no audio for E8 and none for metrics fixed after the run (T1, T2′) | Artem (agreed in chat); written by Claude |
+| 16 Dec 2026 | folds, E1, E4, E2, M2, S0 | A9: fold order alternates sex; E1 placebo shuffled within sex; identification and E4 prediction with sex means removed; E4 splits of equal composition; placebo 1 vs 1 of one sex; M2 native side male | alphabetical folds mixed sexes, so about half the test deltas carried a sex × phone term, and the free placebo biased C1 downwards | Artem; written by Claude |
+| 16 Dec 2026 | C3, E2-test, T2′ | A10: C3 split into C3a (in-space) and C3b (`accent_phones`, outside the edited space); "moves accent" needs both | the primary accent score measures the quantity the shift moves by construction | Artem; written by Claude |
+| 16 Dec 2026 | E8 | A11: systems (centred conditional barycentre instead of global barycentre), task R (accentedness, remove family), task X (XAB, change family), C6 per family | naive listeners cannot reliably rate similarity to a named L1 accent | Artem; written by Claude |
+| 16 Dec 2026 | E0, E2 | A12: secondary column `wer_native` (LibriSpeech-only ASR) | Whisper is robust to accent and cannot show accent reduction | Artem; written by Claude |
 
 ## Decisions log
 

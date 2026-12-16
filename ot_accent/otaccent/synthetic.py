@@ -12,7 +12,10 @@ class World:
     """x = mu_c + u_s + m_a + v_{a,c} + w_{s,c} + eps, all terms Gaussian.
 
     `var` gives the trace of each component: content, speaker, accent
-    (the global accent term m_a), accent_x_content, speaker_x_content, residual.
+    (the global accent term m_a), accent_x_content, speaker_x_content, residual,
+    and optionally sex (a global offset) and sex_x_content: a two-valued speaker trait,
+    balanced inside every accent (speakers alternate 0, 1), as in L2-ARCTIC. Both are zero by
+    default, and drawn from their own generator, so worlds without them are unchanged.
     """
 
     def __init__(self, n_accents=6, speakers_per_accent=4, n_phones=20, dim=32, var=None, seed=0):
@@ -30,11 +33,17 @@ class World:
         self.v = centre(draw("accent_x_content", self.A, self.K))
         self.w = centre(draw("speaker_x_content", self.S, self.K))
         self.rng = rng
+        self.var = {"sex": 0.0, "sex_x_content": 0.0} | self.var
+        extra = np.random.default_rng(seed + 10_000)
+        self.sex_of = np.tile([0, 1], self.S)[:self.S]
+        self.g = extra.normal(0, np.sqrt(self.var["sex"] / dim), (2, dim))
+        self.h = centre(extra.normal(0, np.sqrt(self.var["sex_x_content"] / dim), (2, self.K, dim)))
 
     def mean(self, s, c):
         """Noise-free frame of speaker s on phone(s) c."""
         a = self.accent_of[s]
-        return self.mu[c] + self.u[s] + self.m[a] + self.v[a, c] + self.w[s, c]
+        x = self.mu[c] + self.u[s] + self.m[a] + self.v[a, c] + self.w[s, c]
+        return x + self.g[self.sex_of[s]] + self.h[self.sex_of[s], c]
 
     def frames(self, s, labels):
         """Frames of speaker s for a label sequence (silence, -1, is pure noise)."""
