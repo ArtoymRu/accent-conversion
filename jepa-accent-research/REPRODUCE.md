@@ -438,3 +438,51 @@ python -m src.record geo-plot-final python -m src.geo_plot
 ~~~
 
 For a figures-only rebuild, run just python -m src.geo_plot after installing requirements.txt. It reads the tracked CSV and gzip tables. Compare [replay errors](results/geometry/replay.csv), [paired contrasts](results/geometry/information_contrasts.csv) and [gates](results/geometry/gates.csv). The historical artifact inventory and frozen registry are maintained by src.geo_inventory on the original host. The command verifies local caches, includes literature scratch hashes, and assumes the 12 original run names. It is unnecessary for replay. The [inventory](results/geometry/artifact_inventory.csv) and companion SHA256SUMS distinguish ignored local data from tracked evidence. A local checksum is insufficient evidence of a remote backup.
+
+## VOE replay
+
+Use the research branch and run in jepa-accent-research. Verify the release first. The earlier GEO SHA manifest covers living documents, registry and ledger as of a802a9a. Check the historical version from Git for that manifest. Use a disposable checkout for replays because derived tables include machine-specific timings. Rendering the five figures alone requires only the CSV tables and plotting dependencies.
+
+~~~bash
+sha256sum -c results/surprise/SHA256SUMS
+python -m src.voe_plot
+~~~
+
+For numerical replay use the [pinned Linux CPU environment](results/invariance/environment.txt) and Python 3.12. The package setup in GEO replay applies. Use the original 16 kHz manual corpus and [model revisions](configs/models.json), with the [EMA, decoder and source digests](configs/tlp01.json). Credit Zhao et al. and chikingsley, CC BY-NC 4.0. Read [source terms](SOURCES.md) and the [code audit](research/JEPA_ARCHITECTURE_AUDIT.md) before enabling this pinned custom encoder.
+
+~~~bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+export HF_HOME="$PWD/cache/hf" HF_HUB_DISABLE_PROGRESS_BARS=1
+export SNAPSHOTS="$PWD/cache/invariance/snapshots" JEPA_ROOT="$PWD/cache/invariance/jepa"
+export MPLCONFIGDIR=/tmp/voe-mpl
+~~~
+
+Check the 14 required files against the input rows of [artifact_inventory.csv](results/surprise/artifact_inventory.csv). The original run reused all of them. On a fresh host follow the earlier authorized INV restoration procedure (src.inv_audit, src.inv_restore) with the protected HF_TOKEN binding for private read-back. It also restores additional comparator snapshots. No prior experimental latent caches are needed. The author repository must remain a Git checkout of the pinned revision under JEPA_ROOT/code. To recheck just the local input bytes run
+
+~~~bash
+python - <<'PY'
+import csv, hashlib
+for r in csv.DictReader(open('results/surprise/artifact_inventory.csv')):
+    if r['stage'] == 'input':
+        with open(r['path'], 'rb') as f:
+            assert hashlib.file_digest(f, 'sha256').hexdigest() == r['sha256'], r['path']
+PY
+~~~
+
+Use a clean source tree for the recorded commands below. Check the [event manifest](results/surprise/pilot/events.csv) after selection. A rebuilt manifest must match the original hash before proceeding. Repeat names get timestamp suffixes. VOE-01 uses only the pilot partition.
+
+~~~bash
+set -e
+export HF_HUB_OFFLINE=1
+python -m src.record voe-alignment python -m src.voe_select pilot
+git diff --exit-code HEAD -- results/surprise/pilot/events.csv
+python -m src.record voe-extract-pilot python -m src.voe_extract pilot
+python -m src.record voe-score-pilot python -m src.voe_score pilot
+python -m src.record voe-reduce-pilot python -m src.voe_reduce pilot
+python -m src.record voe-verify-pilot python -m src.voe_verify pilot
+python -m src.record voe-figures python -m src.voe_plot
+~~~
+
+Extraction writes each reference once, with donor packs stored separately. Cache keys incorporate audio hash, original index, model and source configuration, event manifest, inference sources and library versions. NPZ and digest sidecars use temporary files followed by atomic replacement. A missing or inconsistent pair is recomputed. Two matched passes check replacement of all hidden samples against sham reconstruction. No time stretching or joined audio. Compare [raw rows](results/surprise/pilot/scores.csv), [reference hashes](results/surprise/pilot/inventory.csv), [paired results](results/surprise/pilot/paired.csv) and [gate](results/surprise/pilot/gate.csv). The pilot stopped. No held or directional command is part of this replay.
+
+The separate src.geo_recovery inventory check requires the earlier 414 files and private bucket read access. src.voe_inventory indexes the original run names and local scratch files. Neither is necessary for score reproduction. The Git-only release manifest excludes itself. Historical storage receipts are not evidence of a new backup.

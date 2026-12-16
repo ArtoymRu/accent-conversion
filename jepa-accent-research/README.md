@@ -1,3 +1,11 @@
+# Contextual surprise in Speech-JEPA
+
+[Current report](results/SURPRISE_REPORT.md) · [Protocol](research/SURPRISE_PROTOCOL.md) · [Literature review](research/SURPRISE_LITERATURE_REVIEW.md) · [Five figures](results/surprise/figures/) · [Replay](REPRODUCE.md#voe-replay)
+
+**NO-GO.** Speaker swaps increased fixed-target error in a 12-event pilot. The head tied nearest-frame discrimination and missed the acoustic, boundary and reference controls. The experiment stopped before expansion. Earlier research directions remain closed.
+
+---
+
 # Global and local speech information
 
 [Development report](results/GEOMETRY_REPORT.md) · [Protocol](research/GEOMETRY_PROTOCOL.md) · [Literature screen](research/GEOMETRY_LITERATURE_REVIEW.md) · [Four figures](results/geometry/figures/) · [Replay](REPRODUCE.md#geo-replay)

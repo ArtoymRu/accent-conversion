@@ -1,3 +1,13 @@
+# Contextual surprise in Speech-JEPA
+
+[Current report](results/SURPRISE_REPORT.md) · [Protocol](research/SURPRISE_PROTOCOL.md) · [Literature review](research/SURPRISE_LITERATURE_REVIEW.md) · [Five figures](results/surprise/figures/) · [Replay](REPRODUCE.md#voe-replay)
+
+**NO-GO.** Speaker swaps increased fixed-target error in a 12-event pilot. The head tied nearest-frame discrimination and missed the acoustic, boundary and reference controls. The experiment stopped before expansion. Earlier research directions remain closed.
+
+---
+
+[VOE inventory](results/surprise/artifact_inventory.csv) · [Original process records](results/surprise/execution.csv) · [Remote check](results/logs/runs/voe-recovery/stdout.txt). Use the research branch and run from jepa-accent-research. Recheck hashes after any move. The VOE cache holds 24 audio copies and 72 tensor packs under cache/voe. These are local only. No new remote transfer was authorized or made. Older missing stages remain missing. Do not infer remote preservation from the Git summaries. The following handoffs are historical.
+
 # Global and local speech information
 
 [Development report](results/GEOMETRY_REPORT.md) · [Protocol](research/GEOMETRY_PROTOCOL.md) · [Literature screen](research/GEOMETRY_LITERATURE_REVIEW.md) · [Four figures](results/geometry/figures/) · [Replay](REPRODUCE.md#geo-replay)

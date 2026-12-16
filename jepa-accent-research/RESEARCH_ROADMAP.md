@@ -72,3 +72,7 @@ A future hypothesis could ask whether prediction error is minimized near the tra
 ## GEO closeout · 2026-12-15
 
 The [development study](results/GEOMETRY_REPORT.md) reproduced the 6d0fc00 geometry and completed the controlled information tests. GEO-00, GEO-01 and GEO-02 are complete. GEO-03 was conditional and remains unrun. The direction is closed with NO-GO. Earlier suggestions are historical and have no active follow-up in this iteration.
+
+## VOE closeout · 2026-12-16
+
+[VOE-00](research/SURPRISE_LITERATURE_REVIEW.md), VOE-01 and VOE-02 complete. [Pilot evidence](results/SURPRISE_REPORT.md) fails the expansion gate. No held evaluation, linguistic or directional experiment follows. Close this direction. Preserve the stimulus protocol and negative results. Earlier hypotheses stay closed.

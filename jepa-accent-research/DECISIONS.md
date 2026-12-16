@@ -90,3 +90,7 @@ The original complete staging directories are absent from the current checkout. 
 ## GEO-00 to GEO-03 · 2026-12-15
 
 **NO-GO.** At the final layer a shared offset accounts for the large clean soft-score change. The residual covariance concentrates, while the post-translation temporal share actually falls. The paired excess in phone skill gap (+.051) falls short of .10 and differs in sign against individual peers. Verification excess (−.033) is uncertain. L1 transfer is descriptive. [Evidence](results/GEOMETRY_REPORT.md) · [Decision table](results/geometry/gates.csv). Close this direction. No independent run or submission.
+
+## VOE-00 to VOE-04 · 2026-12-16
+
+**NO-GO.** [Speaker-context pilot](results/SURPRISE_REPORT.md) at a fixed EMA target gave ΔS +.0819 and .667 directional accuracy. Nearest EMA tied, MFCC distance reached .750, and the restricted-support and isolated-reference controls failed .60 accuracy. The [gate](results/surprise/pilot/gate.csv) rules out expansion. VOE-03 and VOE-04 remain unrun. No claim about probability, streaming, semantics or causal training-objective advantages.
