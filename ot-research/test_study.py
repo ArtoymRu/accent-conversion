@@ -39,3 +39,15 @@ def test_rectangular():
     a = np.array([[0.0, 2.0, 1.0], [1.0, 0.0, 4.0]])
     p, *_ = solve(a, 1)
     assert np.allclose(p.sum(0), 1 / 3) and np.allclose(p.sum(1), 0.5)
+
+
+def test_weighted_moments():
+    from bootstrap import moments
+
+    rng = np.random.default_rng(123)
+    x = rng.normal(size=(15, 4))
+    counts = rng.multinomial(15, [1 / 15] * 15, 10)
+    m, s = moments(counts, x)
+    for i, c in enumerate(counts):
+        a, b = stats(np.repeat(x, c, axis=0), C["ridge"])
+        assert np.allclose(m[i], a) and np.allclose(s[i], b)
