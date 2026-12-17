@@ -5,6 +5,9 @@ Written by Claude at Artem's request, against the five marking criteria of
 parts (Introduction, Results, Discussion) and the journal's amendments A1–A8.
 Nothing in the two texts has been changed; each point says what to do.
 
+**Applied on 17 Dec 2026** (at Artem's request): L1–L3, L5, L6 and M1–M6. Open:
+L4 (confirm the macro-F1 figures of [12]) and L7 (add [10] to Table 1).
+
 ## Verdict
 
 | Part | Language (the five criteria) | Content and consistency |

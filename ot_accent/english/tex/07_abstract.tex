@@ -1,0 +1,101 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  12pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{TeX Gyre Termes}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{graphicx}
+\graphicspath{{../../paper/}{../}}
+\usepackage{xcolor}
+\definecolor{expectedcolour}{HTML}{9A4A00}
+\newcommand{\expected}[1]{\textcolor{expectedcolour}{\itshape #1}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Accent Is a Conditional: Speaker-Preserving Accent Editing in Frozen Speech Representations},
+  pdfauthor={Artem Ostrovskii, ITMO University},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Accent Is a Conditional: Speaker-Preserving Accent Editing in
+Frozen Speech Representations}
+\author{Artem Ostrovskii, ITMO University}
+\date{Draft of the Title and Abstract}
+
+\begin{document}
+\maketitle
+
+\setstretch{2}
+\hypertarget{abstract}{%
+\section{Abstract}\label{abstract}}
+
+Editing frozen self-supervised speech representations makes
+training-free accent conversion possible, but published systems that
+change the accent also lose similarity to the original speaker. This
+study asks whether the trade-off belongs to the representation or to the
+editing method, and tests the hypothesis that accent is an
+accent-by-phone interaction: a change in how each phone is realised
+relative to the speaker's own average. Frames of a frozen WavLM encoder
+from 24 non-native speakers of L2-ARCTIC and four native speakers of CMU
+ARCTIC were decomposed into phone, speaker, accent-by-phone and
+speaker-by-phone terms. Two propositions follow from this decomposition.
+A global accent direction inherits the full variance between speakers,
+whereas a per-phone direction inherits only the variance of personal
+realisations; moreover, retrieval replaces the speaker terms of a frame,
+whereas a translation keeps them. On this basis, a training-free editor
+was derived that translates speaker-centred frames phone by phone, with
+one parameter that keeps, weakens, removes or exaggerates an accent. The
+editor was compared on held-out speakers with retrieval, with a
+reimplementation of the closest previous method and with a placebo of
+matched size, and accent was scored against unseen speakers of the
+target accent. \expected{The accent-by-phone term accounted for
+\_\_\_\_\_\% of the variance of frames, above its placebo range.}
+\expected{Relative to the placebo, the per-phone translation changed the
+accent score by \_\_\_\_\_, and its speaker similarity differed from
+that of the baseline by \_\_\_\_\_.} \expected{These results indicate
+that much of the trade-off is caused by retrieval, which brings the
+voices of the reference speakers together with their accent.}
+
+\textbf{Keywords:} accent conversion; self-supervised speech
+representations; speaker identity; training-free editing
+
+\end{document}

@@ -37,6 +37,12 @@ To check before use:
 - 5.7 (Limitations in Results) overlaps with 6.4. In the final paper keep measurement
   problems in 5.7 and design limitations here, or merge them into 6.4.
 - The Conclusion (outline, part VIII) is not written; 6.5 can serve as its basis.
+- 17 Dec 2026 (Claude): aligned with amendments A9-A12. By A10 the text may say that the
+  edit changes the accent only if C3a (in-space score) and C3b (phone recogniser) are both
+  supported; with C3a alone, the opening paragraph, 6.2 and 6.5 say 'accent evidence in
+  the representation' instead, and the sentence on the phone recogniser in 6.2 goes.
+  Section 5.6 of Results still describes the listening test before A11 (accent similarity
+  1-7, retrieval as a system); 6.3 refers to it only in general terms.
 -->
 
 # 6. Discussion
@@ -115,7 +121,10 @@ speaker cosine differed from that of the PACE-like system by
 [Together with the same-accent control, in which retrieval gained accent
 score against its own reference speakers although the accent could not
 change (Section 5.5), these results indicate that a substantial part of the
-trade-off is caused by the editing method. Rather than an intrinsic
+trade-off is caused by the editing method. The phone recogniser, which
+works outside the edited representation, registered a change in the same
+direction, so the gain is not confined to the quantity that the shift moves
+by construction. Rather than an intrinsic
 entanglement of accent and identity, as suggested in [7], the loss of
 speaker similarity reflects, at least in part, the import of reference
 voices.]{.expected} Two further factors are likely to contribute. Speaker
