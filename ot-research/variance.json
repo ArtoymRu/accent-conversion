@@ -1,0 +1,11 @@
+{
+  "reference": "cac8e500b5490dab3c5ec54da5d427f447dac21a",
+  "alphas": [0.25, 0.5, 0.75],
+  "pca_example_alpha": 0.5,
+  "primary_fraction": 0.90,
+  "reference_fraction": 0.50,
+  "retrieval_gain": 0.03,
+  "w2_tolerance": 0.05,
+  "min_support": 0.95,
+  "tolerance": 1e-8
+}

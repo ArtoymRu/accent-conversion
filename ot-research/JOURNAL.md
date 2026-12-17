@@ -25,3 +25,7 @@
 - The upstream ot-paper branch advanced to 06a26b7 while the study ran. Integrated that independent paper update without changing its files, preserving the exact source commits referenced by the logs. Study changes relative to that tip are confined to ot-research.
 - Reviewed all eight individual PDF renderings and the illustrated report pages. The first artifact check caught pending links to the guide and registry during assembly. Completed them before final verification. Numerical source tables are generated. The Markdown report is an interpretation of those measurements.
 - The image-object audit found that Matplotlib rasterized the continuous color scale in Figure 8. Disabled rasterization of the scale, regenerated the figure set and report and retained the vector-only assertion.
+
+## VP-01 · Before running the variance correction
+
+Verified the clean cac8e50 baseline and all checksums. Fast-forwarded ot-paper to ff4247b (paper changes only), with an empty diff for ot-research versus the reference. Verified the existing private panel, matrix and audio order using panel.py. No recovery, encoder inference or downloads of research data were necessary. Read the previous report, code, protocol, instructions and tables. A short literature check covered the previous review, public OT implementation references and a targeted paper index search. The comparison plan in VARIANCE_PLAN.md and settings in variance.json precede the new runs. No correction strength will be tuned. The old pipeline and output files remain intact.
