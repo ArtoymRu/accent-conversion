@@ -64,3 +64,21 @@ def test_bootstrap_cloud():
         a, b = (np.repeat(t, c, axis=0) for t in (x, y))
         w = np.sqrt(sum(gaps(stats(a, C["ridge"]), stats(b, C["ridge"]))))
         assert np.allclose(row, [w, np.trace(np.cov(a.T)), rank_of(np.cov(a.T))])
+
+
+def test_common_support_first_crossing():
+    from summarize import match
+    from variance_bootstrap import METRICS
+    from variance_summary import crossing
+
+    z = np.zeros((4, 3, 11, len(METRICS)))
+    z[:, :, :, 0] = np.array([0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.4, 0.3, 0.2, 0.1, 0])
+    z[:, 2, :, 0] *= 0.5
+    z[3, 2, :, 0] = 0
+    z[:, :, :, METRICS.index("target_w2")] = 2 - z[:, :, :, 0]
+    for axis in ["probability", "target_w2"]:
+        _, _, ok, y = crossing(z, axis, 0.5)
+        assert np.array_equal(ok, [True, True, True, False])
+        assert np.allclose(y, match(z[:, 1:], axis))
+        _, _, _, high = crossing(z, axis, 0.9)
+        assert np.allclose(high[:, :, -1], [0.225, 0.45])
