@@ -51,3 +51,17 @@ def test_weighted_moments():
     for i, c in enumerate(counts):
         a, b = stats(np.repeat(x, c, axis=0), C["ridge"])
         assert np.allclose(m[i], a) and np.allclose(s[i], b)
+
+
+def test_first_crossing():
+    from bootstrap import METRICS
+    from summarize import match
+
+    x = np.zeros((3, 2, 11, len(METRICS)))
+    x[:, :, :, 0] = [0, 0.3, 0.6, 0.2, 0.1, 0, 0, 0, 0, 0, 0]
+    x[:, 1, :, 0] *= 0.5
+    x[-1, 0, :, 0] = 0
+    got = match(x, "probability")
+    assert got.shape[0] == 2
+    assert np.allclose(got[:, :, 0], 0.15)
+    assert np.allclose(got[:, :, -1], [0.05, 0.1])
