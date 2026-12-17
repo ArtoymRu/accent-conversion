@@ -1,0 +1,19 @@
+5636766a7ddc45a589a06498e49eff8a37402d68
+       method  retrieval  alignment  same_l1  vs_centroid  vs_shrinkage  passes       clear_misses
+   Covariance      False      False     True        False         False   False retrieval|Centroid
+Residual 0.25      False       True     True        False          True   False retrieval|Centroid
+ Residual 0.5      False       True     True        False          True   False           Centroid
+Residual 0.75      False      False     True        False          True   False
+VP-01 INCONCLUSIVE
+
+real	0m1.636s
+user	0m1.335s
+sys	0m0.300s
+01_trace
+02_wasserstein
+03_retrieval
+04_projection
+
+real	0m3.955s
+user	0m3.566s
+sys	0m0.385s

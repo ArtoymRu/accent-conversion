@@ -10,3 +10,9 @@ OT-04B,complete,matched comparison,1103d32,first joint half gain per alignment a
 OT-X1,exploratory,full feature space,1103d32,unchanged orthogonal residual,results/tables/lifted.csv.gz,results/logs/diagnostics.log
 OT-X2,exploratory,regrouping,1103d32,499 within-slot speaker permutations,results/tables/regrouping.csv,results/logs/diagnostics.log
 OT-AUDIO,unavailable,optional synthesis,0ec4663,no compatible conditioning and decoder,none,LITERATURE_REVIEW.md
+VP-01P,frozen,variance protocol,9ba36bd,three fixed residual weights plus covariance correction and isotropic control,VARIANCE_PLAN.md,JOURNAL.md
+VP-01A,complete,variance maps,7fdf431,120 directions and six centroid deletions per direction on fixed fold coordinates,results/variance/tables/directions.csv.gz,results/variance/logs/fit.log
+VP-01B,complete,variance bootstrap,7fdf431,1000 crossed draws on the same nine methods and 11 strengths,results/variance/tables/curves.csv,results/variance/logs/bootstrap.log
+VP-01C,inconclusive,matched comparisons,23ae5a2,first crossings of 90 and 50 percent of common W2 gain and half common probe gain,results/variance/tables/contrasts.csv,results/variance/logs/summary.log
+VP-01D,complete,variance figures,5636766,four figures from exported tables,results/variance/figures,results/variance/logs/summary.log
+VP-01,closed,exploratory variance follow-up,9ba36bd,frozen thresholds and one CPU pass with no retuning,results/VARIANCE_PRESERVATION_REPORT.md,results/variance/logs/verification.log

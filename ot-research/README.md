@@ -62,3 +62,26 @@ All files below live in [results/tables](results/tables/). Gzip tables are stand
 | solvers.csv, endpoints.csv, lifted.csv.gz | Fit diagnostics and sensitivity. Names with an equals sign are checks at full strength only. Lifted scores use the exploratory full-feature readout. |
 
 See the [registry](EXPERIMENT_REGISTRY.csv), [journal](JOURNAL.md), [audit](LITERATURE_REVIEW.md), [plan](RESEARCH_PLAN.md), [inputs](config.json) and [execution logs](results/logs/). Exact private input digests are pinned separately in the configuration. Regenerate SHA256SUMS for a new reviewed snapshot only, using the tracked study files and excluding SHA256SUMS itself.
+
+## VP-01 · Bounded variance follow-up
+
+Read the [variance report](results/VARIANCE_PRESERVATION_REPORT.md) and [frozen criteria](VARIANCE_PLAN.md). The follow-up extends the original configuration with [variance.json](variance.json) and leaves all original result tables and plots in place. Run from ot-research with the same Python environment and single-thread settings above. The four new figures use only the checked-in tables.
+
+```bash
+python -m pytest -q
+python variance_figures.py
+python verify_variance.py
+```
+
+To reproduce the numerical run in a fresh clone, complete the authorized panel setup above, including the pinned metadata object. Use the original partition, direction and trial files from Git. There is no need to rerun the original sweep. Keep the intermediate endpoint and draw files under the ignored private OT_CACHE. Run each stage once in order.
+
+```bash
+umask 077
+python variance.py
+python variance_bootstrap.py
+python variance_summary.py
+python variance_figures.py
+python verify_variance.py
+```
+
+The [new tables](results/variance/tables/) retain the original data dictionary. directions.csv.gz includes all nine methods. new_trials.csv.gz contains the five added endpoints along the full grid. The four baseline trial sets remain in the original trials.csv.gz. fit.csv records train-only diagnostics and centroid_stability.csv contains every one-speaker deletion. curves.csv gives means and paired bootstrap bands. support.csv records first-crossing ranges, contrasts.csv gives matched values and differences, and criteria.csv evaluates the frozen rules. Figures 1 and 2 use curves.csv. Figure 3 also uses support.csv and contrasts.csv. Figure 4 uses projection.csv. For private restaging see [panel.py](panel.py). Check the new [logs](results/variance/logs/) for commands and runtime.

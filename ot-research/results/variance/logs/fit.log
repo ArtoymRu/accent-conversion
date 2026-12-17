@@ -1,0 +1,27 @@
+Thu Dec 17 13:35:04 UTC 2026
+7fdf431b7e1422ce31c3e1c33b7998253a6c612a
+Python 3.12.14
+.........                                                                [100%]
+=============================== warnings summary ===============================
+../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 1.46s
+Verified matrix 707f132c64a0d8a98a8e7d9ce8c4c5be1a32a7ef8e8b08776a3b79128411dd35 (2088, 768) and all audio keys
+30 directions
+60 directions
+90 directions
+120 directions
+directions 5280 original baseline rows, maximum absolute discrepancy 4.999556324492005e-12
+trials 168960 original baseline rows, maximum absolute discrepancy 4.99977836909693e-12
+All folds complete 380160 query scores
+
+real	0m21.321s
+user	0m20.415s
+sys	0m0.877s
+Thu Dec 17 13:35:27 UTC 2026

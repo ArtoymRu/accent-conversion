@@ -1,0 +1,5 @@
+method,retrieval,alignment,same_l1,vs_centroid,vs_shrinkage,passes,clear_misses
+Covariance,False,False,True,False,False,False,retrieval|Centroid
+Residual 0.25,False,True,True,False,True,False,retrieval|Centroid
+Residual 0.5,False,True,True,False,True,False,Centroid
+Residual 0.75,False,False,True,False,True,False,

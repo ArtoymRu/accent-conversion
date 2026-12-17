@@ -1,0 +1,14 @@
+...........                                                              [100%]
+11 passed in 1.18s
+Training diagnostics, 720 deletions, projection, four vector PDFs and PNGs verified
+directions 5280 original baseline rows, maximum absolute discrepancy 0.0
+380160 trials, direction means, macro curves and archived intervals verified
+First crossings, paired differences, support and decision verified
+Trial means, folds, geometry and paths verified 253440 scores
+Solver audits, couplings and summary curves verified
+Checked local links, eight vector PDFs, eight PNGs and nine report pages
+01_trace
+02_wasserstein
+03_retrieval
+04_projection
+Reproduced all 4 PNGs and all 4 PDFs byte-for-byte from tracked source tables

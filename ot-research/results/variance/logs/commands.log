@@ -1,0 +1,14 @@
+VP-01 single-thread CPU execution from ot-research
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+Python 3.12.14
+9ba36bd  Locked plan and variance.json before fitting
+7fdf431  python -m pytest -q                  fit.log
+7fdf431  python variance.py                   fit.log
+7fdf431  python variance_bootstrap.py         bootstrap.log
+5636766  python variance_summary.py           summary.log (comparison code from 23ae5a2)
+5636766  python variance_figures.py           summary.log
+Delivery checks on staged study files without private panel
+python -m pytest -q
+python verify_variance.py
+python verify.py
+python variance_figures.py  # temporary public copy, binary comparison to staged files
