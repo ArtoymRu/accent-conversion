@@ -80,9 +80,11 @@ Third, a map that is a translation along the accent-by-phone term leaves the
 speaker's terms where they were, by construction. It needs no training: its
 parameters are differences of per-phone means of speaker-centred frames.
 
-We test these points on L2-ARCTIC [8] with speakers held out from every
-statistic, score accent against speakers that no map has seen, include a
-placebo map, and run a listening test.
+We test these points on L2-ARCTIC [8] and four native speakers of CMU
+ARCTIC [19], with speakers held out from every statistic. Accent is scored
+against speakers that no map has seen, in the edited space and with an
+independent phone recogniser; a placebo map of matched size controls for
+the noise of estimation, and a listening test asks what is heard.
 
 ## 2. Related work
 
@@ -107,8 +109,8 @@ editing.
 
 **Accent conversion and control.** Trained systems normalise or convert
 accent with discrete tokens and generative decoders [11, 12]. Steering
-vectors adjust accent inside recognisers and synthesisers [13, 14]; our
-earlier work added one delta vector to a speaker embedding [15]. These
+vectors adjust accent inside recognisers and synthesisers [13, 14]; AccentFlow
+adds one delta vector to a speaker embedding [15]. These
 directions are global; Section 3.3 explains why a global direction cannot be
 separated from the speakers it was estimated on.
 
@@ -124,8 +126,8 @@ cluster index computed from the frames is already accented.
 
 ### 3.2 Decomposition
 
-$$x=\mu_c+u_s+v_{a(s),c}+w_{s,c}+\varepsilon,\qquad
-\sum_c p_c\,v_{a,c}=0,\quad \sum_c p_c\,w_{s,c}=0 \tag{1}$$
+$$\begin{gathered}x=\mu_c+u_s+v_{a(s),c}+w_{s,c}+\varepsilon,\\
+\textstyle\sum_c p_c\,v_{a,c}=0,\quad \sum_c p_c\,w_{s,c}=0\end{gathered} \tag{1}$$
 
 Here $\mu_c$ is the phone, $u_s$ the speaker's offset common to all phones
 (it absorbs any global accent offset), $v_{a,c}$ the way accent $a$ bends
@@ -202,15 +204,22 @@ vocoder. Nothing is trained.
 
 ### 4.1 Data and protocol
 
-L2-ARCTIC [8]: {{e2.source_speakers}} source speakers in the test folds, out
-of 24 speakers with six first languages, four per language, reading the same
-prompts, with forced alignments. Fold $f$ holds out one speaker of every
+L2-ARCTIC [8] gives 24 speakers with six first languages, two men and two
+women per language; four CMU ARCTIC speakers [19] (two men, two women) form
+a seventh group, *native*. All read the same prompts, and all were aligned
+in one run of the Montreal Forced Aligner [20]. The test folds hold
+{{e2.source_speakers}} source speakers. Fold $f$ holds out one speaker of every
 accent from all statistics, maps and retrieval pools; the speakers held out in
 a fold are all of one sex, so that every map is fitted on sets of the same sex
 composition and no accent direction carries a difference between the sexes. Fold 0 was used
 to choose strengths; folds 1–3 are reported. Ten sentences shared by all
-speakers are test utterances and enter no statistic. Edits are made for all
-30 ordered accent pairs, giving {{e2.items}} test items.
+speakers are test utterances and enter no statistic. Edits are made for 42
+ordered pairs in three families, summarised separately: *change* between
+non-native accents (30), *add* from native to non-native (6) and *remove*
+from non-native to native (6), giving {{e2.items}} test items. Section 5.1
+uses the six non-native accents only, because the two corpora were recorded
+in different studios; a CMU ARCTIC speaker of Indian English checks that
+confound.
 
 ### 4.2 Channel
 
@@ -232,7 +241,8 @@ nearest-neighbour retrieval [1]. *PACE-like* is our reimplementation of [5]
 from its description, since its code is not available; <!-- R1: state the gap
 to the published numbers here, plainly, in one sentence -->
 **[TO WRITE after R1: one sentence stating how far our reimplementation is from the published numbers]** Affine and conditional retrieval variants are in the
-table.
+table. On the remove family, $\lambda\in\{-1,-0.5,0,0.5,1,1.5\}$ weakens,
+removes or exaggerates the speaker's own accent.
 
 ### 4.4 Measures
 
@@ -241,12 +251,21 @@ phone profile from frames re-encoded from the vocoded audio, and its cosine
 to the profile of the *held-out speaker of the target accent*, both taken
 relative to the mean over accents. No map has seen that speaker. Scoring
 against the speakers a map was fitted on is circular for retrieval and is
-reported only as a control (Section 5.4).
+reported only as a control (Section 5.4). Because this score lives in the
+space that is edited, the change family is also scored outside it: a phone
+recogniser [21] transcribes the audio, and its confusion profile is compared
+with the manually annotated mispronunciations of the target accent's
+reference speakers. *Position* reads the strength of an edit as the
+coordinate of the edited profile between the source speaker (0) and the
+held-out target speaker (1).
 *Speaker.* Cosine to the original recording with Resemblyzer [16] and with
 ECAPA-TDNN [17].
-*Intelligibility.* Word and character error rate with Whisper [18]; STOI.
-*Uncertainty.* 95% intervals from a bootstrap over source speakers;
-comparisons between systems are paired on items.
+*Intelligibility.* Word and character error rate with Whisper [18]; STOI;
+word error rate of a wav2vec 2.0 recogniser [22] trained only on
+LibriSpeech [23], which is less robust to accent.
+*Uncertainty.* 95% intervals from a bootstrap that resamples both the
+source and the held-out reference speakers; comparisons between systems are
+paired on items.
 *Listening.* Section 5.5.
 
 ## 5. Results
@@ -398,9 +417,12 @@ is {{e2[S1].conditional_shift.d_accent|+.3f}} and
 their sign. If the test was not run, delete this section, remove C6 from the
 abstract and the conclusion, and list the absence under limitations. -->
 
-{{e8.listeners}} listeners rated {{e8.items}} items from the test folds for
-similarity to the target accent, similarity to the source speaker and
-overall quality (protocol in the supplementary material). **[TO WRITE after E8: the three pre-registered contrasts with estimates and intervals, whatever their sign]**
+{{e8.listeners}} native listeners of English heard {{e8.items}} items from
+the test folds. On the remove family they rated accentedness (1--9); on the
+change family they chose which of identity and an edit sounds more like the
+accent of a clip of the held-out target speaker (XAB). Both tasks also
+rated similarity to the source speaker and quality (protocol in the
+supplementary material). **[TO WRITE after E8: the three pre-registered contrasts with estimates and intervals, whatever their sign]**
 
 ## 6. Discussion and limitations
 
@@ -411,10 +433,10 @@ timing and intonation is outside its reach, and a frame-wise map cannot
 change durations. Four speakers per accent bound everything: the placebo
 band and the leave-one-speaker-out range are the honest measures of that,
 and the predicted fall of the error with more speakers remains to be seen on
-a larger corpus. Our accent measure lives in the space that is edited; it
-shows that an edit survives vocoding and agrees with unseen speakers of the
-target accent, not that it is what a listener means by accent, which is the
-reason for Section 5.5. Speaker-verification embeddings are themselves
+a larger corpus. The primary accent measure lives in the space that is edited;
+it shows that an edit survives vocoding and agrees with unseen speakers of
+the target accent. The phone recogniser and Section 5.5 test whether the
+change is also an accent outside that space. Speaker-verification embeddings are themselves
 sensitive to accent [14], so part of any fall in speaker cosine is not a
 change of voice; comparisons with the placebo are unaffected. The baseline
 is our reimplementation. All speech is
@@ -436,13 +458,18 @@ similarity. **[TO WRITE after E8: one sentence, or delete]**
 
 <!-- funding line as in previous papers; omit for review -->
 
-## Use of generative AI
+## Generative AI Use Disclosure
 
 <!-- Interspeech asks authors to disclose the use of generative AI tools.
 State truthfully what was used and for what (for example: drafting text,
 writing analysis code), and that the authors verified all content and take
 responsibility for it. Check the 2027 author instructions for the required
 form. Do not delete this section without doing that. -->
+
+Generative AI tools (Claude, Anthropic) were used to help write the
+analysis code and to draft and edit parts of the text. The authors reviewed
+all code and text and take full responsibility for the content of the
+paper. **[TO CONFIRM by the authors: scope of use, as the 2027 instructions require]**
 
 ## References
 
@@ -467,3 +494,8 @@ records which of them were written from memory. -->
 [16] L. Wan, Q. Wang, A. Papir, I. Lopez Moreno, "Generalized end-to-end loss for speaker verification," ICASSP 2018.
 [17] B. Desplanques, J. Thienpondt, K. Demuynck, "ECAPA-TDNN," Interspeech 2020.
 [18] A. Radford et al., "Robust speech recognition via large-scale weak supervision," ICML 2023.
+[19] J. Kominek, A. W. Black, "The CMU Arctic speech databases," ISCA SSW 2004.
+[20] M. McAuliffe et al., "Montreal Forced Aligner: Trainable text-speech alignment using Kaldi," Interspeech 2017.
+[21] Q. Xu, A. Baevski, M. Auli, "Simple and effective zero-shot cross-lingual phoneme recognition," Interspeech 2022.
+[22] A. Baevski et al., "wav2vec 2.0: A framework for self-supervised learning of speech representations," NeurIPS 2020.
+[23] V. Panayotov et al., "Librispeech: An ASR corpus based on public domain audio books," ICASSP 2015.
