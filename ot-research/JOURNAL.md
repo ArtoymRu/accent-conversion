@@ -6,3 +6,10 @@
 - Inspected root model, inference, configs, empty checkpoints, accent_l2 coursework, ot_accent journal, config, references, maps and tests. No equivalent pooled OT protocol. Kept this study in a sibling directory to avoid conflating two experiments.
 - Read the earlier registry, corpus, real, study, mappings, transport, clp_prepare and recovery records via Git at the revision in config.json. Verified private bucket status and snapshot checksum read-only. The compact export is sufficient. No training, audio download, remote write or unrelated encoder analysis.
 - The baseline ot_accent suite first lacked POT and soundfile in the analysis interpreter. Installed test-only dependencies in scratch. This does not change the research code.
+
+## Numerical gate and pilot
+
+- Original ot_accent suite passed 32 tests after the dependency repair. Its own unbalanced PACE smoke test warned about nonconvergence. This pilot uses a separate balanced solver with explicit residual checks.
+- A synthetic near-disconnected translation stalled at the iteration cap. Added gauge-fixed Newton refinement following the historical implementation, preserving the tolerance and cost. Rechecked exact affine push-forward, rectangular marginals, translation divergence, barycentric consistency and text conditioning. All passed before loading speech.
+- At 52b0c0f verified the private archive, matrix and audio-key order. Reduced run used only prompt indices 0–35 (20 fit, four enrollment, twelve query), fold 0, Arabic to Hindi. All six paths completed. Source-vs-itself W2 showed roundoff at about 4e-8. Return the mathematical zero for identical arrays before the full run. No score-based adjustments.
+- Crossed bootstrap implementation will use one independent exponential weight per speaker, shared across roles, multiplied within each scored dyad and normalized globally, and one multinomial query-prompt draw shared across paths. Recompute both cloud moments per prompt draw. Matched thresholds will be recalculated inside draws. Enrollment, impostor set, gallery and fitted objects remain fixed.

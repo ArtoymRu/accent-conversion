@@ -120,7 +120,7 @@ def score(y, x, target, clf, index, centers, foil):
     us, vs = gaps(my, stats(x, C["ridge"]))
     return q, [
         np.sqrt(m + v),
-        np.sqrt(us + vs),
+        0.0 if np.array_equal(x, y) else np.sqrt(us + vs),
         np.sqrt(m),
         np.sqrt(v),
         np.trace(my[1]) - C["ridge"] * y.shape[1],
