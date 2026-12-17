@@ -82,3 +82,32 @@ def test_common_support_first_crossing():
         assert np.allclose(y, match(z[:, 1:], axis))
         _, _, _, high = crossing(z, axis, 0.9)
         assert np.allclose(high[:, :, -1], [0.225, 0.45])
+
+
+def test_locked_decision_cases():
+    import pandas as pd
+
+    from variance import CORRECTIONS
+    from variance_summary import assess
+
+    def case(gain, lo, hi):
+        rows = []
+        for name in CORRECTIONS:
+            for base in ("Entropic", "Centroid", "Shrinkage"):
+                for axis, col in [
+                    ("primary", "hit"),
+                    ("probability", "target_w2"),
+                    ("primary", "within_l1"),
+                    ("probability", "hit"),
+                ]:
+                    triple = (gain, lo, hi) if col == "hit" else (0, -0.01, 0.01)
+                    rows.append([axis, name, base, col, *triple])
+        return pd.DataFrame(
+            rows,
+            columns=["comparison", "method", "relative_to", "metric", "estimate", "low", "high"],
+        )
+
+    assert assess(case(0.04, 0.02, 0.06), True)[1] == "GO"
+    assert assess(case(0.02, 0.01, 0.029), True)[1] == "NO-GO"
+    assert assess(case(0.02, 0.01, 0.04), True)[1] == "INCONCLUSIVE"
+    assert assess(case(0.04, 0.02, 0.06), False)[1] == "INCONCLUSIVE"
