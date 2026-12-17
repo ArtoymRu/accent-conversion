@@ -52,6 +52,12 @@ PREAMBLE_EXTRA = r"""
 \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
 \DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
 \DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+% \bstctlcite as defined in IEEEtran.cls (the IEEEtran.bst control entry in refs.bib prints repeated author lists)
+\makeatletter
+\def\bstctlcite{\@ifnextchar[{\@bstctlcite}{\@bstctlcite[@auxout]}}
+\def\@bstctlcite[#1]#2{\@bsphack\@for\@citeb:=#2\do{\edef\@citeb{\expandafter\@iden\@citeb}%
+  \if@filesw\immediate\write\csname #1\endcsname{\string\citation{\@citeb}}\fi}\@esphack}
+\makeatother
 \newcommand{\tbd}{\fbox{\scriptsize TBD}}
 \newcommand{\towrite}[1]{\textbf{[#1]}}
 \newcommand{\placeholderbox}[2]{\fbox{\parbox{\dimexpr#1-2\fboxsep-2\fboxrule}{\centering\footnotesize\itshape #2}}}
@@ -114,15 +120,18 @@ def convert(text, review):
 
     # figures: image line followed by an italic caption paragraph
     def figure(m):
-        path, caption = m.group(1), m.group(2)
+        path, wide, caption = m.group(1), bool(m.group(2)), m.group(3)
         pdf = (PAPER / path).with_suffix(".pdf")
         png = PAPER / path
         if pdf.exists() or png.exists():
             body = "\\includegraphics[width=\\linewidth]{" + str(pdf if pdf.exists() else png) + "}"
         else:
             body = "\\placeholderbox{\\linewidth}{Figure to come (" + latex_escape(png.name) + ")}"
-        return float_block("figure", body, re.sub(r"^Figure \d+:\s*", "", caption))
-    text = re.sub(r"^!\[[^\]]*\]\(([^)]+)\)\s*\n\s*\n\*(Figure \d+:.*?)\*\s*$", figure, text, flags=re.M | re.S)
+        if wide:
+            body = body.replace("\\linewidth", "\\textwidth")
+        return float_block("figure", body, re.sub(r"^Figure \d+:\s*", "", caption), wide=wide)
+    text = re.sub(r"^!\[[^\]]*\]\(([^)]+)\)(\{\.wide\})?\s*\n\s*\n\*(Figure \d+:.*?)\*\s*$", figure, text,
+                  flags=re.M | re.S)
 
     # tables: placeholder or table, followed by an italic caption paragraph
     def table(m):
@@ -159,7 +168,7 @@ def document(title, abstract_tex, keywords, body, review):
         "\\title{" + title + "}",
         AUTHORS,
         "\\keywords{" + keywords + "}",
-        "\\begin{document}", "\\maketitle",
+        "\\begin{document}", "\\bstctlcite{IEEEexample:BSTcontrol}", "\\maketitle",
         "\\begin{abstract}", abstract_tex, "\\end{abstract}",
         body,
         "\\bibliographystyle{IEEEtran}", "\\bibliography{refs}",

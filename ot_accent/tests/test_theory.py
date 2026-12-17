@@ -462,3 +462,33 @@ def test_paper_assets_takes_rescored_measures_as_differences_to_identity(tmp_pat
     assert np.isclose(out["conditional shift"]["d_accent_phones"], 0.15)
     assert np.isclose(out["conditional shift"]["d_wer_native"], -0.10)
     assert np.isnan(out["placebo"]["d_accent_phones"])                  # not rescored yet: missing, not zero
+
+
+def test_paper_assets_reads_the_pilot_tables_without_changing_them(tmp_path):
+    from experiments.common import style
+    from experiments.paper_assets import pilot
+    cols = ["probability", "hit", "target_w2", "trace"]
+    rows = []
+    for m, ends in (("Identity", (0.1, 0.4, 2.0, 5.0)), ("Centroid", (0.6, 0.38, 1.9, 5.0)),
+                    ("Gaussian", (0.6, 0.35, 2.2, 6.0)), ("Entropic", (0.9, 0.1, 1.95, 0.7))):
+        for lam in (0.0, 0.5, 1.0):
+            v = [ends[i] if lam == 1.0 or m == "Identity" else (0.1, 0.4, 2.0, 5.0)[i] + lam * 0.0 for i in range(4)]
+            if lam == 0.5 and m != "Identity":
+                v[2] = 1.5                                           # the minimum of the distance curve
+            r = dict(method=m, strength=lam) | dict(zip(cols, v))
+            r |= {f"{c}_{e}": r[c] for c in ("probability", "hit", "target_w2") for e in ("low", "high")}
+            rows.append(r)
+    con = [dict(comparison="endpoint", method=m, relative_to="Identity", metric="target_w2", draws=10,
+                estimate=-0.1, low=-0.3, high=0.1) for m in ("Centroid", "Gaussian", "Entropic")]
+    con.append(dict(comparison="probability", method="Entropic", relative_to="Centroid", metric="hit", draws=10,
+                    estimate=-0.1, low=-0.15, high=-0.05))
+    for name, rs in (("curves.csv", rows), ("contrasts.csv", con)):
+        (tmp_path / name).write_text(",".join(rs[0]) + "\n" + "".join(",".join(str(v) for v in r.values()) + "\n"
+                                                                     for r in rs))
+    (tmp_path / "figures").mkdir()
+    num = {}
+    pilot(num, tmp_path, style(), tables=tmp_path)
+    assert num["pilot.hit.end.entropic"] == 0.1 and num["pilot.trace.identity"] == 5.0
+    assert num["pilot.w2.min.centroid"] == 1.5 and num["pilot.w2.argmin.centroid"] == 0.5
+    assert num["pilot.matched.hit.entropic_vs_centroid.lo"] == -0.15
+    assert (tmp_path / "figures" / "fig_pilot.pdf").exists()

@@ -33,5 +33,11 @@ Arseniy Sheremet (ITMO University), Alexey Karpov (SPC RAS).
   download from the Overleaf template gallery and rebuild;
 - bibliography entries marked `memory` in `refs.bib` must be checked; the
   2027 rules prefer peer-reviewed sources over arXiv where both exist;
-- the four pages of content now end on page 4 with the placeholders; real
-  tables and figures will take more room.
+- content (text, figures, tables) must end on page 4; references and the
+  disclosure may use pages 5–6. With the pilot figure (Figure 2) added on
+  17 Dec the content ends low on page 4 while tables 1–3 and figures 3–4 are
+  still small placeholder boxes: the real ones will need cuts elsewhere;
+- Figure 2 and its paragraph in Section 3.4 come from the exploratory
+  pilot in `ot-research/` (commit cac8e50), read by
+  `experiments/paper_assets.py` (keys `pilot.*`); they are not claims of
+  the journal.

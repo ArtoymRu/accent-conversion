@@ -163,9 +163,9 @@ cannot be decided from the data.
 
 ![Figure 1](figures/fig1_idea.png)
 
-*Figure 1: Schematic, drawn and not measured. Left: frames of two accents,
+*Figure 1: Schematic, drawn and not measured. (a) Frames of two accents,
 three speakers each, four phones; the difference between group means is
-dominated by who the speakers are. Right: after each speaker's centre is
+dominated by who the speakers are. (b) After each speaker's centre is
 removed, what remains is one displacement per phone.*
 
 ### 3.4 One problem, several maps
@@ -190,6 +190,38 @@ So retrieval fetches the accent together with the reference speakers' voices,
 and any evidence measured against those speakers rises with it. A translation
 leaks only through the error of $\hat\Delta_c$, which Proposition 1 bounds
 and a placebo map measures.
+
+<!-- Exploratory pilot, not a claim of JOURNAL.md: ot-research/ (commit cac8e50),
+utterance-mean HuBERT layer 6, 12 PCs per fold, four folds holding out one speaker
+per L1 (sex-matched), 30 directed L1 pairs; intervals from its bootstrap over
+speakers and prompts. Numbers via experiments/paper_assets.py (pilot.*). It
+illustrates Proposition 2 and the evaluation argument; it does not test C1-C8. -->
+
+*A pilot on utterance vectors.* An exploratory study shows both effects
+before any vocoding (Figure 2). HuBERT layer-6 frames of L2-ARCTIC were
+averaged over each utterance and reduced to 12 principal components; maps
+between first-language groups were fitted on 18 speakers and applied to the
+six held out in each of four folds. A probe trained on the fitting speakers
+grows ever more confident of the target accent, up to
+{{pilot.prob.end.entropic|.0%}} for the barycentric map, whereas the
+distance to the held-out target speaker is smallest half-way and at full
+strength is back where it started (change
+{{pilot.w2.end_vs_identity.entropic|+.2f}}
+[{{pilot.w2.end_vs_identity.entropic.lo|+.2f}},
+{{pilot.w2.end_vs_identity.entropic.hi|+.2f}}]). The barycentric map also
+averages the sentence away: the edited utterance retrieves its own sentence
+in {{pilot.hit.end.entropic|.0%}} of cases, against
+{{pilot.hit.identity|.0%}} unedited and {{pilot.hit.end.centroid|.0%}}
+after a translation, and the spread of the edited cloud shrinks from
+{{pilot.trace.identity|.1f}} to {{pilot.trace.end.entropic|.1f}}.
+
+![Figure 2](figures/fig_pilot.png){.wide}
+
+*Figure 2: Pilot on utterance-mean HuBERT vectors, held-out speakers, 30
+group pairs. As the edit strength grows: (a) probability of the target group
+under a probe fitted on the reference speakers; (b) distance $W_2$ to the
+held-out target speaker; (c) retrieval of the same sentence. Dashed: unedited.
+Shading: 95% intervals over speakers and prompts.*
 
 ### 3.5 The editor
 
@@ -279,7 +311,7 @@ labels are shuffled across speakers (up to
 representation do not carry a measurable accent term at this sample size."
 and the paper becomes scenario D of the journal. -->
 
-Figure 2 and Table 2 give the share of each term of (1) in the variance of
+Figure 3 and Table 2 give the share of each term of (1) in the variance of
 frames. At layer 6 the accent-by-phone term carries
 {{e1.L6.accent_x_content.share|.2f}}% of the variance, above the
 {{e1.L6.accent_x_content.placebo_hi|.2f}}% reached when accent labels are
@@ -297,9 +329,9 @@ and from the speaker centre in {{e1.L6.id_global|.2f}} (chance 0.17).
 *Table 2: Share of the variance of frames, in percent, by layer. In
 brackets: the range under shuffled accent labels.*
 
-![Figure 2](figures/fig2_variance.png)
+![Figure 3](figures/fig2_variance.png)
 
-*Figure 2: Left: the two accent terms by layer, with their range when one
+*Figure 3: Left: the two accent terms by layer, with their range when one
 speaker is left out and their placebo band. Right: accent of an unseen
 speaker identified from the phone profile and from the speaker centre.*
 
@@ -332,9 +364,9 @@ resynthesis, test folds. Brackets: 95% intervals over source speakers. Δ
 accent is measured against held-out speakers of the target accent; Δ accent
 (fit) against the speakers the maps were fitted on.*
 
-![Figure 3](figures/fig3_frontier.png)
+![Figure 4](figures/fig3_frontier.png)
 
-*Figure 3: Accent evidence against speaker similarity as strength grows.*
+*Figure 4: Accent evidence against speaker similarity as strength grows.*
 
 <!-- C3. If refuted: "The conditional shift does not raise accent evidence
 above the placebo ({{e2.contrast.conditional_shift__placebo.d_accent|+.3f}},
@@ -369,7 +401,7 @@ in speaker cosine of {{e2.pace_like.d_secs|+.3f}} and
 {{e2.contrast.conditional_shift__pace_like.d_secs|+.3f}}
 [{{e2.contrast.conditional_shift__pace_like.d_secs.lo|+.3f}},
 {{e2.contrast.conditional_shift__pace_like.d_secs.hi|+.3f}}] more speaker
-cosine than the PACE-like system. Figure 3 shows the two as strength varies:
+cosine than the PACE-like system. Figure 4 shows the two as strength varies:
 at the accent level of the PACE-like default
 ({{e2.iso.accent_level|.3f}}), the interpolated speaker-cosine change of the
 conditional shift is {{e2.iso.conditional_shift.d_secs|+.3f}} against

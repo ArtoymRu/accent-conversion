@@ -26,7 +26,7 @@ from experiments.common import read_csv, setup, style
 
 BLUE, ORANGE, AQUA, VIOLET, GREY, INK, MUTED, GRID = \
     "#2a78d6", "#eb6834", "#1baf7a", "#6250d6", "#a3a299", "#262624", "#6b6a63", "#e6e5df"
-SURFACE = "#fcfcfb"
+SURFACE = "#ffffff"           # paper figures sit on a white page
 
 
 def axes(plt, n, size, **kw):
@@ -41,9 +41,19 @@ def axes(plt, n, size, **kw):
     return fig, ax
 
 
+def paper_style(plt):
+    """Typography for figures that go into the two-column paper: serif to match Times,
+    8 pt (the template's minimum for text in figures), TrueType fonts (no Type 3)."""
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["TeX Gyre Termes", "Times New Roman", "Liberation Serif",
+                                                                "DejaVu Serif"],
+                         "mathtext.fontset": "stix", "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
+                         "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 8, "lines.linewidth": 1.4,
+                         "pdf.fonttype": 42, "ps.fonttype": 42, "axes.titlepad": 4})
+
+
 def idea(plt, out):
     """Figure 1, a drawn schematic of the idea (invented coordinates, no data): two accents,
-    three speakers each, four phones, in two dimensions."""
+    three speakers each, four phones, in two dimensions. Drawn at the width of one column."""
     rng = np.random.default_rng(3)
     ang = np.pi / 4 + np.arange(4) * np.pi / 2
     mu = 1.6 * np.c_[np.cos(ang), np.sin(ang)]
@@ -53,37 +63,112 @@ def idea(plt, out):
     pts = {a: mu[None] + u[a][:, None] + a * v[None] + w[a] for a in (0, 1)}      # (speakers, phones, 2)
     col, names = {0: BLUE, 1: ORANGE}, {0: "accent A", 1: "accent B"}
     closed = lambda q: np.r_[q, q[:1]].T
-    fig, (l, r) = axes(plt, 2, (10, 4.4), gridspec_kw={"wspace": 0.06})
+    fig, (l, r) = axes(plt, 2, (3.4, 1.75), gridspec_kw={"wspace": 0.08, "width_ratios": [1.45, 1]})
     for a in (0, 1):
         for s in range(3):
             q = pts[a][s]
-            l.fill(*q.T, facecolor=col[a], alpha=0.1, edgecolor="none")
-            l.plot(*closed(q), color=col[a], lw=1.3)
-            l.scatter(*q.T, s=30, color=col[a], edgecolor=SURFACE, lw=1, zorder=3, label=names[a] if s == 0 else None)
-            l.scatter(*q.mean(0), marker="+", s=80, color=col[a], lw=1.8, zorder=4)
-            r.plot(*closed(q - q.mean(0)), color=col[a], lw=0.8, alpha=0.4)
+            l.fill(*q.T, facecolor=col[a], alpha=0.14, edgecolor="none")
+            l.plot(*closed(q), color=col[a], lw=0.8, alpha=0.9)
+            l.scatter(*q.T, s=7, color=col[a], edgecolor="none", zorder=3, label=names[a] if s == 0 else None)
+            l.scatter(*q.mean(0), marker="+", s=22, color=col[a], lw=1.0, zorder=4)
+            r.fill(*(q - q.mean(0)).T, facecolor=col[a], alpha=0.06, edgecolor="none")
     c0, c1 = pts[0].mean((0, 1)), pts[1].mean((0, 1))
-    l.annotate("", c1, c0, arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.2))
-    l.text(*((c0 + c1) / 2 + [0, 0.45]), "one global delta", color=INK, ha="center", fontsize=9.5,
-           bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.5))
-    l.set_title("As recorded: one shape per speaker", color=INK, fontsize=10.5, loc="left")
-    l.legend(frameon=False, fontsize=9, loc="lower right", labelcolor=INK)
+    l.annotate("", c1, c0, arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.0, mutation_scale=7))
+    l.text(*((c0 + c1) / 2 + [-0.75, 0.2]), "global delta", color=INK, ha="center", va="bottom", fontsize=7.5,
+           rotation=np.degrees(np.arctan2(*(c1 - c0)[::-1])), rotation_mode="anchor")
+    l.set_title("(a) as recorded", color=INK, loc="left")
+    l.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.24), ncol=2, handletextpad=0.1,
+             columnspacing=0.8, labelcolor=INK)
     mean = {a: (pts[a] - pts[a].mean(1, keepdims=True)).mean(0) for a in (0, 1)}
     for a in (0, 1):
-        r.plot(*closed(mean[a]), color=col[a], lw=2.2)
-        r.scatter(*mean[a].T, s=40, color=col[a], edgecolor=SURFACE, lw=1, zorder=3)
+        r.plot(*closed(mean[a]), color=col[a], lw=1.2)
+        r.scatter(*mean[a].T, s=10, color=col[a], edgecolor="none", zorder=3)
     for k in range(4):
-        r.annotate("", mean[1][k], mean[0][k], arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.2, shrinkA=4, shrinkB=4))
-        r.text(*(mean[0][k] + [[0.5, -0.2], [-0.42, 0.34], [-0.42, -0.34], [0.42, -0.34]][k]),
-               ["/t/", "/w/", "/ae/", "/r/"][k], color=MUTED, ha="center", va="center", fontsize=11)
-    r.set_title("Speaker centres removed: one delta per phone", color=INK, fontsize=10.5, loc="left")
+        r.annotate("", mean[1][k], mean[0][k], arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.9, shrinkA=2,
+                                                               shrinkB=2, mutation_scale=6))
+        r.text(*(mean[0][k] + [[0.62, -0.25], [-0.5, 0.42], [-0.5, -0.42], [0.5, -0.42]][k]),
+               ["/t/", "/w/", "/ae/", "/r/"][k], color=MUTED, ha="center", va="center", fontsize=7.5)
+    r.set_title("(b) speaker centres removed", color=INK, loc="left")
     for ax in (l, r):
         ax.set(xticks=[], yticks=[])
         ax.set_aspect("equal", adjustable="datalim")
         ax.grid(False)
-        ax.margins(0.1)
+        ax.margins(0.08)
     for ext in ("pdf", "png"):
-        fig.savefig(out / f"fig1_idea.{ext}", dpi=200, facecolor=SURFACE, bbox_inches="tight")
+        fig.savefig(out / f"fig1_idea.{ext}", dpi=300, facecolor=SURFACE, bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)
+
+
+PILOT = Path(__file__).resolve().parents[2] / "ot-research" / "results" / "tables"
+PILOT_MAPS = {"Centroid": ("translation", BLUE), "Gaussian": ("Gaussian map", AQUA),
+              "Entropic": ("barycentric map", ORANGE)}
+PILOT_BANDS = ("Centroid", "Entropic")          # intervals drawn for the two maps the paper contrasts
+
+
+def pilot(num, out, plt, tables=PILOT):
+    """The exploratory pilot of ot-research/ (utterance-mean HuBERT layer 6, 12 PCs per fold, maps
+    between first-language groups fitted on 18 speakers, scored on the six held out per fold):
+    numbers for Section 3.4 and its figure. Reads that study's result tables; computes nothing new
+    except the minimum of each distance curve."""
+    curves, contrasts = read_csv(tables / "curves.csv"), read_csv(tables / "contrasts.csv")
+    if not curves or not contrasts:
+        raise FileNotFoundError("no pilot tables")
+    by = lambda m: sorted((r for r in curves if r["method"] == m), key=lambda r: r["strength"])
+    ident = by("Identity")[0]
+    num["pilot.prob.identity"], num["pilot.hit.identity"] = ident["probability"], ident["hit"]
+    num["pilot.w2.identity"], num["pilot.trace.identity"] = ident["target_w2"], ident["trace"]
+    for m in PILOT_MAPS:
+        rows, key = by(m), slug(m)
+        end = rows[-1]
+        best = min(rows, key=lambda r: r["target_w2"])
+        num[f"pilot.prob.end.{key}"], num[f"pilot.hit.end.{key}"] = end["probability"], end["hit"]
+        num[f"pilot.w2.end.{key}"], num[f"pilot.trace.end.{key}"] = end["target_w2"], end["trace"]
+        num[f"pilot.w2.min.{key}"], num[f"pilot.w2.argmin.{key}"] = best["target_w2"], best["strength"]
+        for r in contrasts:
+            if (r["comparison"], r["method"], r["relative_to"], r["metric"]) == ("endpoint", m, "Identity", "target_w2"):
+                num[f"pilot.w2.end_vs_identity.{key}"] = r["estimate"]
+                num[f"pilot.w2.end_vs_identity.{key}.lo"], num[f"pilot.w2.end_vs_identity.{key}.hi"] = r["low"], r["high"]
+    for r in contrasts:
+        if (r["comparison"], r["method"], r["relative_to"], r["metric"]) == ("probability", "Entropic", "Centroid", "hit"):
+            num["pilot.matched.hit.entropic_vs_centroid"] = r["estimate"]
+            num["pilot.matched.hit.entropic_vs_centroid.lo"] = r["low"]
+            num["pilot.matched.hit.entropic_vs_centroid.hi"] = r["high"]
+        if (r["comparison"], r["method"], r["relative_to"], r["metric"]) == ("probability", "Centroid", "absolute",
+                                                                              "probability"):
+            num["pilot.matched.probability"] = r["estimate"]
+
+    panels = [("probability", "(a) probe: target group", "probability", 100, "%"),
+              ("target_w2", "(b) distance to held-out target", "$W_2$", 1, ""),
+              ("hit", "(c) same-sentence retrieval", "top-1", 100, "%")]
+    fig, axs = axes(plt, 3, (7.0, 1.75), gridspec_kw={"wspace": 0.32})
+    for ax, (col_, title, ylab, scale, unit) in zip(axs, panels):
+        ax.axhline(ident[col_] * scale, color=GREY, lw=0.9, ls=(0, (3, 2)), zorder=1)
+        for m, (label, color) in PILOT_MAPS.items():
+            rows = by(m)
+            x = [r["strength"] for r in rows]
+            y = np.array([r[col_] for r in rows]) * scale
+            ax.plot(x, y, color=color, label=label, zorder=3, lw=1.0 if m not in PILOT_BANDS else 1.5)
+            if f"{col_}_low" in rows[0] and m in PILOT_BANDS:
+                ax.fill_between(x, [r[f"{col_}_low"] * scale for r in rows], [r[f"{col_}_high"] * scale for r in rows],
+                                color=color, alpha=0.13, lw=0, zorder=2)
+            if col_ == "target_w2":
+                best = min(rows, key=lambda r: r["target_w2"])
+                ax.scatter([best["strength"]], [best["target_w2"]], s=14, color=color, edgecolor=SURFACE, lw=0.6,
+                           zorder=4)
+        ax.set_title(title, color=INK, loc="left")
+        ax.set_xlabel("edit strength $\\lambda$", color=MUTED)
+        ax.set_ylabel(ylab + (f" ({unit})" if unit else ""), color=MUTED)
+        ax.set_xlim(0, 1)
+        ax.set_xticks([0, 0.5, 1])
+        ax.grid(axis="x", visible=False)
+    axs[0].text(0.98, ident["probability"] * 100 + 3, "unedited", color=MUTED, ha="right", fontsize=7)
+    handles, labels = axs[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 1.1), ncol=3, frameon=False,
+               labelcolor=INK, handlelength=1.6)
+    for ext in ("pdf", "png"):
+        fig.savefig(out / "figures" / f"fig_pilot.{ext}", dpi=300, facecolor=SURFACE, bbox_inches="tight",
+                    pad_inches=0.02)
+    plt.close(fig)
 
 
 MAIN_SYSTEMS = ["placebo", "placebo, matched", "global shift", "conditional shift", "conditional + global shift", "global affine",
@@ -327,6 +412,7 @@ def a10(cfg, num):
 def main():
     cfg = setup(__doc__)
     plt = style()
+    paper_style(plt)
     out = cfg.results / "paper" if cfg.synthetic else Path("paper")
     for sub in ("tables", "figures"):
         (out / sub).mkdir(parents=True, exist_ok=True)
@@ -341,6 +427,13 @@ def main():
             part()
         except FileNotFoundError as e:
             skipped.append(f"{name} ({e})")
+    if cfg.synthetic:
+        skipped.append("pilot (not with --synthetic)")
+    else:
+        try:
+            pilot(num, out, plt)
+        except FileNotFoundError as e:
+            skipped.append(f"pilot ({e})")
     clean = {k: (None if isinstance(v, float) and np.isnan(v) else v.item() if hasattr(v, "item") else v)
              for k, v in sorted(num.items())}
     header = "# Generated by experiments/paper_assets.py from results/. Do not edit by hand.\n"
