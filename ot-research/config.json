@@ -1,0 +1,16 @@
+{
+  "prior_commit": "4f538fbbc490f383e02a2e559aae830d3c45b893",
+  "dataset": "chikingsley/l2-arctic-manual-v5.0-16k@b7261545bc4e4a02910e9c85c659eb866e00db7a",
+  "encoder": "facebook/hubert-base-ls960@dba3bb02fda4248b6e082697eee756de8fe8aa8a",
+  "weights_sha256": "062249fffb353eab67547a2fbc129f7c31a2f459faf641b19e8fb007cc5c48ad",
+  "layer": 6,
+  "metadata_sha256": "0080cce0beaade44571698a577ab7928160c1e4db5306e43a42250f399b734f0",
+  "snapshot_sha256": "b7074b8f1b3659663ce2d87248fffc3469a2190b62ece8e86bf8d29bd4364dcb",
+  "panel_sha256": "1f5b2a413c766d00edc2041ef2246e173e324172834eb8a30a89a9e58cf0b9f4",
+  "matrix_sha256": "707f132c64a0d8a98a8e7d9ce8c4c5be1a32a7ef8e8b08776a3b79128411dd35",
+  "fit": 48, "enrol": 7, "test": 32,
+  "dimensions": 12, "ridge": 0.1, "epsilon": 0.25, "beta": [0.25, 1.0],
+  "ridge_check": [0.01, 0.5], "epsilon_check": [0.125, 0.5],
+  "seed": 1712, "draws": 1000, "example": ["Arabic", "Hindi"],
+  "lambdas": [0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1]
+}
