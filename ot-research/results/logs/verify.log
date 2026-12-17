@@ -1,0 +1,23 @@
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning in 1.13s
+1 10.8 47 Optimal transport for continuous accent conversion
+2 10.8 111 What the latent space contains
+3 10.8 143 Where the distributions differ
+4 10.8 150 How the maps move a sentence
+5 10.8 111 Continuous control and loss of spread
+6 10.8 88 Confidence keeps rising as distances turn
+7 10.8 120 Preservation depends on the reference
+8 10.8 154 Conditioning improves the fit to known text
+9 10.8 198 Evidence boundaries and reproducibility
+Trial means, folds, geometry and paths verified 253440 scores
+Solver audits, couplings and summary curves verified
+Checked local links, eight vector PDFs, eight PNGs and nine report pages

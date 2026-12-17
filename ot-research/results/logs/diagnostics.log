@@ -1,0 +1,30 @@
+1103d320a252cff1bf6f09ad19114e23b7fd8332
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning in 1.39s
+
+real	0m1.677s
+user	0m1.419s
+sys	0m0.256s
+Verified matrix 707f132c64a0d8a98a8e7d9ce8c4c5be1a32a7ef8e8b08776a3b79128411dd35 (2088, 768) and all audio keys
+Observed, shuffled mean, shuffled tail [4.90472078 1.43088487] [2.67139766 2.18840669] [0.002 1.   ]
+           accuracy  probability       hit
+method
+Centroid   0.585938     0.641997  0.690625
+Entropic   0.585938     0.720438  0.528125
+Gaussian   0.585938     0.622371  0.674479
+Identity   0.585938     0.099869  0.687240
+Text 0.25  0.585938     0.721465  0.524479
+Text 1     0.585938     0.725125  0.511979
+
+real	0m6.707s
+user	0m6.475s
+sys	0m0.214s

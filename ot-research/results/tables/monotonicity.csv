@@ -1,0 +1,37 @@
+method,metric,monotone_paths,macro_reversals,signed_endpoint_improvements,best_grid_strength
+Identity,probability,120,0,0,0
+Identity,target_w2,120,0,0,0
+Identity,source_w2,120,0,0,0
+Identity,hit,120,0,0,0
+Identity,verification,120,0,0,0
+Identity,displacement,120,0,0,0
+Centroid,probability,112,0,118,1
+Centroid,target_w2,12,5,70,0.5
+Centroid,source_w2,120,0,120,1
+Centroid,hit,8,4,58,1
+Centroid,verification,95,0,112,1
+Centroid,displacement,120,0,120,1
+Gaussian,probability,112,0,120,1
+Gaussian,target_w2,6,6,49,0.4
+Gaussian,source_w2,120,0,120,1
+Gaussian,hit,9,3,71,1
+Gaussian,verification,95,0,112,1
+Gaussian,displacement,120,0,120,1
+Entropic,probability,117,0,120,1
+Entropic,target_w2,2,5,66,0.5
+Entropic,source_w2,120,0,120,1
+Entropic,hit,50,0,120,1
+Entropic,verification,80,0,107,1
+Entropic,displacement,120,0,120,1
+Text 0.25,probability,117,0,120,1
+Text 0.25,target_w2,2,5,65,0.5
+Text 0.25,source_w2,120,0,120,1
+Text 0.25,hit,51,0,120,1
+Text 0.25,verification,82,0,107,1
+Text 0.25,displacement,120,0,120,1
+Text 1,probability,117,0,120,1
+Text 1,target_w2,2,5,65,0.5
+Text 1,source_w2,120,0,120,1
+Text 1,hit,51,0,120,1
+Text 1,verification,81,0,108,1
+Text 1,displacement,120,0,120,1

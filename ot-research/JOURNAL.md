@@ -18,3 +18,10 @@
 
 - Ran the locked sweep at 804d27a, then crossed resampling at cf1e22a. All paths and all draws completed. The same calculation from trial tables and from full-precision vectors agreed at the original sample. The macro target classifier and W2 trajectories diverged. The matched verification comparison also changed sign with impostor choice.
 - After seeing the main tables, added two diagnostics, separate from all planned estimands. First, lift each frozen edit back into the original 768 dimensions, leaving orthogonal residuals untouched. Fit a separate full-feature logistic classifier on the same training rows and check Euclidean retrieval with the same held-out gallery. Second, benchmark the apparent covariance difference against 499 random speaker regroupings within each training speaker slot, preserving sex, size and text balance. Compare fold-averaged squared terms. Neither check changes a map or selects a setting.
+
+## Delivery
+
+- The four primary stages completed on CPU using a compact verified archive. The cached sweep took 21.66 s, uncertainty computation 48.49 s and exploratory checks 6.71 s. These wall times exclude development, environment setup and presentation. Cache reuse made further model downloads and prolonged compute unnecessary.
+- The upstream ot-paper branch advanced to 06a26b7 while the study ran. Integrated that independent paper update without changing its files, preserving the exact source commits referenced by the logs. Study changes relative to that tip are confined to ot-research.
+- Reviewed all eight individual PDF renderings and the illustrated report pages. The first artifact check caught pending links to the guide and registry during assembly. Completed them before final verification. Numerical source tables are generated. The Markdown report is an interpretation of those measurements.
+- The image-object audit found that Matplotlib rasterized the continuous color scale in Figure 8. Disabled rasterization of the scale, regenerated the figure set and report and retained the vector-only assertion.

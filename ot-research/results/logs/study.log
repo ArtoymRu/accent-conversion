@@ -1,0 +1,28 @@
+804d27a3e63b4680a0c6088a82354d12fccbd023
+Thu Dec 17 12:57:19 UTC 2026
+...                                                                      [100%]
+=============================== warnings summary ===============================
+../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 1 warning in 0.61s
+SHA256SUMS b7074b8f1b3659663ce2d87248fffc3469a2190b62ece8e86bf8d29bd4364dcb
+state6.npz 1f5b2a413c766d00edc2041ef2246e173e324172834eb8a30a89a9e58cf0b9f4
+Verified matrix 707f132c64a0d8a98a8e7d9ce8c4c5be1a32a7ef8e8b08776a3b79128411dd35 (2088, 768) and all audio keys
+Verified matrix 707f132c64a0d8a98a8e7d9ce8c4c5be1a32a7ef8e8b08776a3b79128411dd35 (2088, 768) and all audio keys
+Finished fold 0
+Finished fold 1
+Finished fold 2
+Finished fold 3
+L1 accuracy 0.4765625 conditional shuffled-label tail 0.0001
+Paths 720 observations 253440
+
+real	0m21.660s
+user	0m21.117s
+sys	0m0.493s
+Thu Dec 17 12:57:43 UTC 2026

@@ -1,0 +1,12 @@
+id,status,stage,source,design,output,log
+OT-00,verified,inventory,52b0c0f,private panel and Git input checks,config.json,results/logs/study.log
+OT-SYN,passed,numerics,52b0c0f,translation and noncommuting covariance and rectangular coupling,test_study.py,results/logs/study.log
+OT-PILOT,passed,plumbing,52b0c0f,fold 0 Arabic to Hindi using fit prompts only,private,JOURNAL.md
+OT-01,complete,geometry,804d27a,4 folds with common training PCA per fold,results/tables/geometry.csv,results/logs/study.log
+OT-02,complete,maps,804d27a,6 methods and 4 endpoint sensitivity settings,results/tables/solvers.csv,results/logs/study.log
+OT-03,complete,interpolation,804d27a,120 directed speaker pairs and 11 strengths,results/tables/trials.csv.gz,results/logs/study.log
+OT-04A,complete,paired bootstrap,cf1e22a,1000 shared speaker and prompt draws,results/tables/draw_index.csv,results/logs/bootstrap.log
+OT-04B,complete,matched comparison,1103d32,first joint half gain per alignment and draw,results/tables/contrasts.csv,results/logs/diagnostics.log
+OT-X1,exploratory,full feature space,1103d32,unchanged orthogonal residual,results/tables/lifted.csv.gz,results/logs/diagnostics.log
+OT-X2,exploratory,regrouping,1103d32,499 within-slot speaker permutations,results/tables/regrouping.csv,results/logs/diagnostics.log
+OT-AUDIO,unavailable,optional synthesis,0ec4663,no compatible conditioning and decoder,none,LITERATURE_REVIEW.md
