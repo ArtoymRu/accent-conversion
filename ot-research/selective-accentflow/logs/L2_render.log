@@ -1,0 +1,20 @@
+/workspace/accentflow-venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Removing weight norm...
+[HiFiGAN] Generator loaded with 16,523,393 parameters.
+Hindi Spanish ['TNI', 'ASI', 'RRBI', 'MBMPS', 'EBVS', 'ERMS']
+supported 37 selected T ER W R IH AE D UW B AA EY UH AO
+Chinese Spanish ['LXC', 'BWC', 'TXHC', 'MBMPS', 'EBVS', 'ERMS']
+supported 37 selected TH B P EH AE CH AA G T Y AY M R
+Spanish Hindi ['MBMPS', 'EBVS', 'ERMS', 'TNI', 'ASI', 'RRBI']
+supported 37 selected T ER W R IH AE D UW B AA EY UH AO
+SVBI_arctic_a0095 Spanish 17 unique 55.88669873699837
+SVBI_arctic_a0096 Spanish 34 unique 96.19331032400078
+SVBI_arctic_a0097 Spanish 51 unique 157.85868661899804
+NCC_arctic_a0095 Spanish 68 unique 212.35072636699988
+NCC_arctic_a0096 Spanish 85 unique 277.43234789599956
+NCC_arctic_a0097 Spanish 102 unique 351.2211540110002
+NJS_arctic_a0095 Hindi 119 unique 396.2350082519988
+NJS_arctic_a0096 Hindi 136 unique 433.22154121399944
+NJS_arctic_a0097 Hindi 153 unique 486.3777969639996
+L2 153 conditions 153 unique files

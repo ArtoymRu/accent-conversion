@@ -1,0 +1,9 @@
+key,words,ref,original,identity,raw_errors,identity_errors,same_clip_cos,local_rms,ratio
+EBVS_arctic_a0063,9,yes it was a man who asked a stranger,yes it was a man who asked a stranger,yes it was a man who asked a stranger,0,0,0.9098581117230824,0.06141113,6.141113e+08
+EBVS_arctic_a0064,9,the 4th and 5th days passed without any developments,the 4th and 5th day is passed without any developments,the 4th and 5th day is passed without any developments,2,2,0.9135154117987205,0.039145302,3.9145302e+08
+EBVS_arctic_a0065,11,they closed now until his fingers were like cords of steel,they close now until his fingers were like coarse of steel,they close now until his fingers were like coarse of steel,2,2,0.9122315283394111,0.035516135,3.5516134e+08
+EBVS_arctic_a0067,7,surely i will excuse you she cried,surely i will excuse you she cried,sadly i will excuse you she cried,0,1,0.8843723299801539,0.0501916,5.01916e+08
+MBMPS_arctic_a0063,9,yes it was a man who asked a stranger,yes it was a man who was a stranger,yes it was a man who was a stranger,1,1,0.9393432998630501,0.007361381,7.361381e+07
+MBMPS_arctic_a0064,9,the 4th and 5th days passed without any developments,the 4th and 5th days passed without any developments,the 4th and 5th days passed without any developments,0,0,0.9281207006619169,0.09701989,9.7019885e+08
+MBMPS_arctic_a0065,11,they closed now until his fingers were like cords of steel,they closed now until his fingers were like cords of steel,they closed now until his fingers were like cords of steel,0,0,0.9357708835884531,0.018450303,1.8450302e+08
+MBMPS_arctic_a0067,7,surely i will excuse you she cried,shortly i will excuse you she cried,shortly i will excuse you she cried,1,1,0.9032155361672451,0.045736708,4.5736707e+08

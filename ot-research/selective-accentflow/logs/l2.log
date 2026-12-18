@@ -1,0 +1,11 @@
+Common prompts >=2 seconds 78
+Exclude whole prompt ['arctic_a0006', 'arctic_a0007', 'arctic_a0019', 'arctic_a0032', 'arctic_a0051']
+Selected 275 supported 37 diagnostics ['AH', 'IH', 'T', 'N']
+unknown Counter({'': 320})
+word_char_error [0.    0.    0.    0.075]
+phone_error [0.         0.         0.04761905 0.17142857]
+median_mid_ms [  0.           0.           0.         306.43592832]
+duration_error [0.00e+00 1.50e-05 5.75e-05 6.50e-05]
+Matched midpoints within 40 ms 0.9841448622422457
+fit supported speech frames 32180 of 32180
+test supported speech frames 1746 of 1760

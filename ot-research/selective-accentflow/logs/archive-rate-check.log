@@ -1,0 +1,38 @@
+Metadata 979afd5a7b0b53fa5d8e8a9b8587a1fbc2de8567d4c6b6c7fbaead28d55cf33b
+2 [(0, 23, ['english32', 'english33']), (1, 27, ['english6', 'english60']), (2, 5, ['english95', 'english96']), (3, 35, ['french10', 'french11']), (4, 8, ['french43', 'french44'])]
+Reading 2 0 23
+5 [(0, 0, []), (1, 19, ['russian1', 'russian10']), (2, 12, ['russian27', 'russian28']), (3, 18, ['spanish1', 'spanish10']), (4, 21, ['spanish27', 'spanish28'])]
+Reading 5 1 19
+1 [(0, 0, []), (1, 2, ['english1', 'english10']), (2, 20, ['english100', 'english102']), (3, 27, ['english137', 'english138']), (4, 16, ['english173', 'english175'])]
+Reading 1 1 2
+Reading 1 2 20
+Reading 2 1 27
+Reading 5 2 12
+6 [(0, 31, ['spanish46', 'spanish47']), (1, 0, []), (2, 0, []), (3, 0, []), (4, 0, [])]
+Reading 6 0 31
+Reading 5 3 18
+Traceback (most recent call last):
+  File "/workspace/accent-conversion/ot-research/selective-accentflow/archive.py", line 79, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/workspace/accent-conversion/ot-research/selective-accentflow/archive.py", line 73, in main
+    rows=sum(pool.map(get,[1,2,5,6]),[])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/accent-conversion/ot-research/selective-accentflow/archive.py", line 60, in get
+    assert sr==44100 and np.isfinite(x).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

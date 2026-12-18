@@ -1,0 +1,12 @@
+Hindi Spanish ['TNI', 'ASI', 'RRBI', 'MBMPS', 'EBVS', 'ERMS']
+supported 37 selected T ER W R IH AE D UW B AA EY UH AO
+Chinese Spanish ['LXC', 'BWC', 'TXHC', 'MBMPS', 'EBVS', 'ERMS']
+supported 37 selected TH B P EH AE CH AA G T Y AY M R
+Spanish Hindi ['MBMPS', 'EBVS', 'ERMS', 'TNI', 'ASI', 'RRBI']
+supported 37 selected T ER W R IH AE D UW B AA EY UH AO
+Hindi Spanish selected 1 n 11 positive 11 mean 0.3000415454378213
+Hindi Spanish selected 0 n 19 positive 17 mean 0.17418113955424394
+Chinese Spanish selected 1 n 9 positive 6 mean 0.03795457404407218
+Chinese Spanish selected 0 n 21 positive 15 mean 0.08535357873623683
+Spanish Hindi selected 1 n 11 positive 11 mean 0.3000415454378213
+Spanish Hindi selected 0 n 19 positive 17 mean 0.17418113955424394

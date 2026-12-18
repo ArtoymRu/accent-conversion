@@ -1,0 +1,36 @@
+Metadata 979afd5a7b0b53fa5d8e8a9b8587a1fbc2de8567d4c6b6c7fbaead28d55cf33b
+1 [(0, 0, []), (1, 2, ['english1', 'english10']), (2, 20, ['english100', 'english102']), (3, 27, ['english137', 'english138']), (4, 16, ['english173', 'english175'])]
+Reading 1 2 20
+25 [(0, 0, []), (1, 19, ['russian1', 'russian10']), (2, 12, ['russian27', 'russian28']), (3, 18, ['spanish1', 'spanish10']), (4, 21, ['spanish27', 'spanish28'])]
+ [(0, 23, ['english32', 'english33']), (1, 27, ['english6', 'english60']), (2, 5, ['english95', 'english96']), (3, 35, ['french10', 'french11']), (4, 8, ['french43', 'french44'])]
+Reading 2 1 27
+Reading 5 3 18
+Alternate native rate english133 22050
+Reading 1 3 27
+Alternate native rate english75 48000
+Alternate native rate english9 22050
+Reading 2 2 5
+Alternate native rate spanish23 48000
+Reading 5 4 21
+Alternate native rate english143 48000
+Alternate native rate english147 22050
+Alternate native rate english161 48000
+Alternate native rate english162 48000
+Alternate native rate english163 48000
+Reading 1 4 16
+Alternate native rate spanish4 22050
+Reading 2 3 35
+6 [(0, 31, ['spanish46', 'spanish47']), (1, 0, []), (2, 0, []), (3, 0, []), (4, 0, [])]
+Reading 6 0 31
+Alternate native rate french22 22050
+Alternate native rate french23 22050
+Alternate native rate french26 48000
+Reading 2 4 8
+Alternate native rate spanish65 48000
+Alternate native rate spanish95 22050
+Alternate native rate french43 48000
+Alternate native rate french44 32000
+english metadata 579 matched 120
+spanish metadata 162 matched 70
+french metadata 63 matched 43
+russian metadata 48 matched 31

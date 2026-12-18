@@ -1,0 +1,6 @@
+Groups ['Chinese', 'Hindi', 'Spanish']
+Train ['ASI', 'BWC', 'EBVS', 'ERMS', 'LXC', 'MBMPS', 'RRBI', 'TNI', 'TXHC'] held ['NCC', 'NJS', 'SVBI']
+Total 267 RMS 0.044628385 0.22888014 maximum clipped 0.0
+Hindi Spanish SVBI 37 supported 485 of 489
+Chinese Spanish NCC 37 supported 673 of 678
+Spanish Hindi NJS 37 supported 588 of 593
