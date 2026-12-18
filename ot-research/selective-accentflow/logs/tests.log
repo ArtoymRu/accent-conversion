@@ -1,0 +1,11 @@
+test_grid (test_run.Archive.test_grid) ... ok
+test_split (test_run.Archive.test_split) ... ok
+test_totals (test_run.Archive.test_totals) ... ok
+test_contrasts (test_run.Methods.test_contrasts) ... ok
+test_decision (test_run.Methods.test_decision) ... ok
+test_selective_scale (test_run.Methods.test_selective_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.160s
+
+OK
