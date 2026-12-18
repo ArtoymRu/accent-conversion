@@ -1,0 +1,7 @@
+/workspace/accentflow-venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+WavLM-Large loaded with 315,453,120 parameters.
+SAA 0 english6_calibrate
+SAA 20 russian9_calibrate
+SAA 40 spanish13_enroll
+SAA 48 cached 0

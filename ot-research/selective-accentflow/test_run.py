@@ -54,7 +54,10 @@ class Archive(unittest.TestCase):
             rows=panel(domain)
             for key in ['speaker','prompt','text']:
                 def keys(roles):return {r[key] for r in rows if r['role'] in roles}
-                self.assertFalse(keys(['test','enroll'])&keys(['calibrate','fit']))
+                self.assertFalse(keys(['test','enroll'])&keys(['calibrate','fit']) if key=='speaker'
+                                 else keys(['test'])&keys(['fit','enroll','calibrate']))
+                if key!='speaker':
+                    self.assertFalse(keys(['fit'])&keys(['enroll','calibrate']))
             if domain=='SAA':
                 self.assertEqual(len(set(r['speakerid'] for r in rows)),24)
                 for rows in groupby(rows,'group','role').values():

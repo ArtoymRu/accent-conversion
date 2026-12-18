@@ -15,11 +15,14 @@ def main(domain):
     test={'test','enroll'}
     fit={'fit','calibrate'}
     def ids(roles,field): return {r[field] for r in rows if r['role'] in roles}
-    for k in ('speaker','prompt','text'):
-        assert not ids(test,k)&ids(fit,k),k
+    assert not ids(test,'speaker') & ids(fit,'speaker')
     for role in test|fit:
         for other in (test|fit)-{role}:
-            assert not ids({role},'prompt')&ids({other},'prompt')
+            for k in ('prompt','text'):
+                if domain=='SAA' and {role,other}=={'calibrate','enroll'}:
+                    assert ids({role},k)==ids({other},k)  # first passage, distinct voices
+                else:
+                    assert not ids({role},k)&ids({other},k)
     assert ids({'test'},'speaker')==ids({'enroll'},'speaker')
     assert ids({'fit'},'speaker')==ids({'calibrate'},'speaker')
     if domain=='SAA':

@@ -1,0 +1,9 @@
+Groups ['English', 'French', 'Russian', 'Spanish']
+Train ['english1', 'english5', 'english6', 'english9', 'french3', 'french6', 'french7', 'french8', 'russian1', 'russian2', 'russian3', 'russian9', 'spanish1', 'spanish2', 'spanish5', 'spanish7'] held ['english10', 'english7', 'french12', 'french9', 'russian11', 'russian5', 'spanish13', 'spanish6']
+Total 48 RMS 0.048701134 0.16013661 maximum clipped 0.0
+English Spanish english10 33 supported 286 of 290
+English Spanish english7 33 supported 282 of 286
+English Russian english10 33 supported 286 of 290
+English Russian english7 33 supported 282 of 286
+English French english10 33 supported 286 of 290
+English French english7 33 supported 282 of 286
