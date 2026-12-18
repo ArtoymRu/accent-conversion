@@ -69,7 +69,7 @@ def extract(pilot):
 
 def gate():
     import torch
-    from evaluate import Recognizer, Encoder as ECAPA
+    from evaluators import Recognizer, Encoder as ECAPA
     asr=Recognizer()
     encoder=ECAPA("speaker")
     rows=[]
