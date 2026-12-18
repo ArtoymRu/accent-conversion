@@ -1,0 +1,9 @@
+key,words,ref,original,identity,raw_errors,identity_errors,same_clip_cos,local_rms,ratio
+ASI_arctic_a0063,9,yes it was a man who asked a stranger,yes it was a man who asked the stranger,yes it was a man who asked a stranger,1,0,0.8831108878086895,0.05984487,5.984487e+08
+ASI_arctic_a0064,9,the 4th and 5th days passed without any developments,the 4th and 5th days passed without any developments,the 4th and 5th days passed without any developments,0,0,0.8554952866688521,0.0076530697,7.6530696e+07
+ASI_arctic_a0065,11,they closed now until his fingers were like cords of steel,they closed now until his fingers were like cords of steel,they closed now until his fingers were like cords of steel,0,0,0.8984222793561953,0.050751172,5.075117e+08
+ASI_arctic_a0067,7,surely i will excuse you she cried,surely i will excuse you she cried,surely i will excuse you she cried,0,0,0.9183280582358633,0.024856893,2.4856893e+08
+BWC_arctic_a0063,9,yes it was a man who asked a stranger,yes it was a man who asked a stranger,yes it was a man who asked a stranger,0,0,0.9172455682701249,0.065359905,6.5359904e+08
+BWC_arctic_a0064,9,the 4th and 5th days passed without any developments,of 4.50 days passed without any derailments,the 450 days passed without any developments,5,3,0.9339872510281964,0.05945883,5.945883e+08
+BWC_arctic_a0065,11,they closed now until his fingers were like cords of steel,stay close now until his fingers were little quart of steel,stay close now until his fingers were little quart of steel,4,4,0.9165569195153427,0.10298712,1.02987117e+09
+BWC_arctic_a0067,7,surely i will excuse you she cried,surely i will excuse you she cried,surely i will excuse you she cried,0,0,0.9357492202641655,0.09897312,9.8973114e+08
