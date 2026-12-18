@@ -1,0 +1,26 @@
+/workspace/accentflow-venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Removing weight norm...
+[HiFiGAN] Generator loaded with 16,523,393 parameters.
+{'source': 'Hindi', 'target': 'Chinese', 'speaker': 'SVBI', 'method': 'identity', 'strength': 0} elapsed 36.21713738900007
+{'source': 'Hindi', 'target': 'Chinese', 'speaker': 'SVBI', 'method': 'global_centroid', 'strength': 0.5} elapsed 46.290028807
+{'source': 'Hindi', 'target': 'Chinese', 'speaker': 'SVBI', 'method': 'global_centroid', 'strength': 1.0} elapsed 56.076377962999686
+{'source': 'Hindi', 'target': 'Chinese', 'speaker': 'SVBI', 'method': 'global_ot', 'strength': 0.5} elapsed 67.39074821299982
+{'source': 'Hindi', 'target': 'Chinese', 'speaker': 'SVBI', 'method': 'global_ot', 'strength': 1.0} elapsed 74.71862737099991
+{'source': 'Hindi', 'target': 'Chinese', 'speaker': 'SVBI', 'method': 'phone_centroid', 'strength': 0.5} elapsed 82.0952887819999
+{'source': 'Hindi', 'target': 'Chinese', 'speaker': 'SVBI', 'method': 'phone_centroid', 'strength': 1.0} elapsed 91.87896589000002
+{'source': 'Hindi', 'target': 'Chinese', 'speaker': 'SVBI', 'method': 'phone_ot', 'strength': 0.5} elapsed 101.75264292800011
+{'source': 'Hindi', 'target': 'Chinese', 'speaker': 'SVBI', 'method': 'phone_ot', 'strength': 1.0} elapsed 112.93356804299992
+{'source': 'Hindi', 'target': 'Chinese', 'speaker': 'SVBI', 'method': 'phone_shrink', 'strength': 0.5} elapsed 122.10366326199983
+{'source': 'Hindi', 'target': 'Chinese', 'speaker': 'SVBI', 'method': 'phone_shrink', 'strength': 1.0} elapsed 131.35449602800009
+{'source': 'Chinese', 'target': 'Hindi', 'speaker': 'NCC', 'method': 'identity', 'strength': 0} elapsed 169.6348385809997
+{'source': 'Chinese', 'target': 'Hindi', 'speaker': 'NCC', 'method': 'global_centroid', 'strength': 0.5} elapsed 180.44148555699985
+{'source': 'Chinese', 'target': 'Hindi', 'speaker': 'NCC', 'method': 'global_centroid', 'strength': 1.0} elapsed 194.80408795599988
+{'source': 'Chinese', 'target': 'Hindi', 'speaker': 'NCC', 'method': 'global_ot', 'strength': 0.5} elapsed 209.75400870699968
+{'source': 'Chinese', 'target': 'Hindi', 'speaker': 'NCC', 'method': 'global_ot', 'strength': 1.0} elapsed 221.4566452670001
+{'source': 'Chinese', 'target': 'Hindi', 'speaker': 'NCC', 'method': 'phone_centroid', 'strength': 0.5} elapsed 233.25267283899984
+{'source': 'Chinese', 'target': 'Hindi', 'speaker': 'NCC', 'method': 'phone_centroid', 'strength': 1.0} elapsed 244.26456951799992
+{'source': 'Chinese', 'target': 'Hindi', 'speaker': 'NCC', 'method': 'phone_ot', 'strength': 0.5} elapsed 255.2149912519999
+{'source': 'Chinese', 'target': 'Hindi', 'speaker': 'NCC', 'method': 'phone_ot', 'strength': 1.0} elapsed 265.96304961299984
+{'source': 'Chinese', 'target': 'Hindi', 'speaker': 'NCC', 'method': 'phone_shrink', 'strength': 0.5} elapsed 276.1686243459999
+{'source': 'Chinese', 'target': 'Hindi', 'speaker': 'NCC', 'method': 'phone_shrink', 'strength': 1.0} elapsed 286.79842179599973
