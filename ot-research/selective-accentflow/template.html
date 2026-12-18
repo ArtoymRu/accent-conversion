@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AccentFlow 2.0 · Listening room</title>
+<style>
+:root{--ink:#142e32;--green:#00695e;--paper:#f6f5ef;--soft:#5b6d6d;--edge:#d6dcd6;--mint:#d5f0e1;--orange:#974527;--peach:#ffe4cf;--mono:ui-monospace,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.47 system-ui,-apple-system,sans-serif}button,select,input,textarea,a{font:inherit;color:inherit;accent-color:var(--green)}button,select,a{touch-action:manipulation}button,select,textarea,.btn{border:1px solid var(--edge);border-radius:9px;background:#fff;padding:8px 13px;font-size:14px;font-weight:560;cursor:pointer}
+button:hover,select:hover,.btn:hover{border-color:var(--green);box-shadow:0 1px 4px #14302f10}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #2da88e;outline-offset:3px}
+a{color:var(--green)}[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}.main,.top{width:min(1160px,93%);margin:auto}.bar{border-bottom:1px solid var(--edge);background:#fffffafa}.top,nav,.row,.inline,.btn,.play,.label{display:flex;align-items:center;gap:10px}.top{justify-content:space-between;min-height:72px;gap:16px}.row{justify-content:space-between;flex-wrap:wrap}.inline{flex-wrap:wrap}.logo{display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-.9px;font-weight:730}.logo small{font:12px var(--mono);letter-spacing:0;border:1px solid #c5d7cf;padding:3px 5px;color:var(--green);border-radius:6px}.mint,.choice.active,.mode.active{background:var(--ink);color:white;border-color:var(--ink)}.modes{padding:3px;border:1px solid var(--edge);border-radius:12px;display:inline-flex;gap:2px;background:#efefe9}.mode{background:none;border:0;padding:6px 14px;font-size:13px}.match{font-size:13px;font-weight:530;display:inline-flex;gap:6px;align-items:center}.match input{width:17px;height:17px}.main{padding:24px 0 40px}
+nav{display:grid;grid-template-columns:1.45fr 1fr 1.5fr auto;gap:12px;align-items:end}nav label{display:grid;gap:6px;min-width:0}select{width:100%;min-width:0;text-overflow:ellipsis;padding-right:5px}nav select{height:43px}.cap,nav label,.smallcap{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1.35px;color:var(--soft)}nav select{font:570 14px system-ui;letter-spacing:0;text-transform:none}.arrows{display:flex;align-items:center;gap:6px}.arrows button{height:43px;font-size:19px;padding:4px 13px}.arrows span{font:13px var(--mono);margin:0 4px}
+h1,h2,p{margin:0}h1{font:normal clamp(25px,2.6vw,36px)/1.2 Georgia,serif;letter-spacing:-.6px;margin:7px 0 18px;text-wrap:pretty}h2{font-size:19px;letter-spacing:-.4px}.intro{padding:25px 0 0}.refgrid,.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.refbox,.card,.ratings,details{background:#fff;border:1px solid var(--edge);border-radius:15px;min-width:0}.refbox{padding:12px 16px}.refbox select{width:auto;padding:4px 7px;font-size:12px}.refhead{min-height:32px}.refname{font-size:14px;font-weight:680}.refname small{color:var(--soft);font-weight:500}.audioLine{display:flex;align-items:center;gap:11px;flex:1;min-width:0}.refbox .audioLine{margin:7px 0 3px}.play{border-radius:100px;background:var(--ink);color:white;justify-content:center;border:0;flex:none;height:40px;min-width:40px;padding:0 13px}.play svg{width:16px;height:16px;fill:currentColor}.play.on{background:#bb5132}.wave{position:relative;flex:1;min-width:0;height:44px;cursor:pointer;display:flex;align-items:center}.wave svg{width:100%;height:100%}.wave input{position:absolute;inset:0;height:100%;width:100%;margin:0;cursor:pointer;opacity:.001}.wave:focus-within{outline:2px solid #54b8a9}.time{font:12px var(--mono);white-space:nowrap;color:var(--soft)}.tiny{font-size:12px;color:var(--soft)}.section{margin:21px 0 12px}.section p{font-size:13px;color:var(--soft)}.card{padding:17px 19px 15px;--accent:var(--green);--tint:var(--mint);border-top:4px solid var(--accent)}#B{--accent:var(--orange);--tint:var(--peach)}.card .play{background:var(--accent);font-size:16px;min-width:78px;height:46px}.card select{font-weight:640;font-size:15px;flex:1;max-width:100%}.card .wave{height:55px}.card .audioLine{margin:10px 0}.tag{font:700 17px var(--mono);background:var(--tint);color:var(--accent);display:inline-grid;place-content:center;width:35px;height:35px;border-radius:9px;flex-shrink:0}.strength{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--soft);margin-top:11px}.strength span{margin-right:auto}.choice{padding:5px 10px;flex:0 1 17%;font-size:13px;color:var(--ink)}.choice.active{background:var(--accent);border-color:var(--accent)}.metrics{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--edge);padding-top:11px;margin-top:11px}.metrics b{display:block;font:600 17px var(--mono);margin-top:4px}.metrics small{color:var(--soft);font-size:11px}.trans{font-size:13px;line-height:1.5;margin-top:11px}.save{font-size:12px;text-decoration:none;color:var(--soft);white-space:nowrap}.note{color:var(--soft);font-size:13px}.strip{background:#e8eee7;border-radius:12px;padding:14px 16px;margin:14px 0}.tokens{display:flex;gap:3px;flex-wrap:wrap;margin:11px 0 7px}.tokens button{font:600 12px var(--mono);padding:5px 6px;border:none;border-radius:5px;color:#556467;background:#f9faf6}.tokens .hit{background:#096a5c;color:white}.tokens .loop{box-shadow:0 0 0 2px #d56828}.ratings{margin-top:16px;padding:20px}.ratings h2{margin-bottom:3px}.ratings table{width:100%;table-layout:fixed;margin:16px 0;border-collapse:collapse}.ratings tr{border-bottom:1px solid #ebeeea}.ratings td,.ratings th{padding:8px 0;font-weight:500;text-align:center}.ratings th:first-child{text-align:left;width:32%;font-size:14px}.ratings th small{display:block;font-weight:400;color:var(--soft)}.rating{display:flex;gap:5px;justify-content:center}.rating label{position:relative;flex:0 1 39px;cursor:pointer}.rating input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.rating span{display:block;border:1px solid var(--edge);border-radius:7px;padding:6px 0;font-size:13px}.rating input:checked+span{background:var(--ink);color:white}.rating input:focus-visible+span{outline:2px solid #2da88e}.rating input:hover+span{border-color:var(--green)}textarea{width:100%;resize:vertical;cursor:text;font-weight:400;margin-bottom:10px}details{padding:14px 17px;margin:15px 0}summary{cursor:pointer;font-weight:620;font-size:14px}details p,footer{font-size:13px;line-height:1.6;color:var(--soft);margin:9px 0}.rule{border-top:1px solid var(--edge);padding-top:15px;margin-top:20px}.warn{color:var(--orange)}.sr{position:absolute;left:-9999px}.keys{font:12px var(--mono)}#error{color:#9a3419;font-weight:600}#status{font-size:13px;color:var(--green)}#blindInfo{background:#fff4db;padding:11px 14px;border-radius:8px;margin-bottom:12px}
+@media(max-width:800px){nav{grid-template-columns:1fr 1fr}nav label:nth-child(3){grid-column:1}/**/.top{padding:12px 0;flex-wrap:wrap;gap:10px}.card{padding:13px}.duo,.refgrid{gap:10px}.choice{padding:5px}.section .row{gap:10px}.card .play{min-width:56px}.strength span{display:none}.choice{flex:1}.metrics b{font-size:14px}.metrics small{font-size:10px}.refbox{padding:10px}.ratings{padding:14px}.arrows{justify-self:end}}
+@media(max-width:630px){.main{padding-top:16px}.top{gap:8px}.logo{font-size:20px}.mode{padding:6px 10px}.duo,.refgrid{grid-template-columns:1fr}.row{gap:7px}.card{padding:12px 15px}.intro{padding-top:18px}.refhead{min-height:25px}.refbox .wave{height:33px}.card .wave{height:44px}.strength span{display:inline}.choice{flex:1}.metrics b{font-size:16px}.ratings table{table-layout:auto}.ratings td,.ratings th{display:block;padding:4px 0}.ratings th:first-child{width:100%}.ratings thead{display:none}.ratings tr{display:block;padding:10px 0}.rating:before{content:attr(data-side);font:bold 16px var(--mono);min-width:25px;align-self:center}.rating label{flex:1}.main,.top{width:94%}.ratings th small{display:inline;margin-left:5px}.keys{display:none}.save{font-size:11px}.arrows span{margin:0}.arrows button{padding:4px 10px}.strip{padding:12px}.top .inline{gap:7px}.top .btn{padding:6px 10px}.section{margin-top:19px}}
+</style>
+<header class="bar"><div class="top">
+<div class="logo"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#00695e"/><path d="M7 16v5m5-10v14M18 6v24m6-17v10m5-8v5" stroke="#e9ffc2" stroke-width="3" stroke-linecap="round"/></svg>AccentFlow <small>2.0</small></div>
+<div class="modes"><button id="labeled" class="mode active">Labeled</button><button id="blind" class="mode">Blind</button></div>
+<div class="inline"><label class="match"><input id="match" type="checkbox">Match loudness</label><button id="export" class="btn">Export CSV · 0</button></div>
+</div></header>
+<main class="main">
+<nav><label>Accent direction<select id="direction"></select></label><label>Source voice<select id="speaker"></select></label><label>Sentence<select id="sentence"></select></label>
+<div class="arrows"><button id="prev" aria-label="Previous example">←</button><span id="count"></span><button id="next" aria-label="Next example">→</button></div></nav>
+<div class="intro"><p class="cap" id="corpus"></p><h1 id="text"></h1></div>
+<div class="refgrid"><div id="S" class="refbox"></div><div id="T" class="refbox"></div></div>
+<div class="row section"><div><h2>Compare A and B</h2><p id="hint">Play either clip, then switch at the same instant.</p></div>
+<div class="inline"><span class="keys">S / T · A / B · Space</span><button id="switch" class="mint">Switch A ↔ B</button><button id="restart">Replay</button><button id="reveal" hidden>Reveal</button><button id="shuffle" hidden>New pair</button></div></div>
+<p id="blindInfo" class="note" hidden></p><p id="error" role="alert"></p>
+<div class="duo"><div class="card" id="A"></div><div class="card" id="B"></div></div>
+<div class="strip" id="focus"><div class="row"><div><b>Selective edit map</b> <span class="note"> · Green marks selected phones in this recording</span></div><button id="clear" hidden>Clear loop</button></div><div id="tokens" class="tokens"></div><p class="note" id="loopInfo"></p></div>
+<section class="ratings"><div class="row"><div><h2>Listening notes</h2><p class="note">Rate each clip from 1 (low) to 5 (high). Skip a judgment if unsure.</p></div><span id="status" role="status"></span></div>
+<form id="form"><table><thead><tr><th>What do you hear?</th><th>Clip A</th><th>Clip B</th></tr></thead><tbody id="questions"></tbody></table>
+<textarea id="notes" aria-label="Optional listening notes" rows="2" placeholder="Optional notes on sounds, rhythm or artifacts"></textarea>
+<div class="row"><p id="storage" class="tiny">Saved in this browser only. Export CSV to keep a copy.</p><div class="inline"><button type="button" id="clearForm">Clear form</button><button class="mint" id="save">Save ratings</button></div></div></form></section>
+<details><summary>Listening guide and metric definitions</summary>
+<p>Listen to the original source for voice identity, then the target for accent. The target is a different person. Compare the two synthetic versions for pronunciation, preserved voice and audio quality. Use A or B to play or pause that clip. Switch keeps the current time. S and T play the references. Space pauses or resumes. Select a phone for a short repeating window on A and B. Times are approximate.</p>
+<p>Identity passes through the frozen synthesis channel. Global shifts all supported phones equally. Phoneme uses a different shift per phone. Selective edits only the highest-ranked third. Matched scales all phone shifts to the same total squared displacement as selective. Percentages are edit strengths, not accent probabilities.</p>
+<p>Blind mode randomizes the two methods at one common strength. Labels, metrics and the edit map stay hidden until reveal. The intended accent and natural references stay visible. New pairs are independent draws. Revealing, changing the comparison or leaving the page can affect blinding. Export after the session, since the CSV identifies methods. Save before changing a pair. A draft is cleared when the pair changes.</p>
+<p>Match loudness attenuates playback to the quietest track in this example or −23 LUFS, whichever is quieter. Downloads and metrics retain the original levels. ASR is normalized Whisper base.en. WER is word edits divided by reference words. Voice is enrollment cosine. Quality is predicted UTMOS. Margin is target minus source similarity in CommonAccent. Neither score establishes a perceived accent.</p>
+</details>
+<footer class="rule"><b>Offline research collection · English speech</b><br>
+L2-ARCTIC by Zhao et al. (<a href="https://doi.org/10.21437/Interspeech.2018-1110">2018</a>), via <a href="https://huggingface.co/datasets/chikingsley/l2-arctic-manual-v5.0-16k">chikingsley</a>. Recordings and adaptations under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.<br>
+<a href="https://accent.gmu.edu/">Speech Accent Archive</a>, Steven Weinberger (2015), George Mason University, via <a href="https://huggingface.co/datasets/changelinglab/speechaccentarchive-pr">PRiSM / changelinglab</a>. Recordings and adaptations under <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>.<br>
+Noncommercial use. References are 16 kHz recordings or excerpts. A and B are synthetic WavLM / HiFi-GAN adaptations. No speaker endorsement implied. No ratings leave this device automatically.</footer>
+</main>
+<script>
+'use strict';
+const {sets,sounds}=/*BUNDLE*/;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[<>&"']/g,x=>'&#'+x.charCodeAt(0)+';');
+const names={identity:'Identity resynthesis',global:'Global centroid',phone:'Phoneme centroid',selective:'Selective phoneme',matched:'Magnitude-matched phoneme'};
+const steps=[25,50,75,100], sides=['A','B'], slots=['S','T',...sides];
+const scale=['accent','voice','naturalness'], prompts=['Target accent similarity','Source voice preservation','Naturalness'];
+const refText=['Compare with target','Compare with original','Smooth and human-like'];
+const icons={play:'<svg viewBox="0 0 16 16"><path d="M3 1L15 8L3 15Z"/></svg>',pause:'<svg viewBox="0 0 16 16"><path d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg>'};
+let idx=0, item=sets[0], target=0, blind=false, revealed=false, tracks={A:'phone_100',B:'selective_100'};
+let current='A', position=0, loop=null, active=null, players={}, levels=0, dirty=false, started=false, played=new Set();
+let ratings=[], persistent=true;
+const storageKey='accentflow-selective-v2.0';
+try{ratings=JSON.parse(localStorage.getItem(storageKey)||'[]'); if(!Array.isArray(ratings))ratings=[]}catch{persistent=false}
+function counter(){
+ $('export').textContent='Export CSV · '+ratings.length;
+ $('export').disabled=!ratings.length;
+ if(!persistent)$('storage').textContent='Storage unavailable. Export CSV before closing this tab.';
+}
+function ask(){return !dirty||confirm('Discard unsaved ratings for this pair?')}
+function reset(){
+ $('form').reset();dirty=false;$('status').textContent='';
+}
+function opts(obj,sel,res){
+ $(obj).innerHTML=Object.entries(res).map(([k,n])=>'<option value="'+esc(k)+'" '+(String(sel)===k?'selected':'')+'>'+esc(n)+'</option>').join('');
+}
+const dir=x=>x.domain+' · '+x.src+' → '+x.tgt;
+function menu(){
+ opts('direction',dir(item),Object.fromEntries(sets.map(s=>[dir(s),dir(s)])));
+ opts('speaker',item.sp,Object.fromEntries(sets.filter(s=>dir(s)===dir(item)).map(s=>[s.sp,s.sp+' · '+s.src])));
+ opts('sentence',idx,Object.fromEntries(sets.flatMap((s,i)=>dir(s)===dir(item)&&s.sp===item.sp?[[i,s.text]]:[])));
+ $('count').textContent=(idx+1)+' / '+sets.length;
+}
+function pick(i){
+ if(!ask()){menu();return}
+ halt();idx=(i+sets.length)%sets.length;item=sets[idx];target=0;loop=null;position=0;current='A';
+ if(blind)draw();else tracks={A:'phone_100',B:'selective_100'};
+ render();
+}
+$('direction').onchange=e=>pick(sets.findIndex(x=>dir(x)===e.target.value));
+$('speaker').onchange=e=>pick(sets.findIndex(x=>dir(x)===dir(item)&&x.sp===e.target.value));
+$('sentence').onchange=e=>pick(+e.target.value);
+$('prev').onclick=()=>pick(idx-1);$('next').onclick=()=>pick(idx+1);
+function draw(){
+ const random=a=>a[Math.floor(Math.random()*a.length)];
+ const methods=Object.keys(names),a=random(methods),b=random(methods.filter(x=>x!==a)),step=random(steps);
+ const key=x=>x+'_'+(x==='identity'?0:step);
+ tracks={A:key(a),B:key(b)};revealed=false;
+}
+function mode(isBlind){
+ if(isBlind===blind||!ask())return;
+ halt();loop=null;position=0;current='A';blind=isBlind;revealed=false;
+ if(blind)draw();else tracks={A:'phone_100',B:'selective_100'};
+ render()
+}
+$('blind').onclick=()=>mode(true);$('labeled').onclick=()=>mode(false);
+$('shuffle').onclick=()=>{if(!ask())return;halt();draw();loop=null;position=0;current='A';render()};
+$('reveal').onclick=()=>{revealed=true;render(true)};
+function uid(side){
+ return side==='S'?item.source:side==='T'?item.targets[target]:item.tracks[tracks[side]]
+}
+function nameOf(s){return s.split('_')[0]}
+function clock(t){return t.toFixed(1)+' s'}
+function halt(){
+ if(active&&players[active]){
+  players[active].pause();
+  if(sides.includes(active))position=players[active].currentTime
+ }
+ active=null;paint()
+}
+function volume(){
+ for(const slot of slots)if(players[slot])players[slot].volume=$('match').checked?Math.min(1,10**((levels-sounds[uid(slot)].lufs)/20)):1;
+}
+$('match').onchange=volume;
+function begin(slot,t=0){
+ halt();const p=players[slot],duration=sounds[uid(slot)].seconds;
+ if(sides.includes(slot)){
+  current=slot;
+  if(loop&&(t<loop.start||t>=loop.end))t=loop.start;
+  position=t
+ }
+ if(t>=duration-.015)t=0;
+ active=slot;started=true;
+ p.currentTime=t;
+ p.play().then(()=>{played.add(slot)}).catch(e=>{if(e.name!=='AbortError'){$('error').textContent='Audio is unavailable. Use a browser with FLAC playback support.';halt()}});
+ paint()
+}
+function toggle(slot){
+ if(active===slot){halt();return}
+ const t=sides.includes(slot)?(active&&sides.includes(active)?players[active].currentTime:position):players[slot].currentTime;
+ begin(slot,t)
+}
+function swap(){
+ const dest=current==='A'?'B':'A';
+ begin(dest,active&&sides.includes(active)?players[active].currentTime:position)
+}
+$('switch').onclick=swap;
+$('restart').onclick=()=>begin(current,0);
+function paint(){
+ for(const s of slots){
+  const b=$('play'+s),p=players[s];if(!b||!p)continue;
+  const isActive=active===s;
+  b.innerHTML=icons[isActive?'pause':'play']+(sides.includes(s)?s:'');
+  b.classList.toggle('on',isActive);b.setAttribute('aria-label',(isActive?'Pause ':'Play ')+({S:'original',T:'target',A:'A',B:'B'}[s]));
+  updateTime(s)
+ }
+}
+function updateTime(s){
+ const t=sides.includes(s)?position:players[s].currentTime;
+ const length=sounds[uid(s)].seconds;
+ $('seek'+s).value=t;
+ $('time'+s).textContent=clock(t>0?t:length);
+ $('fill'+s).setAttribute('width',Math.min(720,t/length*720));
+}
+function tick(){
+ if(active){
+  const p=players[active];
+  if(sides.includes(active)){
+   if(loop&&p.currentTime>=loop.end)p.currentTime=loop.start;
+   position=p.currentTime;sides.forEach(updateTime)
+  }else updateTime(active);
+ }
+ requestAnimationFrame(tick)
+}
+function wave(s){
+ const audio=sounds[uid(s)], path=audio.peaks.map((v,i)=>'M'+(4*i+2)+' '+(50-Math.max(2,v*.47))+'v'+Math.max(4,v*.94)).join('');
+ return '<div class="audioLine"><button class="play" id="play'+s+'"></button><div class="wave"><svg viewBox="0 0 720 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="clip'+s+'"><rect width="0" height="100" id="fill'+s+'"/></clipPath></defs><path d="'+path+'" stroke="#8da19e" stroke-width="2.6"/><path d="'+path+'" stroke="currentColor" stroke-width="3.4" clip-path="url(#clip'+s+')"/></svg><input id="seek'+s+'" aria-label="Seek '+s+'" type="range" min="0" step=".001" max="'+audio.seconds+'" value="0"></div><span class="time" id="time'+s+'"></span></div>'
+}
+function attach(s){
+ const p=players[s]=new Audio('data:audio/flac;base64,'+sounds[uid(s)].blob);
+ p.preload='auto';
+ p.onended=()=>{if(active!==s||players[s]!==p)return;if(loop&&sides.includes(s)){begin(s,loop.start);return}
+ active=null;p.currentTime=0;if(sides.includes(s))position=0;paint()};
+ $('play'+s).onclick=()=>toggle(s);
+ $('seek'+s).oninput=e=>{
+  const v=+e.target.value;
+  if(sides.includes(s)){
+    clearLoop();position=v;current=s;
+    if(active&&sides.includes(active))current=active;
+    sides.forEach(x=>{players[x].currentTime=v;updateTime(x)})
+  }else{p.currentTime=v;updateTime(s)}
+ }
+}
+function metrics(s){
+ const sound=sounds[uid(s)],r=sound.metrics;
+ if(!r)return '<p class="note">Audio preview · Metrics pending</p>';
+ const margin=r[item.tgt]-r[item.src];
+ const nums=[['WER',(100*r.wer).toFixed(1)+'%'],['Voice',(+r.voice).toFixed(3)],['Quality',(+r.mos).toFixed(2)],['Margin',(margin>=0?'+':'')+margin.toFixed(3)]];
+ const summary='<div class="metrics">'+nums.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>';
+ const transcript='<p class="trans"><span class="cap">ASR</span> &nbsp;'+esc(r.hypothesis||'∅')+'</p>';
+ const file='<div class="row tiny" style="margin-top:10px"><span>'+sound.lufs.toFixed(1)+' LUFS · '+r.errors+' / '+r.words+' word edits</span><a id="file'+s+'" class="save" download="'+esc(uid(s))+'.flac">↓ Original level</a></div>';
+ return sides.includes(s)?summary+transcript+file:'<details style="margin:8px 0 0;padding:6px 10px"><summary class="tiny">Transcript and measures</summary>'+summary+transcript+file+'</details>'
+}
+function reference(s){
+ const isS=s==='S',sp=isS?item.sp:nameOf(item.targets[target]);
+ const select=(!isS&&item.targets.length>1);
+ $(s).innerHTML='<div class="refhead row"><div class="refname">'+(isS?'Source · '+item.src:'Target · '+item.tgt)+' <small> / '+esc(sp)+'</small></div>'+(select?'<select id="target" aria-label="Target speaker"></select>':'<span class="cap">Original</span>')+'</div>'+wave(s)+metrics(s);
+ if(select){
+  opts('target',target,item.targets.map(nameOf));
+  $('target').onchange=e=>{if(!ask()){$('target').value=target;return}halt();target=+e.target.value;render()}
+ }
+}
+function change(s,key){
+ if(!ask()){if($('method'+s))$('method'+s).value=tracks[s].split('_')[0];return}
+ halt();tracks[s]=key;render()
+}
+function card(s){
+ const [method,strength]=tracks[s].split('_'),mask=blind&&!revealed;
+ const controls=mask?'<strong>Hidden version</strong>':blind?'<strong>'+names[method]+(method==='identity'?'':' · '+strength+'%')+'</strong>':'<select id="method'+s+'" aria-label="Method '+s+'"></select>';
+ const top='<div class="inline" style="flex-wrap:nowrap"><span class="tag">'+s+'</span>'+controls+'</div>';
+ const stepsHTML='<div class="strength"><span>Strength</span>'+steps.map(v=>'<button data-step="'+v+'" class="choice '+(+strength===v?'active':'')+'" aria-pressed="'+(+strength===v)+'" '+(method==='identity'?'disabled':'')+'>'+v+'%</button>').join('')+'</div>';
+ $(s).innerHTML=top+(blind?'':stepsHTML)+wave(s)+(mask?'':metrics(s));
+ if(!blind){
+  opts('method'+s,method,names);
+  $('method'+s).onchange=e=>{const m=e.target.value;change(s,m+'_'+(m==='identity'?0:(+strength||100)))};
+  $(s).querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>change(s,method+'_'+b.dataset.step))
+ }
+}
+function clearLoop(){
+ loop=null;$('clear').hidden=true;document.querySelectorAll('.loop').forEach(b=>b.classList.remove('loop'));
+ $('loopInfo').textContent='Click a phone to loop it with surrounding context. Canonical labels are approximate.'
+}
+$('clear').onclick=clearLoop;
+function focusMap(){
+ $('focus').hidden=blind&&!revealed;
+ $('tokens').innerHTML=item.phones.map(([ph,i,j],n)=>'<button class="'+(item.chosen.includes(ph)?'hit':'')+'" title="'+(i/50).toFixed(2)+'–'+(j/50).toFixed(2)+' s" data-n="'+n+'">'+ph+'</button>').join('');
+ clearLoop();
+ $('tokens').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  clearLoop();const n=+b.dataset.n,[ph,i,j]=item.phones[n];
+  loop={start:Math.max(0,i/50-.24),end:Math.min(sounds[uid(current)].seconds,j/50+.24)};
+  b.classList.add('loop');$('clear').hidden=false;
+  $('loopInfo').textContent='Looping '+ph+' with context · '+loop.start.toFixed(2)+'–'+loop.end.toFixed(2)+' s. Switch A and B to compare.';
+  begin(current,loop.start)
+ })
+}
+function render(keep=false){
+ halt();if(!keep){reset();played.clear()}
+ menu();$('text').textContent=item.text;
+ $('corpus').textContent=(item.domain==='SAA'?'Speech Accent Archive':'L2-ARCTIC')+' / '+item.prompt.replace('passage2','Final sentence').replace('arctic_a','Sentence ');
+ $('blindInfo').hidden=!blind;
+ $('blindInfo').textContent=revealed?'Methods revealed. Ratings saved now are marked as revealed.':'Randomized methods at a shared strength. Rate before revealing the labels.';
+ $('reveal').hidden=!blind||revealed;$('shuffle').hidden=!blind;
+ for(const m of ['labeled','blind']){
+  const status=(m==='blind')===blind;$(m).classList.toggle('active',status);$(m).setAttribute('aria-pressed',status)
+ }
+ levels=Math.min(-23,...[item.source,...item.targets,...Object.values(item.tracks)].map(k=>sounds[k].lufs));
+ reference('S');reference('T');sides.forEach(card);focusMap();
+ for(const s of slots){
+  attach(s);
+  if($('file'+s))$('file'+s).href=players[s].src
+ }
+ volume();paint()
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ const k=e.key.toUpperCase();
+ if(slots.includes(k)){e.preventDefault();toggle(k)}
+ if(k===' '&&!e.target.matches('button')){e.preventDefault();if(active)halt();else begin(current,position)}
+});
+$('questions').innerHTML=scale.map((name,i)=>'<tr><th>'+prompts[i]+' <small>'+refText[i]+'</small></th>'+sides.map(s=>'<td><div class="rating" data-side="'+s+'">'+[1,2,3,4,5].map(v=>'<label><input type="radio" aria-label="'+s+' '+prompts[i]+' '+v+'" name="'+s+name+'" value="'+v+'"><span>'+v+'</span></label>').join('')+'</div></td>').join('')+'</tr>').join('');
+$('form').oninput=()=>{dirty=true;$('status').textContent='Unsaved'};
+$('clearForm').onclick=()=>{if(ask())reset()};
+$('form').onsubmit=e=>{
+ e.preventDefault();const form=new FormData(e.target);if(![...form.values()].length){$('status').textContent='Select at least one rating.';return}
+ const stamp=new Date().toISOString();
+ for(const s of sides){
+  const [method,strength]=tracks[s].split('_');
+  ratings.push({time:stamp,mode:blind?(revealed?'revealed':'blind'):'labeled',dataset:item.domain,source:item.sp,direction:item.src+' to '+item.tgt,
+   prompt:item.prompt,target:nameOf(uid('T')),side:s,method,strength,file:uid(s),other:uid(s==='A'?'B':'A'),matched:$('match').checked,played:played.has(s),
+   references_played:played.has('S')&&played.has('T'),...Object.fromEntries(scale.map(n=>[n,form.get(s+n)||''])),notes:$('notes').value})
+ }
+ try{localStorage.setItem(storageKey,JSON.stringify(ratings))}catch{persistent=false}
+ reset();counter();$('status').textContent='Saved both rows · '+ratings.length/2+' pairs'
+};
+$('export').onclick=()=>{
+ if(!ratings.length)return;
+ const keys=Object.keys(ratings[0]);
+ const csvCell=x=>{const s=String(x);return '"'+(/^[\s]*[=+@-]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'};
+ const csv=[keys.join(','),...ratings.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='accentflow-ratings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+counter();render();tick();
+</script>
+</html>
