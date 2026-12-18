@@ -73,7 +73,7 @@ python figures.py
 python -m unittest -v test_maps test_results 2>&1 | tee logs/tests.log
 ```
 
-Open `private/listening.html` locally. It contains original recordings and
+Open [listening.html](listening.html) locally after downloading the file. Full replay writes a copy in `private/`. The page contains original recordings and
 all conditions for the first prompt, with attribution. Do not commit the
 private directory. Reusing the existing sibling validation cache is optional.
 The script verifies files against its pinned manifest before reading them.

@@ -1,0 +1,11 @@
+test_bank_and_controls (test_maps.Checks.test_bank_and_controls) ... ok
+test_panel (test_maps.Checks.test_panel) ... ok
+test_grid (test_results.Archive.test_grid) ... ok
+test_matched_local_tokens (test_results.Archive.test_matched_local_tokens) ... ok
+test_train_only (test_results.Archive.test_train_only) ... ok
+test_first_crossing (test_results.Comparison.test_first_crossing) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.036s
+
+OK
