@@ -90,7 +90,7 @@ def tradeoff(field, fname, title, label):
     if field=="wer":
         axs[0].yaxis.set_major_formatter(PercentFormatter(1,decimals=0))
     finish(fig, fname, title if valid else "Unvalidated contrast  /  "+label,
-           "Five paired texts per point. Lines connect identity (diamond), half strength (open) and full strength (filled)."
+           "Five texts per point. Diamond = identity, open = half, filled = full. Horizontal scales differ."
            if valid else "The real-speech check failed. Horizontal shifts cannot establish changes in accent.")
 
 

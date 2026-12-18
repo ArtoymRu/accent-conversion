@@ -1,0 +1,91 @@
+id,source,target,speaker,text_id,method,strength,reference,hypothesis,words,errors,wer,target_margin,screen_pass,speaker_cos,utmos
+SVBI_0_identity_0,Hindi,Chinese,SVBI,0,identity,0,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.04101589654730706,1,0.4772188844517779,3.5159363746643066
+SVBI_0_centroid_50,Hindi,Chinese,SVBI,0,centroid,0.5,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.09364934231728682,1,0.4653614223604987,3.5504040718078613
+SVBI_0_centroid_100,Hindi,Chinese,SVBI,0,centroid,1,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.11682849235211774,1,0.43589037274611797,3.658958911895752
+SVBI_0_gaussian_50,Hindi,Chinese,SVBI,0,gaussian,0.5,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.0770043099972957,1,0.4397268867047649,3.5631532669067383
+SVBI_0_gaussian_100,Hindi,Chinese,SVBI,0,gaussian,1,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.08147733973744775,1,0.39178731955499313,3.5864744186401367
+SVBI_0_entropic_50,Hindi,Chinese,SVBI,0,entropic,0.5,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.1357608792492327,1,0.4292076587496604,3.5060417652130127
+SVBI_0_entropic_100,Hindi,Chinese,SVBI,0,entropic,1,the red bicycle rolled down the hill,get the red bicycle rolled down the hill,7,1,0.14285714285714285,0.16972328707141254,1,0.2852362293195309,3.4952688217163086
+SVBI_0_shrinkage_50,Hindi,Chinese,SVBI,0,shrinkage,0.5,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.1344999231495611,1,0.44600919220793556,3.522152900695801
+SVBI_0_shrinkage_100,Hindi,Chinese,SVBI,0,shrinkage,1,the red bicycle rolled down the hill,get the red bicycle rolled down the hill,7,1,0.14285714285714285,0.1664108391461491,1,0.3181943592808339,3.5478787422180176
+SVBI_1_identity_0,Hindi,Chinese,SVBI,1,identity,0,she packed 3 green apples for lunch,she packed 3 green apples for lunch,7,0,0.0,-0.10788301245480802,1,0.48971928903545736,3.9939348697662354
+SVBI_1_centroid_50,Hindi,Chinese,SVBI,1,centroid,0.5,she packed 3 green apples for lunch,you pack 3 green apples for lunch,7,2,0.2857142857142857,-0.061826817206593394,1,0.4645761253398815,4.078787326812744
+SVBI_1_centroid_100,Hindi,Chinese,SVBI,1,centroid,1,she packed 3 green apples for lunch,he packed 3 green apples for lunch,7,1,0.14285714285714285,-0.04511106804819333,1,0.41593466464871476,4.006370544433594
+SVBI_1_gaussian_50,Hindi,Chinese,SVBI,1,gaussian,0.5,she packed 3 green apples for lunch,deepak 3 green apples for lunch,7,2,0.2857142857142857,-0.0820022876120818,1,0.46011533453365644,4.077852725982666
+SVBI_1_gaussian_100,Hindi,Chinese,SVBI,1,gaussian,1,she packed 3 green apples for lunch,he packed 3 green apples for lunch,7,1,0.14285714285714285,-0.05134133522178473,1,0.39904206348540405,3.9980735778808594
+SVBI_1_entropic_50,Hindi,Chinese,SVBI,1,entropic,0.5,she packed 3 green apples for lunch,she packed 3 green apples for lunch,7,0,0.0,0.018378226712824297,1,0.4013477088416689,4.170466423034668
+SVBI_1_entropic_100,Hindi,Chinese,SVBI,1,entropic,1,she packed 3 green apples for lunch,she packed 3 green apples for lunch,7,0,0.0,0.08428073123064461,1,0.2827821290514051,4.274610996246338
+SVBI_1_shrinkage_50,Hindi,Chinese,SVBI,1,shrinkage,0.5,she packed 3 green apples for lunch,she packed 3 green apples for lunch,7,0,0.0,0.020913571110218798,1,0.40792472629731485,4.155585765838623
+SVBI_1_shrinkage_100,Hindi,Chinese,SVBI,1,shrinkage,1,she packed 3 green apples for lunch,she packed 3 green apples for lunch,7,0,0.0,0.08029426238433715,1,0.2994631684020677,4.259764671325684
+SVBI_2_identity_0,Hindi,Chinese,SVBI,2,identity,0,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,-0.03856636150803852,1,0.44524726256245833,3.434861421585083
+SVBI_2_centroid_50,Hindi,Chinese,SVBI,2,centroid,0.5,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.013267590540030572,1,0.4262147093723237,3.4573068618774414
+SVBI_2_centroid_100,Hindi,Chinese,SVBI,2,centroid,1,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.055273982923876766,1,0.39843424308769154,3.191098928451538
+SVBI_2_gaussian_50,Hindi,Chinese,SVBI,2,gaussian,0.5,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,-0.004460922492469294,1,0.40386251959825553,3.32891583442688
+SVBI_2_gaussian_100,Hindi,Chinese,SVBI,2,gaussian,1,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.022958204315691108,1,0.3732118029320636,2.9717910289764404
+SVBI_2_entropic_50,Hindi,Chinese,SVBI,2,entropic,0.5,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.05471910322360792,1,0.3628794181704044,3.4710240364074707
+SVBI_2_entropic_100,Hindi,Chinese,SVBI,2,entropic,1,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.12138959896504796,1,0.26608935436804393,3.7417306900024414
+SVBI_2_shrinkage_50,Hindi,Chinese,SVBI,2,shrinkage,0.5,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.06330949470619195,1,0.37811124405212254,3.469604969024658
+SVBI_2_shrinkage_100,Hindi,Chinese,SVBI,2,shrinkage,1,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.1183468935347001,1,0.2777301442785913,3.7902884483337402
+SVBI_3_identity_0,Hindi,Chinese,SVBI,3,identity,0,please bring the blue folder to my desk,please bring the blue folder to my desk,8,0,0.0,-0.1498169278099262,1,0.4746437924896509,3.6632137298583984
+SVBI_3_centroid_50,Hindi,Chinese,SVBI,3,centroid,0.5,please bring the blue folder to my desk,please bring the blue forward to my desk,8,1,0.125,-0.11394507471112511,1,0.44123563431789314,3.624783515930176
+SVBI_3_centroid_100,Hindi,Chinese,SVBI,3,centroid,1,please bring the blue folder to my desk,please bring the blue forward to my desk,8,1,0.125,-0.08271137045391663,1,0.39924958016823986,3.509209156036377
+SVBI_3_gaussian_50,Hindi,Chinese,SVBI,3,gaussian,0.5,please bring the blue folder to my desk,please bring the blue forward to my desk,8,1,0.125,-0.12128288254452795,1,0.4120643071271263,3.589078187942505
+SVBI_3_gaussian_100,Hindi,Chinese,SVBI,3,gaussian,1,please bring the blue folder to my desk,please bring the blue forward to my desk,8,1,0.125,-0.09074285091355674,1,0.33843486762036534,3.40346097946167
+SVBI_3_entropic_50,Hindi,Chinese,SVBI,3,entropic,0.5,please bring the blue folder to my desk,please bring the blue forward to my desk,8,1,0.125,-0.12889167376740712,1,0.4474734010934268,3.7125020027160645
+SVBI_3_entropic_100,Hindi,Chinese,SVBI,3,entropic,1,please bring the blue folder to my desk,please bring the blue forward to my desk,8,1,0.125,-0.014276958076225131,1,0.3185776689474565,3.744586229324341
+SVBI_3_shrinkage_50,Hindi,Chinese,SVBI,3,shrinkage,0.5,please bring the blue folder to my desk,please bring the blue forward to my desk,8,1,0.125,-0.11582296383665394,1,0.4493330647829135,3.7378180027008057
+SVBI_3_shrinkage_100,Hindi,Chinese,SVBI,3,shrinkage,1,please bring the blue folder to my desk,please bring the blue folder to my desk,8,0,0.0,-0.017340658718796455,1,0.3204537724817388,3.765362024307251
+SVBI_4_identity_0,Hindi,Chinese,SVBI,4,identity,0,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,-0.02120760176227525,1,0.45987753238118195,3.777162790298462
+SVBI_4_centroid_50,Hindi,Chinese,SVBI,4,centroid,0.5,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,0.026312080129731723,1,0.4737136379721819,3.827012062072754
+SVBI_4_centroid_100,Hindi,Chinese,SVBI,4,centroid,1,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,0.08581090669457972,1,0.440746480994262,3.6945571899414062
+SVBI_4_gaussian_50,Hindi,Chinese,SVBI,4,gaussian,0.5,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,0.013408478853769314,1,0.4594305532415994,3.765145778656006
+SVBI_4_gaussian_100,Hindi,Chinese,SVBI,4,gaussian,1,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,0.06462949337347257,1,0.43618452297597415,3.646501302719116
+SVBI_4_entropic_50,Hindi,Chinese,SVBI,4,entropic,0.5,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,0.03992510180897207,1,0.46088010566093024,3.840484619140625
+SVBI_4_entropic_100,Hindi,Chinese,SVBI,4,entropic,1,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,0.14194690476351335,1,0.36113559754402486,3.9098739624023438
+SVBI_4_shrinkage_50,Hindi,Chinese,SVBI,4,shrinkage,0.5,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,0.038487862697750605,1,0.4772037715050982,3.842095136642456
+SVBI_4_shrinkage_100,Hindi,Chinese,SVBI,4,shrinkage,1,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,0.1360758667704121,1,0.3868579474940444,3.950460195541382
+NCC_0_identity_0,Chinese,Hindi,NCC,0,identity,0,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.24093577784165032,1,0.6609256179600692,2.997476100921631
+NCC_0_centroid_50,Chinese,Hindi,NCC,0,centroid,0.5,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.22135377063766035,1,0.6481747058470952,3.0766043663024902
+NCC_0_centroid_100,Chinese,Hindi,NCC,0,centroid,1,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.18469733812223654,1,0.635718921653291,3.049271583557129
+NCC_0_gaussian_50,Chinese,Hindi,NCC,0,gaussian,0.5,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.22447239920755002,1,0.6382245898673058,3.024099588394165
+NCC_0_gaussian_100,Chinese,Hindi,NCC,0,gaussian,1,the red bicycle rolled down the hill,to read bicycle roll down the hill,7,3,0.42857142857142855,0.24816010617315615,1,0.6171645968177535,3.0522284507751465
+NCC_0_entropic_50,Chinese,Hindi,NCC,0,entropic,0.5,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.29157344501397037,1,0.6414688904361541,3.255178213119507
+NCC_0_entropic_100,Chinese,Hindi,NCC,0,entropic,1,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.4034594533761434,1,0.5170324736878072,3.327043294906616
+NCC_0_shrinkage_50,Chinese,Hindi,NCC,0,shrinkage,0.5,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.291255671619281,1,0.6471869332095479,3.218278408050537
+NCC_0_shrinkage_100,Chinese,Hindi,NCC,0,shrinkage,1,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0,0.39263625174423467,1,0.5688553018307981,3.267876148223877
+NCC_1_identity_0,Chinese,Hindi,NCC,1,identity,0,she packed 3 green apples for lunch,you packed 3 green apples for lunch,7,1,0.14285714285714285,-0.13155878070717805,1,0.5712288837562975,4.123105525970459
+NCC_1_centroid_50,Chinese,Hindi,NCC,1,centroid,0.5,she packed 3 green apples for lunch,you packed 3 green apples for lunch,7,1,0.14285714285714285,-0.10151939581760591,1,0.5615413412467268,4.207192420959473
+NCC_1_centroid_100,Chinese,Hindi,NCC,1,centroid,1,she packed 3 green apples for lunch,to pack 3 green apples for lunch,7,2,0.2857142857142857,-0.04468212918265113,1,0.5005353780223809,4.269856929779053
+NCC_1_gaussian_50,Chinese,Hindi,NCC,1,gaussian,0.5,she packed 3 green apples for lunch,you packed 3 green apples for lunch,7,1,0.14285714285714285,-0.08967438600132543,1,0.5725054955033552,4.221227645874023
+NCC_1_gaussian_100,Chinese,Hindi,NCC,1,gaussian,1,she packed 3 green apples for lunch,you packed 3 green apples for lunch,7,1,0.14285714285714285,-0.026974638713146787,1,0.5344028348576342,4.23841667175293
+NCC_1_entropic_50,Chinese,Hindi,NCC,1,entropic,0.5,she packed 3 green apples for lunch,you packed 3 green apples for lunch,7,1,0.14285714285714285,-0.13411247827209222,1,0.513158053178746,4.238551616668701
+NCC_1_entropic_100,Chinese,Hindi,NCC,1,entropic,1,she packed 3 green apples for lunch,you packed 3 green apples for lunch,7,1,0.14285714285714285,-0.1221561158714114,1,0.30359874637567297,4.3042755126953125
+NCC_1_shrinkage_50,Chinese,Hindi,NCC,1,shrinkage,0.5,she packed 3 green apples for lunch,you packed 3 green apples for lunch,7,1,0.14285714285714285,-0.14910456049002538,1,0.5174451476403485,4.236713886260986
+NCC_1_shrinkage_100,Chinese,Hindi,NCC,1,shrinkage,1,she packed 3 green apples for lunch,you packed 3 green apples for lunch,7,1,0.14285714285714285,-0.1444064139874755,1,0.3416611680120427,4.286442756652832
+NCC_2_identity_0,Chinese,Hindi,NCC,2,identity,0,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,-0.03880682398966901,1,0.5911182214322112,4.120425224304199
+NCC_2_centroid_50,Chinese,Hindi,NCC,2,centroid,0.5,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.010770657910687365,1,0.5998166669934699,4.033502578735352
+NCC_2_centroid_100,Chinese,Hindi,NCC,2,centroid,1,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.06383948082541904,1,0.588750750275757,3.6817312240600586
+NCC_2_gaussian_50,Chinese,Hindi,NCC,2,gaussian,0.5,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.01664433039027926,1,0.6094468851810009,3.965869188308716
+NCC_2_gaussian_100,Chinese,Hindi,NCC,2,gaussian,1,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.08288981150922345,1,0.595113915943124,3.8593404293060303
+NCC_2_entropic_50,Chinese,Hindi,NCC,2,entropic,0.5,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.003908657095903588,1,0.5623972150788457,4.207212448120117
+NCC_2_entropic_100,Chinese,Hindi,NCC,2,entropic,1,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.0032938133905695693,1,0.4432190599918802,4.2272539138793945
+NCC_2_shrinkage_50,Chinese,Hindi,NCC,2,shrinkage,0.5,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.0068277669967681635,1,0.5517349407164659,4.196234226226807
+NCC_2_shrinkage_100,Chinese,Hindi,NCC,2,shrinkage,1,we heard a quiet knock at the door,we heard a quiet knock at the door,8,0,0.0,0.015240142249762934,1,0.44682965947920517,4.222825527191162
+NCC_3_identity_0,Chinese,Hindi,NCC,3,identity,0,please bring the blue folder to my desk,please bring the blue folder to my desk,8,0,0.0,-0.09442553794912989,1,0.633907278083415,3.6742630004882812
+NCC_3_centroid_50,Chinese,Hindi,NCC,3,centroid,0.5,please bring the blue folder to my desk,please bring the blue folder to my desk,8,0,0.0,-0.05485186717436419,1,0.6235768250883624,3.7238237857818604
+NCC_3_centroid_100,Chinese,Hindi,NCC,3,centroid,1,please bring the blue folder to my desk,please bring the blue folder to my desk,8,0,0.0,0.056331415257575734,1,0.5845582473249941,3.7116360664367676
+NCC_3_gaussian_50,Chinese,Hindi,NCC,3,gaussian,0.5,please bring the blue folder to my desk,please bring the blue folder to my desk,8,0,0.0,-0.04025056904097959,1,0.6323772983796304,3.6558547019958496
+NCC_3_gaussian_100,Chinese,Hindi,NCC,3,gaussian,1,please bring the blue folder to my desk,please bring the blue folder to my desk,8,0,0.0,0.05895906849750477,1,0.5977256340061596,3.636979579925537
+NCC_3_entropic_50,Chinese,Hindi,NCC,3,entropic,0.5,please bring the blue folder to my desk,please bring the blue folder to my desk,8,0,0.0,-0.10751616652061514,1,0.6097706726703953,3.8786606788635254
+NCC_3_entropic_100,Chinese,Hindi,NCC,3,entropic,1,please bring the blue folder to my desk,please bring the blue folder to my desk,8,0,0.0,-0.09314152447736551,1,0.42916861113348315,3.9489595890045166
+NCC_3_shrinkage_50,Chinese,Hindi,NCC,3,shrinkage,0.5,please bring the blue folder to my desk,please bring the blue folder to my desk,8,0,0.0,-0.1180085690039919,1,0.6072113876524132,3.866746425628662
+NCC_3_shrinkage_100,Chinese,Hindi,NCC,3,shrinkage,1,please bring the blue folder to my desk,please bring the blue folder to my desk,8,0,0.0,-0.09705941098654719,1,0.44349395949946646,3.962385654449463
+NCC_4_identity_0,Chinese,Hindi,NCC,4,identity,0,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,-0.2331146790617154,1,0.6670670335238007,4.024237632751465
+NCC_4_centroid_50,Chinese,Hindi,NCC,4,centroid,0.5,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,-0.23831087647235347,1,0.6588955447296063,4.104097843170166
+NCC_4_centroid_100,Chinese,Hindi,NCC,4,centroid,1,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,-0.1828653231271084,1,0.6275088107740463,4.1408915519714355
+NCC_4_gaussian_50,Chinese,Hindi,NCC,4,gaussian,0.5,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,-0.21635323634956027,1,0.6454669784586369,4.033099174499512
+NCC_4_gaussian_100,Chinese,Hindi,NCC,4,gaussian,1,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,-0.1961429298694145,1,0.5923920043289139,3.990452289581299
+NCC_4_entropic_50,Chinese,Hindi,NCC,4,entropic,0.5,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,-0.2089492494575479,1,0.6554091828991156,4.239865303039551
+NCC_4_entropic_100,Chinese,Hindi,NCC,4,entropic,1,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,-0.14706883344929175,1,0.5466862757379745,4.306272029876709
+NCC_4_shrinkage_50,Chinese,Hindi,NCC,4,shrinkage,0.5,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,-0.20874666899616506,1,0.6567272575186368,4.241906642913818
+NCC_4_shrinkage_100,Chinese,Hindi,NCC,4,shrinkage,1,our train leaves at 7 tomorrow morning,our train leaves at 7 tomorrow morning,7,0,0.0,-0.1859240471181861,1,0.5491936597942512,4.296318054199219

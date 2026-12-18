@@ -1,0 +1,9 @@
+test_controls (test_validation.Archived.test_controls) ... ok
+test_disjoint (test_validation.Archived.test_disjoint) ... ok
+test_singular (test_validation.Maps.test_singular) ... ok
+test_wasserstein (test_validation.Maps.test_wasserstein) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.019s
+
+OK

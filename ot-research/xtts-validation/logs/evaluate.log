@@ -1,0 +1,93 @@
+Accent validity screen passed True
+Using custom `forced_decoder_ids` from the (generation) config. This is deprecated in favor of the `task` and `language` flags/config options.
+SVBI_0_identity_0 the red bicycle rolled down the hill 0
+SVBI_0_centroid_50 the red bicycle rolled down the hill 0
+SVBI_0_centroid_100 the red bicycle rolled down the hill 0
+SVBI_0_gaussian_50 the red bicycle rolled down the hill 0
+SVBI_0_gaussian_100 the red bicycle rolled down the hill 0
+SVBI_0_entropic_50 the red bicycle rolled down the hill 0
+SVBI_0_entropic_100 get the red bicycle rolled down the hill 1
+SVBI_0_shrinkage_50 the red bicycle rolled down the hill 0
+SVBI_0_shrinkage_100 get the red bicycle rolled down the hill 1
+SVBI_1_identity_0 she packed 3 green apples for lunch 0
+SVBI_1_centroid_50 you pack 3 green apples for lunch 2
+SVBI_1_centroid_100 he packed 3 green apples for lunch 1
+SVBI_1_gaussian_50 deepak 3 green apples for lunch 2
+SVBI_1_gaussian_100 he packed 3 green apples for lunch 1
+SVBI_1_entropic_50 she packed 3 green apples for lunch 0
+SVBI_1_entropic_100 she packed 3 green apples for lunch 0
+SVBI_1_shrinkage_50 she packed 3 green apples for lunch 0
+SVBI_1_shrinkage_100 she packed 3 green apples for lunch 0
+SVBI_2_identity_0 we heard a quiet knock at the door 0
+SVBI_2_centroid_50 we heard a quiet knock at the door 0
+SVBI_2_centroid_100 we heard a quiet knock at the door 0
+SVBI_2_gaussian_50 we heard a quiet knock at the door 0
+SVBI_2_gaussian_100 we heard a quiet knock at the door 0
+SVBI_2_entropic_50 we heard a quiet knock at the door 0
+SVBI_2_entropic_100 we heard a quiet knock at the door 0
+SVBI_2_shrinkage_50 we heard a quiet knock at the door 0
+SVBI_2_shrinkage_100 we heard a quiet knock at the door 0
+SVBI_3_identity_0 please bring the blue folder to my desk 0
+SVBI_3_centroid_50 please bring the blue forward to my desk 1
+SVBI_3_centroid_100 please bring the blue forward to my desk 1
+SVBI_3_gaussian_50 please bring the blue forward to my desk 1
+SVBI_3_gaussian_100 please bring the blue forward to my desk 1
+SVBI_3_entropic_50 please bring the blue forward to my desk 1
+SVBI_3_entropic_100 please bring the blue forward to my desk 1
+SVBI_3_shrinkage_50 please bring the blue forward to my desk 1
+SVBI_3_shrinkage_100 please bring the blue folder to my desk 0
+SVBI_4_identity_0 our train leaves at 7 tomorrow morning 0
+SVBI_4_centroid_50 our train leaves at 7 tomorrow morning 0
+SVBI_4_centroid_100 our train leaves at 7 tomorrow morning 0
+SVBI_4_gaussian_50 our train leaves at 7 tomorrow morning 0
+SVBI_4_gaussian_100 our train leaves at 7 tomorrow morning 0
+SVBI_4_entropic_50 our train leaves at 7 tomorrow morning 0
+SVBI_4_entropic_100 our train leaves at 7 tomorrow morning 0
+SVBI_4_shrinkage_50 our train leaves at 7 tomorrow morning 0
+SVBI_4_shrinkage_100 our train leaves at 7 tomorrow morning 0
+NCC_0_identity_0 the red bicycle rolled down the hill 0
+NCC_0_centroid_50 the red bicycle rolled down the hill 0
+NCC_0_centroid_100 the red bicycle rolled down the hill 0
+NCC_0_gaussian_50 the red bicycle rolled down the hill 0
+NCC_0_gaussian_100 to read bicycle roll down the hill 3
+NCC_0_entropic_50 the red bicycle rolled down the hill 0
+NCC_0_entropic_100 the red bicycle rolled down the hill 0
+NCC_0_shrinkage_50 the red bicycle rolled down the hill 0
+NCC_0_shrinkage_100 the red bicycle rolled down the hill 0
+NCC_1_identity_0 you packed 3 green apples for lunch 1
+NCC_1_centroid_50 you packed 3 green apples for lunch 1
+NCC_1_centroid_100 to pack 3 green apples for lunch 2
+NCC_1_gaussian_50 you packed 3 green apples for lunch 1
+NCC_1_gaussian_100 you packed 3 green apples for lunch 1
+NCC_1_entropic_50 you packed 3 green apples for lunch 1
+NCC_1_entropic_100 you packed 3 green apples for lunch 1
+NCC_1_shrinkage_50 you packed 3 green apples for lunch 1
+NCC_1_shrinkage_100 you packed 3 green apples for lunch 1
+NCC_2_identity_0 we heard a quiet knock at the door 0
+NCC_2_centroid_50 we heard a quiet knock at the door 0
+NCC_2_centroid_100 we heard a quiet knock at the door 0
+NCC_2_gaussian_50 we heard a quiet knock at the door 0
+NCC_2_gaussian_100 we heard a quiet knock at the door 0
+NCC_2_entropic_50 we heard a quiet knock at the door 0
+NCC_2_entropic_100 we heard a quiet knock at the door 0
+NCC_2_shrinkage_50 we heard a quiet knock at the door 0
+NCC_2_shrinkage_100 we heard a quiet knock at the door 0
+NCC_3_identity_0 please bring the blue folder to my desk 0
+NCC_3_centroid_50 please bring the blue folder to my desk 0
+NCC_3_centroid_100 please bring the blue folder to my desk 0
+NCC_3_gaussian_50 please bring the blue folder to my desk 0
+NCC_3_gaussian_100 please bring the blue folder to my desk 0
+NCC_3_entropic_50 please bring the blue folder to my desk 0
+NCC_3_entropic_100 please bring the blue folder to my desk 0
+NCC_3_shrinkage_50 please bring the blue folder to my desk 0
+NCC_3_shrinkage_100 please bring the blue folder to my desk 0
+NCC_4_identity_0 our train leaves at 7 tomorrow morning 0
+NCC_4_centroid_50 our train leaves at 7 tomorrow morning 0
+NCC_4_centroid_100 our train leaves at 7 tomorrow morning 0
+NCC_4_gaussian_50 our train leaves at 7 tomorrow morning 0
+NCC_4_gaussian_100 our train leaves at 7 tomorrow morning 0
+NCC_4_entropic_50 our train leaves at 7 tomorrow morning 0
+NCC_4_entropic_100 our train leaves at 7 tomorrow morning 0
+NCC_4_shrinkage_50 our train leaves at 7 tomorrow morning 0
+NCC_4_shrinkage_100 our train leaves at 7 tomorrow morning 0
+Elapsed s 336.642031719
