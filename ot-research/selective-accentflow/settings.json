@@ -1,0 +1,10 @@
+{
+ "fit":{"Hindi":["ASI","RRBI","TNI"],"Chinese":["BWC","LXC","TXHC"],"Spanish":["EBVS","ERMS","MBMPS"]},
+ "held":{"Hindi":"SVBI","Chinese":"NCC","Spanish":"NJS"},
+ "ranges":{"fit":[0,24],"calibrate":[24,32],"pilot":[32,36],"enroll":[44,49],"test":[49,52]},
+ "pilot_speakers":["EBVS","MBMPS"],
+ "minimum_frames_per_fit_speaker":6,"minimum_token_count":2,"diagnostic_phones":4,
+ "strengths":[0.25,0.5,0.75,1.0],
+ "directions":{"L2":[["Hindi","Spanish"],["Chinese","Spanish"],["Spanish","Hindi"]],"SAA":[["English","Spanish"],["English","Russian"],["English","French"]]},
+ "gate":{"max_wer_increase":0.08,"max_wer":0.35,"min_same_clip_cos":0.7,"min_local_rms":0.002,"min_local_ratio":3}
+}
