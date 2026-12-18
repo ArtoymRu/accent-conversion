@@ -1,0 +1,21 @@
+Python 3.12.14 x86_64 Linux
+torch 2.6.0+cpu
+torchaudio 2.6.0+cpu
+coqui-tts 0.29.0
+transformers 4.57.6
+speechbrain 1.1.1
+numpy 2.5.5
+scipy 1.18.1
+onnxruntime 1.32.0
+pyarrow 26.0.1
+jiwer 4.0.0
+soundfile 0.14.0
+cpu.max 200000 100000
+memory.max 8589934592
+nvidia-smi None
+dda73e643bb34e39a8be2ac2b7f42843d2cb078b959d945b67af0ad94c34238a tts/models/xtts.py
+f771f153e8238435caaf78d45544dbc5f8bf3f4268dd21fd94228a890ef11f43 tts/layers/xtts/gpt.py
+59d5d9ae171d39c1b63326581dbf188ce4b72bb0347f76671d779418792be5d0 tts/layers/xtts/perceiver_encoder.py
+7a61a26c545da1ea2fa7b2b770a6a828e66a83aa4722a8d66d4331a3db36d6f3 tts/layers/xtts/hifigan_decoder.py
+ca8283ce9c526a24a91c038c3dde84635fbdf65cd271de010ddb40fa26e0352d vocoder/models/hifigan_generator.py
+abb3ecf75c3457d5ba3ef75b0ae52ff079d979ced2a8aea83ab0d7a8522696ef encoder/models/resnet.py

@@ -1,0 +1,7 @@
+id,source,target,speaker,text_id,method,strength,reference,hypothesis,words,errors,wer
+SVBI_0_identity_0,Hindi,Chinese,SVBI,0,identity,0,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0
+SVBI_0_centroid_50,Hindi,Chinese,SVBI,0,centroid,0.5,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0
+SVBI_0_centroid_100,Hindi,Chinese,SVBI,0,centroid,1,the red bicycle rolled down the hill,the red bicycle rolled down the hill,7,0,0.0
+NCC_1_identity_0,Chinese,Hindi,NCC,1,identity,0,she packed 3 green apples for lunch,you packed 3 green apples for lunch,7,1,0.14285714285714285
+NCC_1_centroid_50,Chinese,Hindi,NCC,1,centroid,0.5,she packed 3 green apples for lunch,you packed 3 green apples for lunch,7,1,0.14285714285714285
+NCC_1_centroid_100,Chinese,Hindi,NCC,1,centroid,1,she packed 3 green apples for lunch,to pack 3 green apples for lunch,7,2,0.2857142857142857

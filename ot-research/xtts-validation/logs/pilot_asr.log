@@ -1,0 +1,8 @@
+Using custom `forced_decoder_ids` from the (generation) config. This is deprecated in favor of the `task` and `language` flags/config options.
+SVBI_0_identity_0 the red bicycle rolled down the hill 0
+SVBI_0_centroid_50 the red bicycle rolled down the hill 0
+SVBI_0_centroid_100 the red bicycle rolled down the hill 0
+NCC_1_identity_0 you packed 3 green apples for lunch 1
+NCC_1_centroid_50 you packed 3 green apples for lunch 1
+NCC_1_centroid_100 to pack 3 green apples for lunch 2
+Elapsed s 15.73414478999996

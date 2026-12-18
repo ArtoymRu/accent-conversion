@@ -1,0 +1,17 @@
+XTTS loaded in 27.03627106099998 s
+Extracted 184 speaker vectors and 10 prefixes
+SVBI_0_identity_0 full 2.315s, elapsed 17.985s, RMS 0.1227, peak 0.6381
+SVBI_0_identity_0 full 2.315s, elapsed 13.700s, RMS 0.1227, peak 0.6381
+Bit-identical full synthesis repeat SVBI_0_identity_0
+SVBI_0_centroid_50 full 2.315s, elapsed 13.716s, RMS 0.1236, peak 0.6329
+SVBI_0_centroid_50 decoder 2.315s, elapsed 1.527s, RMS 0.1236, peak 0.6329
+SVBI_0_centroid_100 full 2.315s, elapsed 13.050s, RMS 0.1244, peak 0.6111
+SVBI_0_centroid_100 decoder 2.315s, elapsed 1.614s, RMS 0.1244, peak 0.6111
+NCC_1_identity_0 full 2.176s, elapsed 14.185s, RMS 0.1316, peak 0.8723
+NCC_1_identity_0 full 2.176s, elapsed 10.451s, RMS 0.1316, peak 0.8723
+Bit-identical full synthesis repeat NCC_1_identity_0
+NCC_1_centroid_50 full 2.176s, elapsed 10.562s, RMS 0.1311, peak 0.8850
+NCC_1_centroid_50 decoder 2.176s, elapsed 1.433s, RMS 0.1311, peak 0.8850
+NCC_1_centroid_100 full 2.176s, elapsed 12.034s, RMS 0.1302, peak 0.8795
+NCC_1_centroid_100 decoder 2.176s, elapsed 1.577s, RMS 0.1302, peak 0.8795
+Total s 192.24204148200005 peak RSS KiB 4164768

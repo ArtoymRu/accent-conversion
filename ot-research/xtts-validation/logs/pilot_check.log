@@ -1,0 +1,9 @@
+{'id': 'SVBI_0_identity_0', 'active_fraction': np.float64(0.935064935064935), 'longest_quiet_s': 0.15, 'max_step': np.float64(0.257415771484375), 'dc': np.float64(0.0005418221522036786), 'wer': '0.0'}
+{'id': 'SVBI_0_centroid_50', 'active_fraction': np.float64(0.935064935064935), 'longest_quiet_s': 0.15, 'max_step': np.float64(0.24847412109375), 'dc': np.float64(0.001019214704838766), 'wer': '0.0'}
+{'id': 'SVBI_0_centroid_100', 'active_fraction': np.float64(0.935064935064935), 'longest_quiet_s': 0.15, 'max_step': np.float64(0.251434326171875), 'dc': np.float64(0.0015842486087078323), 'wer': '0.0'}
+{'id': 'NCC_1_identity_0', 'active_fraction': np.float64(0.9400921658986175), 'longest_quiet_s': 0.13, 'max_step': np.float64(0.41497802734375), 'dc': np.float64(0.000311738135767918), 'wer': '0.14285714285714285'}
+{'id': 'NCC_1_centroid_50', 'active_fraction': np.float64(0.9354838709677419), 'longest_quiet_s': 0.14, 'max_step': np.float64(0.3934326171875), 'dc': np.float64(-0.00038587345796472887), 'wer': '0.14285714285714285'}
+{'id': 'NCC_1_centroid_100', 'active_fraction': np.float64(0.9354838709677419), 'longest_quiet_s': 0.14, 'max_step': np.float64(0.418243408203125), 'dc': np.float64(-0.0011071814041511685), 'wer': '0.2857142857142857'}
+Mean full 13.589s, decoder only 1.538s, ASR including startup 2.622s/clip
+Remaining generation 225.6s, all ASR 236.0s
+Allow 10 extra minutes for loading, other metrics, geometry and I/O.
