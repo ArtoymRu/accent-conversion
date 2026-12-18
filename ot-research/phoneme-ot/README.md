@@ -64,6 +64,7 @@ parallel. The sequential commands use the same inputs and thread counts.
 python channel.py extract 2>&1 | tee logs/extract.log
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python scoring.py prepare 2>&1 | tee logs/natural.log
 python generate.py 2>&1 | tee logs/generate.log
+python verify.py | tee logs/verification.log
 python gallery.py | tee logs/gallery.log
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python scoring.py score 2>&1 | tee logs/score.log
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python phones.py 2>&1 | tee logs/phones.log
@@ -111,7 +112,7 @@ the exported validation folder before running reuse.py.
 | pilot_channel, pilot | Local intervention and ASR/voice checks on eight separate recordings |
 | features, bank | Frame archive digest and sampled indices into concatenated fitting frames, in panel order per speaker |
 | solvers | Direction and cell, with scaling residuals and trace checks |
-| audio | One resynthesis with signal checks and SHA-256 |
+| audio, levels | One resynthesis with signal checks and SHA-256, then paired RMS levels |
 | natural, scores | Real validation and independent audio measurements including transcripts |
 | ctc, local | Greedy strings and aligned tokens with available vowel formants |
 | geometry | Speech-frame cloud per direction and condition |
