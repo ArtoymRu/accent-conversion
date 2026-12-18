@@ -1,0 +1,20 @@
+/workspace/accentflow-venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Removing weight norm...
+[HiFiGAN] Generator loaded with 16,523,393 parameters.
+English Spanish ['english6', 'english9', 'english1', 'english5', 'spanish5', 'spanish7', 'spanish1', 'spanish2']
+supported 33 selected L IH D UW AE N OW AH HH S AA
+English Russian ['english6', 'english9', 'english1', 'english5', 'russian2', 'russian3', 'russian1', 'russian9']
+supported 33 selected IH G OW UW HH L R AE V F D
+English French ['english6', 'english9', 'english1', 'english5', 'french3', 'french6', 'french7', 'french8']
+supported 33 selected L IH UW AA D IY TH HH P EY T
+pilot english6_calibrate {'seconds': 4.54, 'peak': 0.6726575493812561, 'rms': 0.07552078366279602, 'clipped_fraction': np.float64(0.0)}
+pilot english6_calibrate {'seconds': 4.54, 'peak': 0.6790410876274109, 'rms': 0.07840000838041306, 'clipped_fraction': np.float64(0.0)}
+wave change 0.05173104
+english10_test Spanish 17 unique 83.99346410100043
+english7_test Spanish 34 unique 163.81466553000064
+english10_test Russian 50 unique 240.45879744800186
+english7_test Russian 66 unique 322.59793799399995
+english10_test French 82 unique 387.70831517400075
+english7_test French 98 unique 440.1590573249996
+SAA 102 conditions 98 unique files

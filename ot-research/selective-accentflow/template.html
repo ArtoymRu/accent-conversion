@@ -31,6 +31,7 @@ h1,h2,p{margin:0}h1{font:normal clamp(25px,2.6vw,36px)/1.2 Georgia,serif;letter-
 <div class="inline"><span class="keys">S / T · A / B · Space</span><button id="switch" class="mint">Switch A ↔ B</button><button id="restart">Replay</button><button id="reveal" hidden>Reveal</button><button id="shuffle" hidden>New pair</button></div></div>
 <p id="blindInfo" class="note" hidden></p><p id="error" role="alert"></p>
 <div class="duo"><div class="card" id="A"></div><div class="card" id="B"></div></div>
+<p class="warn note" id="warning" hidden style="margin-top:10px">The accent scorer failed its reference check for this comparison. Treat margin values as unreliable.</p>
 <div class="strip" id="focus"><div class="row"><div><b>Selective edit map</b> <span class="note"> · Green marks selected phones in this recording</span></div><button id="clear" hidden>Clear loop</button></div><div id="tokens" class="tokens"></div><p class="note" id="loopInfo"></p></div>
 <section class="ratings"><div class="row"><div><h2>Listening notes</h2><p class="note">Rate each clip from 1 (low) to 5 (high). Skip a judgment if unsure.</p></div><span id="status" role="status"></span></div>
 <form id="form"><table><thead><tr><th>What do you hear?</th><th>Clip A</th><th>Clip B</th></tr></thead><tbody id="questions"></tbody></table>
@@ -242,6 +243,7 @@ $('clear').onclick=clearLoop;
 function focusMap(){
  marked=-1;
  $('focus').hidden=blind&&!revealed;
+ $('warning').hidden=item.valid||(blind&&!revealed);
  $('tokens').innerHTML=item.phones.map(([ph,i,j],n)=>'<button class="'+(item.chosen.includes(ph)?'hit':'')+'" title="'+(i/50).toFixed(2)+'–'+(j/50).toFixed(2)+' s" data-n="'+n+'">'+ph+'</button>').join('');
  clearLoop();
  $('tokens').querySelectorAll('button').forEach(b=>b.onclick=()=>{

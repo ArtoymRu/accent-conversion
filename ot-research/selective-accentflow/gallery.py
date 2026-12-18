@@ -30,6 +30,7 @@ def pack(path,score):
 
 def collect(preview):
     sounds,sets={},[]
+    checks=[] if preview else read('screen')
     for domain in C['directions']:
         if preview and not (T/(domain+'_grid.csv')).exists(): continue
         test={r['key']:r for r in panel(domain) if r['role']=='test'}
@@ -60,7 +61,8 @@ def collect(preview):
             labels=frames(row)[1]
             breaks=np.r_[0,np.flatnonzero(np.diff(labels))+1,len(labels)]
             phones=[[PHONES[labels[i]],int(i),int(j)] for i,j in zip(breaks,breaks[1:]) if labels[i]>=0]
-            sets.append(dict(domain=domain,src=src,tgt=tgt,sp=sp,key=key,prompt=row['prompt'],
+            valid=preview or any(q['speaker']==sp and q['target']==tgt and int(q['valid']) for q in checks)
+            sets.append(dict(domain=domain,src=src,tgt=tgt,sp=sp,key=key,prompt=row['prompt'],valid=valid,
                              text=row['text'],source=key+'_raw',targets=[r['key']+'_raw' for r in refs],
                              tracks=tracks,chosen=chosen,phones=phones))
             if preview: return sets,sounds
