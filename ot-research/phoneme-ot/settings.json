@@ -1,0 +1,12 @@
+{
+ "fit": {"Hindi":["ASI","RRBI","TNI"],"Chinese":["BWC","LXC","TXHC"]},
+ "held": {"Hindi":"SVBI","Chinese":"NCC"},
+ "ranges": {"fit":[0,24],"calibrate":[24,32],"pilot":[32,36],"enroll":[44,49],"test":[49,57]},
+ "pilot_speakers":["ASI","BWC"],
+ "minimum_frames_per_fit_speaker": 6, "cap_per_cell": 16,
+ "strengths":[0.5,1.0], "epsilon_ratio":0.25,
+ "seed":2411, "minimum_token_count":4,
+ "diagnostic_phones":4,
+ "gate":{"max_wer_increase":0.05,"max_wer":0.30,"min_same_clip_cos":0.70,"min_local_rms":0.002,"min_local_ratio":3},
+ "criteria":{"minimum_gain":0.02,"matched_cos_gain":0.02,"cos_tolerance":0.02,"wer_tolerance":0.03,"mos_tolerance":0.15}
+}
