@@ -1,0 +1,29 @@
+{
+  "groups": {
+    "Hindi": {"fit": ["ASI", "RRBI", "TNI"], "held": "SVBI"},
+    "Chinese": {"fit": ["BWC", "LXC", "TXHC"], "held": "NCC"}
+  },
+  "prompt_counts": {"fit": 24, "condition": 20, "enroll": 5, "check": 28},
+  "shared_min_seconds": 2.0,
+  "texts": [
+    "The red bicycle rolled down the hill.",
+    "She packed three green apples for lunch.",
+    "We heard a quiet knock at the door.",
+    "Please bring the blue folder to my desk.",
+    "Our train leaves at seven tomorrow morning."
+  ],
+  "generation": {
+    "language": "en", "temperature": 0.75, "length_penalty": 1.0,
+    "repetition_penalty": 5.0, "top_k": 50, "top_p": 0.85,
+    "do_sample": true, "num_beams": 1, "speed": 1.0, "enable_text_splitting": false
+  },
+  "seed_base": 4123,
+  "gpt_chunk_seconds": 4,
+  "strengths": [0, 0.5, 1],
+  "epsilon_median_fraction": 0.25,
+  "ridge_trace_fraction": 0.05,
+  "marginal_tolerance": 1e-10,
+  "accent_min_accuracy_each": 0.70,
+  "sample_rate": 24000,
+  "pilot_pairs": [[0, 0], [1, 1]]
+}

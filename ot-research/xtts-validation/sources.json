@@ -1,0 +1,8 @@
+{
+  "data": ["datasets/chikingsley/l2-arctic-manual-v5.0-16k", "b7261545bc4e4a02910e9c85c659eb866e00db7a", ["data/train-00000-of-00001.parquet", "data/validation-00000-of-00001.parquet", "data/test-00000-of-00001.parquet", "README.md"]],
+  "xtts": ["coqui/XTTS-v2", "6c2b0d75eae4b7047358e3b6bd9325f857d43f77", ["config.json", "vocab.json", "LICENSE.txt", "model.pth"]],
+  "accent": ["Jzuluaga/accent-id-commonaccent_ecapa", "14bebf44b7e7a34204d0acc2c897935945fb5c51", ["hyperparams.yaml", "embedding_model.ckpt"]],
+  "speaker": ["speechbrain/spkrec-ecapa-voxceleb", "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286", ["hyperparams.yaml", "embedding_model.ckpt"]],
+  "asr": ["openai/whisper-base.en", "911407f4214e0e1d82085af863093ec0b66f9cd6", ["config.json", "generation_config.json", "model.safetensors", "preprocessor_config.json", "tokenizer_config.json", "vocab.json", "merges.txt", "tokenizer.json", "normalizer.json", "added_tokens.json", "special_tokens_map.json"]],
+  "mos": ["OpenVoiceOS-Model-Exports/utmos-onnx", "ff41b8f440cb12ecda18261f9ff7326d058275ce", ["utmos22_strong.onnx"]]
+}
