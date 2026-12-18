@@ -57,8 +57,9 @@ def main():
                     s=r['id']
                     if s not in group: continue
                     x,sr=sf.read(BytesIO(r['audio']['bytes']),dtype='float32',always_2d=True)
-                    assert sr==44100 and np.isfinite(x).all()
-                    y=resample_poly(x.mean(1),160,441)
+                    assert sr>=8000 and np.isfinite(x).all()
+                    if sr!=44100: print("Alternate native rate",s,sr)
+                    y=resample_poly(x.mean(1),16000,sr)
                     sf.write(DEST/(s+'.flac'),y,16000,subtype='PCM_16')
             for s in group:
                 m=speakers[s]
