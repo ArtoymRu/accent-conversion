@@ -1,0 +1,10 @@
+{
+  "seed": 240612998,
+  "base":"3f0e4e31d2a64dcc430c4d8d8cb270247d3fa28f",
+  "sparc":"d59139be64cdbd5a6cb76c73fda00af0d0e97e59",
+  "primary":["Russian","Spanish","French","Hindi"],
+  "l2":["SVBI_arctic_a0095","NJS_arctic_a0095"],
+  "strengths":[0.25,0.50,0.75,1.0],
+  "a":{"max_wer":0.30,"max_increase":0.10,"min_voice":0.50,"max_mos_drop":1.0},
+  "b":{"max_wer":0.30,"min_voice":0.35,"min_advantage":0.0}
+}
