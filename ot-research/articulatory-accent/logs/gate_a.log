@@ -1,0 +1,7 @@
+English Hindi original / identity own-L1 margin 0.2892283520596241 0.2978117119463301
+English Spanish original / identity own-L1 margin 0.1422330739006443 0.15168265680474313
+Hindi English original / identity own-L1 margin 0.3373393659636439 -0.10016085356161934
+Spanish English original / identity own-L1 margin 0.047311700642065836 -0.0035830677237147675
+real {'wer': 0.05000000000000001, 'voice': 0.7823605619896974, 'mos': 3.4880810260772703}
+identity {'wer': 0.16999999999999998, 'voice': 0.3579983645979223, 'mos': 3.6934452056884766}
+A pass False

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>SPARC · Listening room</title>
+<style>
+:root{--ink:#142e32;--green:#00695e;--paper:#f6f5ef;--soft:#5b6d6d;--edge:#d6dcd6;--mint:#d5f0e1;--orange:#974527;--peach:#ffe4cf;--mono:ui-monospace,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.47 system-ui,-apple-system,sans-serif}button,select,input,textarea,a{font:inherit;color:inherit;accent-color:var(--green)}button,select,a{touch-action:manipulation}button,select,textarea,.btn{border:1px solid var(--edge);border-radius:9px;background:#fff;padding:8px 13px;font-size:14px;font-weight:560;cursor:pointer}
+button:hover,select:hover,.btn:hover{border-color:var(--green);box-shadow:0 1px 4px #14302f10}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #2da88e;outline-offset:3px}
+a{color:var(--green)}[hidden]{display:none!important}button:disabled{opacity:.45;cursor:default}.main,.top{width:min(1160px,93%);margin:auto}.bar{border-bottom:1px solid var(--edge);background:#fffffafa}.top,nav,.row,.inline,.btn,.play,.label{display:flex;align-items:center;gap:10px}.top{justify-content:space-between;min-height:72px;gap:16px}.row{justify-content:space-between;flex-wrap:wrap}.inline{flex-wrap:wrap}.logo{display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-.9px;font-weight:730}.logo small{font:12px var(--mono);letter-spacing:0;border:1px solid #c5d7cf;padding:3px 5px;color:var(--green);border-radius:6px}.mint,.choice.active,.mode.active{background:var(--ink);color:white;border-color:var(--ink)}.modes{padding:3px;border:1px solid var(--edge);border-radius:12px;display:inline-flex;gap:2px;background:#efefe9}.mode{background:none;border:0;padding:6px 14px;font-size:13px}.match{font-size:13px;font-weight:530;display:inline-flex;gap:6px;align-items:center}.match input{width:17px;height:17px}.main{padding:24px 0 40px}
+nav{display:grid;grid-template-columns:1.45fr 1fr 1.5fr auto;gap:12px;align-items:end}nav label{display:grid;gap:6px;min-width:0}select{width:100%;min-width:0;text-overflow:ellipsis;padding-right:5px}nav select{height:43px}.cap,nav label,.smallcap{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1.35px;color:var(--soft)}nav select{font:570 14px system-ui;letter-spacing:0;text-transform:none}.arrows{display:flex;align-items:center;gap:6px}.arrows button{height:43px;font-size:19px;padding:4px 13px}.arrows span{font:13px var(--mono);margin:0 4px}
+h1,h2,p{margin:0}h1{font:normal clamp(25px,2.6vw,36px)/1.2 Georgia,serif;letter-spacing:-.6px;margin:7px 0 18px;text-wrap:pretty}h2{font-size:19px;letter-spacing:-.4px}.intro{padding:25px 0 0}.refgrid,.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.refbox,.card,.ratings,details{background:#fff;border:1px solid var(--edge);border-radius:15px;min-width:0}.refbox{padding:12px 16px}.refbox select{width:auto;padding:4px 7px;font-size:12px}.refhead{min-height:32px}.refname{font-size:14px;font-weight:680}.refname small{color:var(--soft);font-weight:500}.audioLine{display:flex;align-items:center;gap:11px;flex:1;min-width:0}.refbox .audioLine{margin:7px 0 3px}.play{border-radius:100px;background:var(--ink);color:white;justify-content:center;border:0;flex:none;height:40px;min-width:40px;padding:0 13px}.play svg{width:16px;height:16px;fill:currentColor}.play.on{background:#bb5132}.wave{position:relative;flex:1;min-width:0;height:44px;cursor:pointer;display:flex;align-items:center}.wave svg{width:100%;height:100%}.wave input{position:absolute;inset:0;height:100%;width:100%;margin:0;cursor:pointer;opacity:.001}.wave:focus-within{outline:2px solid #54b8a9}.time{font:12px var(--mono);white-space:nowrap;color:var(--soft)}.tiny{font-size:12px;color:var(--soft)}.section{margin:21px 0 12px}.section p{font-size:13px;color:var(--soft)}.card{padding:17px 19px 15px;--accent:var(--green);--tint:var(--mint);border-top:4px solid var(--accent)}#B{--accent:var(--orange);--tint:var(--peach)}.card .play{background:var(--accent);font-size:16px;min-width:78px;height:46px}.card select{font-weight:640;font-size:15px;flex:1;max-width:100%}.card .wave{height:55px}.card .audioLine{margin:10px 0}.tag{font:700 17px var(--mono);background:var(--tint);color:var(--accent);display:inline-grid;place-content:center;width:35px;height:35px;border-radius:9px;flex-shrink:0}.strength{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--soft);margin-top:11px}.strength span{margin-right:auto}.choice{padding:5px 10px;flex:0 1 17%;font-size:13px;color:var(--ink)}.choice.active{background:var(--accent);border-color:var(--accent)}.metrics{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--edge);padding-top:11px;margin-top:11px}.metrics b{display:block;font:600 17px var(--mono);margin-top:4px}.metrics small{color:var(--soft);font-size:11px}.trans{font-size:13px;line-height:1.5;margin-top:11px}.save{font-size:12px;text-decoration:none;color:var(--soft);white-space:nowrap}.note{color:var(--soft);font-size:13px}.strip{background:#e8eee7;border-radius:12px;padding:14px 16px;margin:14px 0}.tokens{display:flex;gap:3px;flex-wrap:wrap;margin:11px 0 7px}.tokens button{font:600 12px var(--mono);padding:5px 6px;border:none;border-radius:5px;color:#556467;background:#f9faf6}.tokens .hit{background:#096a5c;color:white}.tokens .loop{box-shadow:0 0 0 2px #d56828}.ratings{margin-top:16px;padding:20px}.ratings h2{margin-bottom:3px}.ratings table{width:100%;table-layout:fixed;margin:16px 0;border-collapse:collapse}.ratings tr{border-bottom:1px solid #ebeeea}.ratings td,.ratings th{padding:8px 0;font-weight:500;text-align:center}.ratings th:first-child{text-align:left;width:32%;font-size:14px}.ratings th small{display:block;font-weight:400;color:var(--soft)}.rating{display:flex;gap:5px;justify-content:center}.rating label{position:relative;flex:0 1 39px;cursor:pointer}.rating input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.rating span{display:block;border:1px solid var(--edge);border-radius:7px;padding:6px 0;font-size:13px}.rating input:checked+span{background:var(--ink);color:white}.rating input:focus-visible+span{outline:2px solid #2da88e}.rating input:hover+span{border-color:var(--green)}textarea{width:100%;resize:vertical;cursor:text;font-weight:400;margin-bottom:10px}details{padding:14px 17px;margin:15px 0}summary{cursor:pointer;font-weight:620;font-size:14px}details p,footer{font-size:13px;line-height:1.6;color:var(--soft);margin:9px 0}.rule{border-top:1px solid var(--edge);padding-top:15px;margin-top:20px}.warn{color:var(--orange)}.sr{position:absolute;left:-9999px}.keys{font:12px var(--mono)}#error{color:#9a3419;font-weight:600}#status{font-size:13px;color:var(--green)}#blindInfo{background:#fff4db;padding:11px 14px;border-radius:8px;margin-bottom:12px}
+@media(max-width:800px){nav{grid-template-columns:1fr 1fr}nav label:nth-child(3){grid-column:1}/**/.top{padding:12px 0;flex-wrap:wrap;gap:10px}.card{padding:13px}.duo,.refgrid{gap:10px}.choice{padding:5px}.section .row{gap:10px}.card .play{min-width:56px}.strength span{display:none}.choice{flex:1}.metrics b{font-size:14px}.metrics small{font-size:10px}.refbox{padding:10px}.ratings{padding:14px}.arrows{justify-self:end}}
+@media(max-width:630px){.main{padding-top:16px}.top{gap:8px}.logo{font-size:20px}.mode{padding:6px 10px}.duo,.refgrid{grid-template-columns:1fr}.row{gap:7px}.card{padding:12px 15px}.intro{padding-top:18px}.refhead{min-height:25px}.refbox .wave{height:33px}.card .wave{height:44px}.strength span{display:inline}.choice{flex:1}.metrics b{font-size:16px}.ratings table{table-layout:auto}.ratings td,.ratings th{display:block;padding:4px 0}.ratings th:first-child{width:100%}.ratings thead{display:none}.ratings tr{display:block;padding:10px 0}.rating:before{content:attr(data-side);font:bold 16px var(--mono);min-width:25px;align-self:center}.rating label{flex:1}.main,.top{width:94%}.ratings th small{display:inline;margin-left:5px}.keys{display:none}.save{font-size:11px}.arrows span{margin:0}.arrows button{padding:4px 10px}.strip{padding:12px}.top .inline{gap:7px}.top .btn{padding:6px 10px}.section{margin-top:19px}}
+
+.tokens .now{outline:2px solid #d56728;outline-offset:1px}
+@media(max-width:630px){nav{grid-template-columns:1fr auto}nav label:first-child,nav label:nth-child(3){grid-column:1/3}nav .arrows{grid-area:2/2}nav label:nth-child(2){grid-area:2/1}.refname{font-size:13px}.top .inline{width:100%;justify-content:space-between}}
+#trace{display:block;width:100%;height:158px;cursor:crosshair;margin:8px 0}
+#art{width:auto;max-width:100%}.roles{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font:12px/1.5 var(--mono);padding:12px 0;color:var(--soft)}
+.roles strong{color:var(--ink);font-weight:500}.roles span{overflow-wrap:anywhere}
+#legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:600}
+#summary{font-size:14px;background:#e6ede7;border-radius:9px;padding:10px 14px;margin:16px 0 0}
+#methodA,#methodB{flex:1}.card>.inline{width:100%}
+@media(max-width:630px){#art{width:100%}.roles{font-size:11px}.logo small{white-space:nowrap}}
+</style>
+<header class="bar"><div class="top">
+<div class="logo"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#00695e"/><path d="M7 16v5m5-10v14M18 6v24m6-17v10m5-8v5" stroke="#e9ffc2" stroke-width="3" stroke-linecap="round"/></svg>SPARC <small>Listening room</small></div>
+<div class="modes"><button id="labeled" class="mode active">Labeled</button><button id="blind" class="mode">Blind</button></div>
+<div class="inline"><label class="match"><input id="match" type="checkbox">Match loudness</label><button id="export" class="btn">Export CSV · 0</button></div>
+</div></header>
+<main class="main">
+<nav><label>Accent pair<select id="direction"></select></label><label>Source voice<select id="speaker"></select></label><label>Matched reader<select id="sentence"></select></label>
+<div class="arrows"><button id="prev" aria-label="Previous example">←</button><span id="count"></span><button id="next" aria-label="Next example">→</button></div></nav>
+<p id="summary"></p><div class="intro"><p class="cap" id="corpus"></p><h1 id="text"></h1></div>
+<div class="refgrid"><div id="S" class="refbox"></div><div id="T" class="refbox"></div></div>
+<div class="row section"><div><h2>Compare A and B</h2><p id="hint">Play either clip, then switch at the corresponding point.</p></div>
+<div class="inline"><span class="keys">S / T · A / B · Space</span><button id="switch" class="mint">Switch A ↔ B</button><button id="restart">Replay</button><button id="reveal" hidden>Reveal</button><button id="shuffle" hidden>New pair</button></div></div>
+<p id="blindInfo" class="note" hidden></p><p id="error" role="alert"></p>
+<div class="duo"><div class="card" id="A"></div><div class="card" id="B"></div></div>
+<div class="strip" id="focus">
+<div class="row"><h2>Estimated movement</h2><label class="match"><input type="checkbox" id="output" checked> Estimate from playback</label><select id="art" aria-label="Articulator and axis"></select><button id="clear" hidden>Clear loop</button></div>
+<div id="legend"></div><canvas id="trace" aria-label="Estimated movement on source time with approximate phone boundaries"></canvas>
+<p class="note" id="readout"></p><div id="tokens" class="tokens"></div><p class="note" id="loopInfo"></p></div>
+<section class="ratings"><div class="row"><div><h2>Listening notes</h2><p class="note">Rate each clip from 1 (low) to 5 (high). Skip a judgment if unsure.</p></div><span id="status" role="status"></span></div>
+<form id="form"><table><thead><tr><th>What do you hear?</th><th>Clip A</th><th>Clip B</th></tr></thead><tbody id="questions"></tbody></table>
+<textarea id="notes" aria-label="Optional listening notes" rows="2" placeholder="Optional notes on sounds, rhythm or artifacts"></textarea>
+<div class="row"><p id="storage" class="tiny">Saved in this browser only. Export CSV to keep a copy.</p><div class="inline"><button type="button" id="clearForm">Clear form</button><button class="mint" id="save">Save ratings</button></div></div></form></section>
+<details><summary>Listening guide and metric definitions</summary>
+<p>All speech is English. L1 labels describe the archive groups. Compare the original source with its reconstruction first. The comparison voice reads the same sentence. Selecting either reader changes the matched pair. Listen for consonants, vowel quality and rhythm separately from voice identity.</p>
+<p>The trajectory display compares estimates from the audio in standardized units. Uncheck Estimate from playback to inspect the actual decoder inputs. A reconstruction uses the original estimate. Identical traces share one line. No sensors were attached to these speakers. Select a phone to loop it. Switch aligns A and B on a common clock using phone anchors where timing differs. The player never stretches the audio.</p>
+<p>Blind mode randomizes A and B. Listen and save before revealing. In reconstruction trials the source reference switches to a separate passage to avoid revealing the answer. Recording quality and duration can still give clues. Export after the session because the CSV identifies the recordings. The tool is for informal listening. It does not balance a listening study.</p>
+<p>Match loudness attenuates playback to the quietest item or −23 LUFS, whichever is quieter. Downloads preserve original levels. ASR is normalized Whisper base.en. WER counts word edits relative to the reference. Voice is ECAPA cosine to a separate enrollment passage for the displayed voice. Quality is predicted UTMOS. Pitch is median voiced F0 measured by Praat.</p>
+</details>
+<footer class="rule"><b>Offline research collection · English speech</b><br>
+L2-ARCTIC by Zhao et al. (<a href="https://doi.org/10.21437/Interspeech.2018-1110">2018</a>), via <a href="https://huggingface.co/datasets/chikingsley/l2-arctic-manual-v5.0-16k">chikingsley</a>. Recordings and adaptations under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.<br>
+<a href="https://accent.gmu.edu/">Speech Accent Archive</a>, Steven Weinberger (2015), George Mason University, via <a href="https://huggingface.co/datasets/changelinglab/speechaccentarchive-pr">PRiSM / changelinglab</a>. Recordings and adaptations under <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>.<br>
+Noncommercial use. References are 16 kHz recordings or excerpts. Reconstructions and any edited clips are SPARC adaptations. Keep these credits and license links with excerpts. No speaker endorsement implied. No ratings leave this device automatically.</footer>
+</main>
+<script>
+'use strict';
+const {sets,sounds,traces}=/*BUNDLE*/;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[<>&"']/g,x=>'&#'+x.charCodeAt(0)+';');
+const names={real:'Original source',identity:'Source reconstruction',target:'Comparison reconstruction',swap:'Full trajectory swap',reverse:'Reverse swap',mix25:'Articulation · 25%',mix50:'Articulation · 50%',mix75:'Articulation · 75%',mix100:'Articulation · 100%',timing:'Timing only',prosody:'Pitch + loudness only'};
+const sides=['A','B'], slots=['S','T',...sides];
+const scale=['accent','voice','naturalness'], prompts=['Accent similarity','Source voice preservation','Naturalness'];
+const refText=['Compare with reference','Compare with source voice','Smooth and human-like'];
+const icons={play:'<svg viewBox="0 0 16 16"><path d="M3 1L15 8L3 15Z"/></svg>',pause:'<svg viewBox="0 0 16 16"><path d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg>'};
+let idx=0, item=sets[0], target=0, blind=false, revealed=false, tracks=defaults();
+let current='A', position=0, loop=null, active=null, players={}, levels=0, dirty=false, played=new Set(), marked=-1, last='A';
+let ratings=[], persistent=true;
+const storageKey='sparc-study-1';
+try{ratings=JSON.parse(localStorage.getItem(storageKey)||'[]'); if(!Array.isArray(ratings))ratings=[]}catch{persistent=false}
+function counter(){
+ $('export').textContent='Export CSV · '+ratings.length;
+ $('export').disabled=!ratings.length;
+ if(!persistent)$('storage').textContent='Storage unavailable. Export CSV before closing this tab.';
+}
+function ask(){return !dirty||confirm('Discard unsaved ratings for this pair?')}
+function reset(){
+ $('form').reset();dirty=false;$('status').textContent='';
+}
+function opts(obj,sel,res){
+ $(obj).innerHTML=Object.entries(res).map(([k,n])=>'<option value="'+esc(k)+'" '+(String(sel)===k?'selected':'')+'>'+esc(n)+'</option>').join('');
+}
+const dir=x=>x.domain+' · '+x.src+(x.tracks.swap?' → ':' / ')+x.tgt;
+function menu(){
+ opts('direction',dir(item),Object.fromEntries(sets.map(s=>[dir(s),dir(s)])));
+ opts('speaker',item.sp,Object.fromEntries(sets.filter(s=>dir(s)===dir(item)).map(s=>[s.sp,s.sp+' · '+s.src])));
+ opts('sentence',idx,Object.fromEntries(sets.flatMap((s,i)=>dir(s)===dir(item)?[[i,s.donor+' · '+s.tgt]]:[])));
+ $('sentence').disabled=$('sentence').options.length===1;
+ $('count').textContent=(idx+1)+' / '+sets.length;
+}
+function pick(i){
+ if(!ask()){menu();return}
+ halt();idx=(i+sets.length)%sets.length;item=sets[idx];target=0;loop=null;position=0;current='A';
+ if(blind)draw();else tracks=defaults();
+ render();
+}
+$('direction').onchange=e=>pick(sets.findIndex(x=>dir(x)===e.target.value));
+$('speaker').onchange=e=>pick(sets.findIndex(x=>dir(x)===dir(item)&&x.sp===e.target.value));
+$('sentence').onchange=e=>pick(+e.target.value);
+$('prev').onclick=()=>pick(idx-1);$('next').onclick=()=>pick(idx+1);
+function defaults(){return item.tracks.swap?{A:'identity',B:'swap'}:{A:'real',B:'identity'}}
+function draw(){
+ const random=a=>a[Math.floor(Math.random()*a.length)];
+ const methods=item.tracks.swap?Object.keys(item.tracks).filter(k=>!['target','reverse','real'].includes(k)):['real','identity'];
+ const a=random(methods);
+ tracks={A:a,B:random(methods.filter(x=>x!==a))};revealed=false
+}
+function mode(isBlind){
+ if(isBlind===blind||!ask())return;
+ halt();loop=null;position=0;current='A';blind=isBlind;revealed=false;
+ if(blind)draw();else tracks=defaults();
+ render()
+}
+$('blind').onclick=()=>mode(true);$('labeled').onclick=()=>mode(false);
+$('shuffle').onclick=()=>{if(!ask())return;halt();draw();loop=null;position=0;current='A';render()};
+$('reveal').onclick=()=>{halt();revealed=true;render(true)};
+function uid(side){
+ return side==='S'?(blind&&!revealed&&!item.tracks.swap?item.sp+'_enroll':item.source):side==='T'?item.targets[target]:item.tracks[tracks[side]]
+}
+function nameOf(s){return s.split('_')[0]}
+function mapTime(t,from,to){
+ if(from===to)return t;
+ const a=item.axis[from],b=item.axis[to],f=t*50;
+ let i=1;while(i<a.length-1&&a[i]<f)i++;
+ return (b[i-1]+(f-a[i-1])*(b[i]-b[i-1])/(a[i]-a[i-1]))/50
+}
+function master(s,t){return mapTime(t,sounds[uid(s)].clock,item.sp)}
+function local(s,t){return mapTime(t,item.sp,sounds[uid(s)].clock)}
+function clock(t){return t.toFixed(1)+' s'}
+function halt(){
+ if(active&&players[active]){
+  players[active].pause();
+  if(sides.includes(active))position=master(active,players[active].currentTime)
+ }
+ active=null;paint()
+}
+function volume(){
+ for(const slot of slots)if(players[slot])players[slot].volume=$('match').checked?Math.min(1,10**((levels-sounds[uid(slot)].lufs)/20)):1;
+}
+$('match').onchange=volume;
+function begin(slot,t=0){
+ halt();const p=players[slot],duration=sounds[uid(slot)].seconds;
+ if(sides.includes(slot)){
+  current=slot;
+  if(loop&&(t<loop.start||t>=loop.end))t=loop.start;
+  position=t;t=local(slot,t)
+ }
+ if(t>=duration-.015)t=0;
+ active=slot;last=slot;
+ p.currentTime=t;
+ p.play().then(()=>{played.add(slot)}).catch(e=>{if(e.name!=='AbortError'){$('error').textContent='Audio is unavailable. Use a browser with FLAC playback support.';halt()}});
+ paint()
+}
+function toggle(slot){
+ if(active===slot){halt();return}
+ const t=sides.includes(slot)?(active&&sides.includes(active)?master(active,players[active].currentTime):position):players[slot].currentTime;
+ begin(slot,t)
+}
+function swap(){
+ const dest=current==='A'?'B':'A';
+ begin(dest,active&&sides.includes(active)?master(active,players[active].currentTime):position)
+}
+$('switch').onclick=swap;
+$('restart').onclick=()=>begin(current,0);
+function paint(){
+ for(const s of slots){
+  const b=$('play'+s),p=players[s];if(!b||!p)continue;
+  const isActive=active===s;
+  b.innerHTML=icons[isActive?'pause':'play']+(sides.includes(s)?s:'');
+  b.classList.toggle('on',isActive);b.setAttribute('aria-label',(isActive?'Pause ':'Play ')+({S:'original',T:'target',A:'A',B:'B'}[s]));
+  updateTime(s)
+ }
+}
+function updateTime(s){
+ const t=sides.includes(s)?local(s,position):players[s].currentTime;
+ const length=sounds[uid(s)].seconds;
+ $('seek'+s).value=t;
+ $('time'+s).textContent=blind&&!revealed&&sides.includes(s)?'—':clock(t>0?t:length);
+ $('fill'+s).setAttribute('width',Math.min(720,t/length*720));
+}
+function markPhone(t){
+ const n=item.phones.findIndex(([p,i,j])=>i<=t*50&&t*50<j);
+ plot(t);if(n===marked)return;
+ const items=$('tokens').children;
+ if(items[marked])items[marked].classList.remove('now');
+ if(items[n])items[n].classList.add('now');
+ marked=n
+}
+function tick(){
+ if(active){
+  const p=players[active];
+  if(sides.includes(active)){
+   if(loop&&master(active,p.currentTime)>=loop.end)p.currentTime=local(active,loop.start);
+   position=master(active,p.currentTime);sides.forEach(updateTime);markPhone(position)
+  }else updateTime(active);
+ }
+ requestAnimationFrame(tick)
+}
+function wave(s){
+ const audio=sounds[uid(s)], hidden=blind&&!revealed&&sides.includes(s),path=(hidden?Array(180).fill(12):audio.peaks).map((v,i)=>'M'+(4*i+2)+' '+(50-Math.max(2,v*.47))+'v'+Math.max(4,v*.94)).join('');
+ return '<div class="audioLine"><button class="play" id="play'+s+'"></button><div class="wave"><svg viewBox="0 0 720 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="clip'+s+'"><rect width="0" height="100" id="fill'+s+'"/></clipPath></defs><path d="'+path+'" stroke="#8da19e" stroke-width="2.6"/><path d="'+path+'" stroke="currentColor" stroke-width="3.4" clip-path="url(#clip'+s+')"/></svg><input id="seek'+s+'" aria-label="Seek '+s+'" type="range" min="0" step=".001" max="'+audio.seconds+'" value="0"></div><span class="time" id="time'+s+'"></span></div>'
+}
+function attach(s){
+ const p=players[s]=new Audio('data:audio/flac;base64,'+sounds[uid(s)].blob);
+ p.preload='auto';
+ p.onended=()=>{if(active!==s||players[s]!==p)return;if(loop&&sides.includes(s)){begin(s,loop.start);return}
+ active=null;p.currentTime=0;if(sides.includes(s)){position=0;markPhone(-1)}paint()};
+ $('play'+s).onclick=()=>toggle(s);
+ $('seek'+s).oninput=e=>{
+  const v=+e.target.value;
+  if(sides.includes(s)){
+    clearLoop();position=master(s,v);markPhone(position);current=s;
+    if(active&&sides.includes(active))current=active;
+    sides.forEach(x=>{players[x].currentTime=local(x,position);updateTime(x)})
+  }else{p.currentTime=v;updateTime(s)}
+ }
+}
+function metrics(s){
+ const sound=sounds[uid(s)],r=sound.metrics;
+ if(!r)return '<p class="note">Separate enrollment passage · '+esc(sound.text)+'</p>';
+
+ const nums=[['WER',(100*r.wer).toFixed(1)+'%'],['Voice',(+r.voice).toFixed(3)],['Quality',(+r.mos).toFixed(2)],['Pitch',Math.round(r.f0)+' Hz']];
+ const summary='<div class="metrics">'+nums.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>';
+ const transcript='<p class="trans"><span class="cap">ASR</span> &nbsp;'+esc(r.hypothesis||'∅')+'</p>';
+ const file='<div class="row tiny" style="margin-top:10px"><span>'+sound.lufs.toFixed(1)+' LUFS · '+r.errors+' / '+r.words+' word edits</span><a id="file'+s+'" class="save" download="'+esc(uid(s))+'.flac">↓ Original level</a></div>';
+ return sides.includes(s)?summary+transcript+file:'<details style="margin:8px 0 0;padding:6px 10px"><summary class="tiny">Transcript and measures</summary>'+summary+transcript+file+'</details>'
+}
+function reference(s){
+ const isS=s==='S',sp=isS?item.sp:nameOf(item.targets[target]);
+ const select=(!isS&&item.targets.length>1);
+ $(s).innerHTML='<div class="refhead row"><div class="refname">'+(isS?(uid('S')===item.source?'Source · ':'Voice reference · ')+item.src:'Comparison · '+item.tgt)+' <small> / '+esc(sp)+'</small></div>'+(select?'<select id="target" aria-label="Target speaker"></select>':'<span class="cap">Original</span>')+'</div>'+wave(s)+metrics(s);
+ if(select){
+  opts('target',target,item.targets.map(nameOf));
+  $('target').onchange=e=>{if(!ask()){$('target').value=target;return}halt();target=+e.target.value;render()}
+ }
+}
+function roles(k){
+ let a=item.sp,v=a,t=a,p=a,d=item.donor;
+ if(k==='target'){a=v=t=p=d}
+ if(k==='swap'){a=t=p=d}
+ if(k==='reverse')v=d;
+ if(k==='timing')t=d;
+ if(k==='prosody')p=d;
+ if(k.startsWith('mix'))a=k==='mix100'?d:item.sp+' + '+d;
+ return '<div class="roles">'+[['Voice',v],['Articulation',a],['Timing',t],['Pitch & level',p]].map(([role,x])=>'<span>'+role+' <strong>'+esc(x)+'</strong></span>').join('')+'</div>'
+}
+function card(s){
+ const k=tracks[s],mask=blind&&!revealed;
+ const controls=mask?'<strong>Hidden version</strong>':blind?'<strong>'+names[k]+'</strong>':'<select id="method'+s+'" aria-label="Method '+s+'"></select>';
+ const top='<div class="inline" style="flex-wrap:nowrap"><span class="tag">'+s+'</span>'+controls+'</div>';
+ $(s).innerHTML=top+(mask?'':roles(k))+wave(s)+(mask?'':metrics(s));
+ if(!blind){
+  opts('method'+s,k,Object.fromEntries(Object.keys(item.tracks).map(m=>[m,names[m]])));
+  $('method'+s).onchange=e=>{if(!ask()){e.target.value=k;return}halt();tracks[s]=e.target.value;render()}
+ }
+}
+function clearLoop(){
+ loop=null;$('clear').hidden=true;document.querySelectorAll('.loop').forEach(b=>b.classList.remove('loop'));
+ $('loopInfo').textContent='Click a phone to loop it with surrounding context. Canonical labels are approximate.'
+}
+$('clear').onclick=clearLoop;
+function focusMap(){
+ marked=-1;
+ $('focus').hidden=blind&&!revealed;
+ if(!$('focus').hidden)plot(position);
+ $('tokens').innerHTML=item.phones.map(([ph,i,j],n)=>'<button class="'+(false?'hit':'')+'" title="'+(i/50).toFixed(2)+'–'+(j/50).toFixed(2)+' s" data-n="'+n+'">'+ph+'</button>').join('');
+ clearLoop();
+ $('tokens').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  clearLoop();const n=+b.dataset.n,[ph,i,j]=item.phones[n];
+  loop={start:Math.max(0,i/50-.24),end:Math.min(sounds[item.source].seconds,j/50+.24)};
+  b.classList.add('loop');$('clear').hidden=false;
+  $('loopInfo').textContent='Looping '+ph+' with context · '+loop.start.toFixed(2)+'–'+loop.end.toFixed(2)+' s. Switch A and B to compare.';
+  begin(current,loop.start)
+ })
+}
+function render(keep=false){
+ halt();last=current;if(!keep){reset();played.clear()}
+ menu();
+ const swap=!!item.tracks.swap;
+ $('summary').textContent=blind&&!revealed&&!swap?'Which version better preserves the reader’s accent and voice? Listen to the separate voice reference, then compare A and B.':swap?'Full swap uses the comparison speaker’s entire trajectory and the source voice vector. '+(item.tracks.mix25?'Articulation controls keep the source voice, time, pitch and level.':'Interpolation was not run for this case.'):'Reconstruction check only. Compare the source recording with its SPARC reconstruction. The second reader is a reference. These clips contain no accent edits.';
+ $('hint').textContent='Switch at the corresponding point in the sentence.';
+ $('questions').querySelector('th').innerHTML=swap?'Target accent similarity <small>Compare with target</small>':'Original accent preserved <small>Compare with source</small>';
+ $('text').textContent=item.text;
+ $('corpus').textContent=(item.domain==='SAA'?'Speech Accent Archive':'L2-ARCTIC')+' / '+item.prompt.replace('passage2','Final sentence').replace('arctic_a','Sentence ');
+ $('blindInfo').hidden=!blind;
+ $('blindInfo').textContent=revealed?'Methods revealed. Ratings saved now are marked as revealed.':'Two versions in random order. Rate before revealing the labels.';
+ $('reveal').hidden=!blind||revealed;$('shuffle').hidden=!blind;
+ for(const m of ['labeled','blind']){
+  const status=(m==='blind')===blind;$(m).classList.toggle('active',status);$(m).setAttribute('aria-pressed',status)
+ }
+ levels=Math.min(-23,...[item.source,item.sp+'_enroll',...item.targets,...Object.values(item.tracks)].map(k=>sounds[k].lufs));
+ reference('S');reference('T');sides.forEach(card);focusMap();
+ for(const s of slots){
+  attach(s);
+  if($('file'+s))$('file'+s).href=players[s].src
+ }
+ volume();paint();markPhone(position)
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,textarea,select')||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ const k=e.key.toUpperCase();
+ if(slots.includes(k)){e.preventDefault();toggle(k)}
+ if(k===' '&&(!e.target.matches('button')||e.target.closest('.play,#switch,#restart'))){e.preventDefault();if(active)halt();else toggle(last)}
+});
+$('questions').innerHTML=scale.map((name,i)=>'<tr><th>'+prompts[i]+' <small>'+refText[i]+'</small></th>'+sides.map(s=>'<td><div class="rating" data-side="'+s+'">'+[1,2,3,4,5].map(v=>'<label><input type="radio" aria-label="'+s+' '+prompts[i]+' '+v+'" name="'+s+name+'" value="'+v+'"><span>'+v+'</span></label>').join('')+'</div></td>').join('')+'</tr>').join('');
+$('form').oninput=()=>{dirty=true;$('status').textContent='Unsaved'};
+$('clearForm').onclick=()=>{if(ask())reset()};
+$('form').onsubmit=e=>{
+ e.preventDefault();const form=new FormData(e.target);if(![...form.values()].length){$('status').textContent='Select at least one rating.';return}
+ const stamp=new Date().toISOString();
+ for(const s of sides){
+  const method=tracks[s],strength=method.startsWith('mix')?method.slice(3):method==='identity'?0:'';
+  ratings.push({time:stamp,mode:blind?(revealed?'revealed':'blind'):'labeled',accent_reference:item.tracks.swap?'target':'source',dataset:item.domain,source:item.sp,direction:item.src+' to '+item.tgt,
+   prompt:item.prompt,target:nameOf(uid('T')),side:s,method,strength,file:uid(s),other:uid(s==='A'?'B':'A'),matched:$('match').checked,played:played.has(s),
+   source_reference:uid('S'),references_played:played.has('S')&&played.has('T'),...Object.fromEntries(scale.map(n=>[n,form.get(s+n)||''])),notes:$('notes').value})
+ }
+ try{localStorage.setItem(storageKey,JSON.stringify(ratings))}catch{persistent=false}
+ reset();counter();$('status').textContent='Saved both rows · '+ratings.length/2+' pairs'
+};
+$('export').onclick=()=>{
+ if(!ratings.length)return;
+ const keys=Object.keys(ratings[0]);
+ const csvCell=x=>{const s=String(x);return '"'+(/^[\s]*[=+@-]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'};
+ const csv=[keys.join(','),...ratings.map(r=>keys.map(k=>csvCell(r[k])).join(','))].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='sparc-ratings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+const articulators=['Tongue dorsum','Tongue blade','Tongue tip','Lower incisor','Upper lip','Lower lip'];
+opts('art',5,articulators.flatMap(n=>[n+' · X',n+' · Y']));
+const chart=$('trace'), ctx=chart.getContext('2d');
+let background=null,plotKey='';
+function plot(t){
+ if($('focus').hidden)return;
+ const w=chart.clientWidth,h=chart.clientHeight;
+ if(!w||!h)return;
+ const dim=+$('art').value;
+ const playback=$('output').checked;
+ const key=[idx,dim,w,h,playback,uid('A'),uid('B')].join('/');
+ const end=item.axis[item.sp].at(-1),left=34,length=w-left-4,X=f=>left+length*f/end;
+ if(key!==plotKey){
+  plotKey=key;
+  const ratio=window.devicePixelRatio||1;
+  chart.width=w*ratio;chart.height=h*ratio;
+  background=document.createElement('canvas');
+  background.width=chart.width;background.height=chart.height;
+  const g=background.getContext('2d');g.scale(ratio,ratio);
+  const series=[];
+  for(const [slot,label,col] of [['A','A','#00695e'],['B','B','#a4421a'],['T','Reference','#655593']]){
+   if(slot==='T'&&(item.domain==='L2'||series.length>=2))continue;
+   const data=sounds[uid(slot)],id=playback&&data.output?data.output:data.trace,existing=series.find(x=>x.id===id);
+   if(existing){existing.label+=' + '+label;continue}
+   series.push({id,col,label,clock:data.clock,values:traces[id][dim]})
+  }
+  $('legend').innerHTML=series.map(({label,col})=>'<span style="color:'+col+'">━ '+label+'</span>').join('')+'<span class="note">'+(playback?'Re-encoded audio':'Model inputs')+' · source time · standardized units</span>';
+  const span=Math.max(2,...series.map(r=>Math.ceil(Math.max(...r.values.map(Math.abs))/1000)));
+  const Y=z=>h/2-z/span*(h/2-22);
+  g.font='11px ui-monospace,monospace';g.textAlign='right';
+  for(const z of [-span,0,span]){
+   g.fillStyle='#536769';g.fillText(z,left-8,Y(z)+4);
+   g.fillStyle=z?'#d6dcd6':'#9aaba7';g.fillRect(left,Y(z),length,1)
+  }
+  let labelEdge=0;
+  for(const [phone,a,b] of item.phones){
+   g.fillStyle='#19332c1a';g.fillRect(X(a),17,1,h-33);
+   const center=X((a+b)/2);
+   if(center-labelEdge<10)continue;
+   g.textAlign='center';g.fillStyle='#4e6561';g.fillText(phone,center,12);
+   labelEdge=center+g.measureText(phone).width/2
+  }
+  for(const {col,values,clock} of [...series].reverse()){
+   g.beginPath();g.lineWidth=2;g.lineJoin='round';g.strokeStyle=col;
+   values.forEach((z,i)=>g.lineTo(X(50*mapTime((i+.5)/50,clock,item.sp)),Y(z/1000)));
+   g.stroke()
+  }
+  g.fillStyle='#536769';g.textAlign='left';
+  for(let j=0;j<end/50;j++)g.fillText(j+'s',X(j*50),h-2)
+ }
+ ctx.clearRect(0,0,chart.width,chart.height);ctx.drawImage(background,0,0);
+ ctx.fillStyle='#192d2a';ctx.fillRect(X(Math.max(0,t)*50)*chart.width/w,0,2,chart.height);
+ const ph=item.phones.find(([,i,j])=>i<=t*50&&t*50<j);
+ $('readout').textContent='Source '+Math.max(0,t).toFixed(2)+' s · '+(ph?ph[0]:'—')+' · Estimated movement, approximate canonical boundaries. Click to seek.'
+}
+chart.onclick=e=>{
+ clearLoop();
+ const t=Math.max(0,Math.min(1,(e.offsetX-34)/(chart.clientWidth-38)))*item.axis[item.sp].at(-1)/50;
+ begin(current,t)
+};
+$('output').onchange=$('art').onchange=()=>plot(position);window.addEventListener('resize',()=>plot(position));
+
+counter();render();tick();
+</script>
+</html>

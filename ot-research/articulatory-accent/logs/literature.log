@@ -1,0 +1,52 @@
+data/train-00000-of-00011.parquet 293149
+2610.29351 Closed-Loop Dual-Reference Guidance for Accent Control in Cross-Lingual Voice Cloning
+2603.14275 Controllable Accent Normalization via Discrete Diffusion
+2609.32777 DEFINE: Exemplar-Guided Accent Control for Zero-Shot TTS
+2610.01961 Multi-sample Synthetic Supervision for Accent Conversion
+2609.17234 Self-Distilled Pronunciation and Accent Control for Neural Text-to-Speech
+2609.22031 Partial Accent-Control Editing in Frozen Speech Representations for Accent Conversion
+2603.05977 Activation Steering for Accent-Neutralized Zero-Shot Text-To-Speech
+2609.01016 Phrase-Localized Language-Contrastive Guidance: Training-Free Localized Accent Control for Code-Switching Text-to-Speech
+2606.25403 CrossAccent-TTS: Cross-Lingual Accent-Intensity Controllable Text-to-Speech via Disentangled Speaker and Accent Representations
+data/train-00001-of-00011.parquet 293149
+2510.10785 FAC-FACodec: Controllable Zero-Shot Foreign Accent Conversion with Factorized Speech Codec
+2604.27281 Accent Conversion: A Problem-Driven Survey of Sociolinguistic and Technical Constraints
+2604.25332 Robust Accent Identification via Voice Conversion and Non-Timbral Embeddings
+2603.07534 Accent Vector: Controllable Accent Manipulation for Multilingual TTS Without Accented Data
+2602.19166 CosyAccent: Duration-Controllable Accent Normalization Using Source-Synthesis Training Data
+2505.15965 Analyzing the Impact of Accent on English Speech: Acoustic and Articulatory Perspectives
+2507.01348 SpeechAccentLLM: A Unified Framework for Foreign Accent Conversion and Text to Speech
+2507.03149 On the Relationship between Accent Strength and Articulatory Features
+data/train-00002-of-00011.parquet 293149
+2506.16580 Streaming Non-Autoregressive Model for Accent Conversion and Pronunciation Improvement
+2410.14997 Improving Pronunciation and Accent Conversion through Knowledge Distillation And Synthetic Ground-Truth from Native TTS
+2502.20311 Adapting Automatic Speech Recognition for Accented Air Traffic Control Communications
+2409.09352 MacST: Multi-Accent Speech Synthesis via Text Transliteration for Accent Conversion
+2412.08312 A Unified Model For Voice and Accent Conversion In Speech and Singing using Self-Supervised Learning and Feature Extraction
+2410.03734 Accent conversion using discrete units with parallel data synthesized from controllable accented TTS
+2406.01018 Accent Conversion in Text-To-Speech Using Multi-Level VAE and Adversarial Training
+2408.10096 Convert and Speak: Zero-shot Accent Conversion with Minimum Supervision
+2406.05947 Accent Conversion with Articulatory Representations
+2405.13162 Non-autoregressive real-time Accent Conversion model with voice cloning
+data/train-00003-of-00011.parquet 293149
+2401.03538 Transfer the linguistic representations from TTS to accent conversion with non-parallel data
+2312.16850 Accent-VITS:accent transfer for end-to-end TTS
+2211.13282 Voice-preserving Zero-shot Multiple Accent Conversion
+2309.02133 Evaluating Methods for Ground-Truth-Free Foreign Accent Conversion
+2212.05751 Zero-Shot Accent Conversion using Pseudo Siamese Disentanglement Network
+2212.10204 TTS-Guided Training for Accent Conversion Without Parallel Data
+2303.07578 VANI: Very-lightweight Accent-controllable TTS for Native and Non-native speakers with Identity Preservation
+data/train-00004-of-00011.parquet 293149
+2211.05850 Remap, warp and attend: Non-parallel many-to-many accent conversion with Normalizing Flows
+2204.05460 CorrectSpeech: A Fully Automated System for Speech Correction and Accent Reduction
+2208.13183 Training Text-To-Speech Systems From Synthetic Data: A Practical Approach For Accent Transfer Tasks
+data/train-00005-of-00011.parquet 293149
+2103.05834 Best of Both Worlds: Robust Accented Speech Recognition with Adversarial Transfer Learning
+2011.08609 Accent and Speaker Disentanglement in Many-to-many Voice Conversion
+2008.03359 A New Approach to Accent Recognition and Conversion for Mandarin Chinese
+2005.09271 Improving Accent Conversion with Reference Encoder and End-To-End Text-To-Speech
+data/train-00006-of-00011.parquet 293149
+data/train-00007-of-00011.parquet 293148
+data/train-00008-of-00011.parquet 293148
+data/train-00009-of-00011.parquet 293148
+data/train-00010-of-00011.parquet 293148

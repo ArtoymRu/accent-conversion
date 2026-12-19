@@ -1,0 +1,15 @@
+Reference waveforms 40 ['english10', 'russian5', 'spanish13', 'french12', 'hindi6', 'english7', 'russian11', 'spanish6', 'french9', 'hindi3', 'SVBI', 'NJS', 'English', 'Russian', 'Spanish', 'French', 'Hindi']
+Using custom `forced_decoder_ids` from the (generation) config. This is deprecated in favor of the `task` and `language` flags/config options.
+english10_real 0.1 0.767 3.591 84.92
+russian5_real 0.2 0.809 3.769 91.92
+spanish13_real 0.0 0.832 3.508 98.78
+french12_real 0.0 0.772 3.791 104.48
+hindi6_real 0.0 0.736 3.249 110.46
+english7_real 0.1 0.851 3.142 117.11
+russian11_real 0.0 0.738 3.509 126.98
+spanish6_real 0.05 0.846 3.463 140.31
+french9_real 0.05 0.78 3.686 151.8
+hindi3_real 0.0 0.692 3.172 162.43
+SVBI_real 0.077 0.865 3.683 170.23
+NJS_real 0.0 0.85 4.31 182.39
+english10_identity 0.15 0.231 3.989 194.03

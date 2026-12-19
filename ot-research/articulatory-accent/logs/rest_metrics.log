@@ -1,0 +1,8 @@
+Using custom `forced_decoder_ids` from the (generation) config. This is deprecated in favor of the `task` and `language` flags/config options.
+english7_identity 0.35 0.316 3.041 17.02
+russian11_identity 0.15 0.361 3.643 24.69
+spanish6_identity 0.2 0.421 3.528 31.19
+french9_identity 0.1 0.397 3.981 36.94
+hindi3_identity 0.15 0.36 3.681 43.36
+SVBI_identity 0.154 0.572 3.382 46.47
+NJS_identity 0.077 0.453 4.364 49.36

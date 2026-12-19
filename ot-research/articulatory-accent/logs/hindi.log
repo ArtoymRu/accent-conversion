@@ -1,0 +1,11 @@
+Metadata 979afd5a7b0b53fa5d8e8a9b8587a1fbc2de8567d4c6b6c7fbaead28d55cf33b
+3 [(0, 0, []), (1, 5, ['hindi1', 'hindi10']), (2, 5, ['hindi5', 'hindi6']), (3, 0, []), (4, 0, [])]
+Reading 3 1 5
+Reading 3 2 5
+hindi metadata 18 matched 10
+{'speaker': 'hindi4', 'group': 'Hindi', 'sex': 'F', 'greedy_error': 0.15315315315315314, 'first': np.float64(0.9777777777777777), 'middle': np.float64(0.8571428571428571), 'last': np.float64(0.7846153846153846), 'keep': 1} 26.57
+{'speaker': 'hindi5', 'group': 'Hindi', 'sex': 'F', 'greedy_error': 0.2747747747747748, 'first': np.float64(0.7555555555555555), 'middle': np.float64(0.7053571428571429), 'last': np.float64(0.7538461538461538), 'keep': 1} 42.75
+{'speaker': 'hindi6', 'group': 'Hindi', 'sex': 'F', 'greedy_error': 0.11261261261261261, 'first': np.float64(0.9333333333333333), 'middle': np.float64(0.8928571428571429), 'last': np.float64(0.8769230769230769), 'keep': 1} 60.5
+{'speaker': 'hindi1', 'group': 'Hindi', 'sex': 'M', 'greedy_error': 0.25225225225225223, 'first': np.float64(0.8666666666666667), 'middle': np.float64(0.7946428571428571), 'last': np.float64(0.7076923076923077), 'keep': 1} 74.5
+{'speaker': 'hindi2', 'group': 'Hindi', 'sex': 'M', 'greedy_error': 0.24324324324324326, 'first': np.float64(0.9333333333333333), 'middle': np.float64(0.7410714285714286), 'last': np.float64(0.6923076923076923), 'keep': 1} 87.14
+{'speaker': 'hindi3', 'group': 'Hindi', 'sex': 'M', 'greedy_error': 0.16216216216216217, 'first': np.float64(0.9555555555555556), 'middle': np.float64(0.8392857142857143), 'last': np.float64(0.8307692307692308), 'keep': 1} 99.73

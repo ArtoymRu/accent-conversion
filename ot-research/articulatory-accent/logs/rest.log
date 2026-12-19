@@ -1,0 +1,23 @@
+/workspace/accentflow-venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+CPU 2.6.0+cpu 2 threads 16000 Hz 50 fps
+Loaded 4.887076612998499
+/workspace/accentflow-venv/lib/python3.12/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+english7 encode 72.52 {'ema': (346, 12), 'loudness': (348, 1), 'pitch': (347, 1), 'periodicity': (347, 1), 'pitch_stats': (2,), 'spk_emb': (64,), 'ft_len': ()}
+english7_identity 110720 5.216 0.3366
+/workspace/accentflow-venv/lib/python3.12/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+russian11 encode 106.66 {'ema': (440, 12), 'loudness': (442, 1), 'pitch': (441, 1), 'periodicity': (441, 1), 'pitch_stats': (2,), 'spk_emb': (64,), 'ft_len': ()}
+russian11_identity 140800 19.377 0.3845
+spanish6 encode 76.05 {'ema': (406, 12), 'loudness': (408, 1), 'pitch': (407, 1), 'periodicity': (407, 1), 'pitch_stats': (2,), 'spk_emb': (64,), 'ft_len': ()}
+spanish6_identity 129920 7.36 0.3264
+french9 encode 48.5 {'ema': (283, 12), 'loudness': (285, 1), 'pitch': (284, 1), 'periodicity': (284, 1), 'pitch_stats': (2,), 'spk_emb': (64,), 'ft_len': ()}
+french9_identity 90560 5.178 0.271
+hindi3 encode 69.17 {'ema': (359, 12), 'loudness': (361, 1), 'pitch': (360, 1), 'periodicity': (360, 1), 'pitch_stats': (2,), 'spk_emb': (64,), 'ft_len': ()}
+hindi3_identity 114880 8.107 0.2969
+SVBI encode 28.49 {'ema': (169, 12), 'loudness': (170, 1), 'pitch': (170, 1), 'periodicity': (170, 1), 'pitch_stats': (2,), 'spk_emb': (64,), 'ft_len': ()}
+SVBI_identity 54080 2.833 0.2149
+NJS encode 38.26 {'ema': (223, 12), 'loudness': (224, 1), 'pitch': (224, 1), 'periodicity': (224, 1), 'pitch_stats': (2,), 'spk_emb': (64,), 'ft_len': ()}
+NJS_identity 71360 3.874 0.3465
+Total seconds 496.68997658399167

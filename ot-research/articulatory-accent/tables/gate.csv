@@ -1,0 +1,9 @@
+measure,value,relation,threshold,passed
+identity_wer,0.16999999999999998,<=,0.3,1
+delta_wer,0.12,<=,0.1,0
+identity_voice,0.3579983645979223,>=,0.5,0
+delta_mos,0.20536417961120607,>=,-1.0,1
+English-Hindi English,0.2978117119463301,>,0,1
+English-Hindi Hindi,-0.10016085356161934,>,0,0
+English-Spanish English,0.15168265680474313,>,0,1
+English-Spanish Spanish,-0.0035830677237147675,>,0,0

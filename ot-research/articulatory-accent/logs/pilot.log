@@ -1,0 +1,20 @@
+/workspace/accentflow-venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+CPU 2.6.0+cpu 2 threads 16000 Hz 50 fps
+Loaded 3.3299123350006994
+/workspace/accentflow-venv/lib/python3.12/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+english10 encode 100.24 {'ema': (316, 12), 'loudness': (318, 1), 'pitch': (317, 1), 'periodicity': (317, 1), 'pitch_stats': (2,), 'spk_emb': (64,), 'ft_len': ()}
+english10_identity 101120 8.208 0.4188
+EMA-only probe 158 168 RMS change local 0.005039736162871122 distant 0.0
+/workspace/accentflow-venv/lib/python3.12/site-packages/torch/nn/functional.py:5962: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  warnings.warn(
+russian5 encode 164.41 {'ema': (449, 12), 'loudness': (451, 1), 'pitch': (450, 1), 'periodicity': (450, 1), 'pitch_stats': (2,), 'spk_emb': (64,), 'ft_len': ()}
+russian5_identity 143680 11.439 0.2841
+spanish13 encode 94.44 {'ema': (437, 12), 'loudness': (439, 1), 'pitch': (438, 1), 'periodicity': (438, 1), 'pitch_stats': (2,), 'spk_emb': (64,), 'ft_len': ()}
+spanish13_identity 139840 9.343 0.3189
+french12 encode 65.11 {'ema': (298, 12), 'loudness': (300, 1), 'pitch': (299, 1), 'periodicity': (299, 1), 'pitch_stats': (2,), 'spk_emb': (64,), 'ft_len': ()}
+french12_identity 95360 6.928 0.3549
+hindi6 encode 62.92 {'ema': (281, 12), 'loudness': (283, 1), 'pitch': (282, 1), 'periodicity': (282, 1), 'pitch_stats': (2,), 'spk_emb': (64,), 'ft_len': ()}
+hindi6_identity 89920 5.405 0.2696
+Total seconds 536.299482716
